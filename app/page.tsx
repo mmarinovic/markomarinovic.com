@@ -8,7 +8,7 @@ import { TextRow } from '@/components/texts/text-row'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
-  'Software engineer in fintech, AI and blockchain. CTO and co-founder of Blank, and staff engineer at Lisk.'
+  'Software engineer in fintech, AI and blockchain. Lead software engineer and co-founder of Blank, and staff engineer at Lisk.'
 
 export const metadata: Metadata = {
   title,
@@ -48,7 +48,7 @@ export default function Home() {
 
       <div className="mt-8 space-y-5 text-[17px] sm:text-[18px] leading-[1.65] max-w-[58ch] animate-fade-up stagger-2">
         <p>
-          I&apos;m CTO and co-founder of{' '}
+          I&apos;m a co-founder and lead software engineer at{' '}
           <a href="https://blankhq.co" target="_blank" rel="noopener noreferrer" className="link">
             Blank
           </a>
