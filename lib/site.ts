@@ -23,7 +23,7 @@ export const projects: Project[] = [
     href: 'https://blankhq.co',
     desc: 'Product studio for payments and AI.',
     icon: 'blank',
-    tag: 'Lead engineer, co-founder',
+    tag: 'Lead software engineer, co-founder',
   },
   {
     name: 'Lisk',
