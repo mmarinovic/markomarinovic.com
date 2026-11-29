@@ -2,6 +2,14 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "Should you still learn engineering when agents write the code?",
+    date: "2026-11-29",
+    description: "Agents multiply what you know. Bring deep understanding and one engineer can ship what used to take a team; bring nothing and you get confident code nobody understands. Here's why learning engineering is worth more than ever, and how to learn now.",
+    href: "/texts/should-you-still-learn-engineering",
+    track: 'ai',
+    image: "/images/should-you-still-learn-engineering/og.jpg",
+  },
+  {
     title: "A storybook about anything she wants",
     date: "2026-11-27",
     description: "My daughter loves stories, and with Čičamiča, the app we built at blank, I can turn whatever she wants into an illustrated book, printed or on a tablet. Here's what was hard to build.",
