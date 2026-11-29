@@ -15,6 +15,7 @@ export interface Project {
   icon: ProjectIcon
   tag: string
   meta?: string
+  repo?: string
 }
 
 export const projects: Project[] = [
@@ -60,6 +61,7 @@ export const projects: Project[] = [
     icon: 'database',
     tag: 'Open source',
     meta: '1.3k★',
+    repo: 'https://github.com/mmarinovic/tailwindsql',
   },
   {
     name: 'React2AWS',
@@ -68,13 +70,16 @@ export const projects: Project[] = [
     icon: 'cloud',
     tag: 'Open source',
     meta: '443★',
+    repo: 'https://github.com/mmarinovic/React2AWS',
   },
   {
     name: 'Crayon Castle',
-    href: 'https://crayon-castle.vercel.app',
+    href: 'https://crayoncastle.app',
     desc: 'A colouring game for kids, built with Effect.',
     icon: 'crayonCastle',
     tag: 'Open source',
+    meta: 'Built with my daughter',
+    repo: 'https://github.com/mmarinovic/crayon-castle',
   },
   {
     name: '.dotfiles',
@@ -82,6 +87,7 @@ export const projects: Project[] = [
     desc: 'My Mac setup: apps, dotfiles and Claude skills, managed by one CLI.',
     icon: 'dotfiles',
     tag: 'Open source',
+    repo: 'https://github.com/mmarinovic/.dotfiles',
   },
 ]
 
