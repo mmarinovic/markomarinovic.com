@@ -6,7 +6,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="gradient"
+      defaultTheme="dark"
       enableSystem
       enableColorScheme={false}
       disableTransitionOnChange

@@ -54,29 +54,30 @@
 }
 
 .dark {
+  /* Catppuccin Mocha, the theme used in Neovim and Rex */
   color-scheme: dark;
 
-  --background: #0a0a0b;
-  --surface: #121214;
-  --surface-hover: #18181b;
+  --background: #1e1e2e; /* base */
+  --surface: #181825; /* mantle */
+  --surface-hover: #313244; /* surface0 */
 
-  --foreground: #f4f4f2;
-  --foreground-muted: #b4b4b9;
-  --foreground-subtle: #74747b;
+  --foreground: #cdd6f4; /* text */
+  --foreground-muted: #bac2de; /* subtext1 */
+  --foreground-subtle: #9399b2; /* overlay2 */
 
-  --border: #222226;
-  --border-strong: #34343a;
+  --border: #313244; /* surface0 */
+  --border-strong: #45475a; /* surface1 */
 
-  --accent: #f65d2d;
-  --accent-ink: #f65d2d;
-  --on-accent: #0a0a0b;
+  --accent: #fab387; /* peach */
+  --accent-ink: #fab387;
+  --on-accent: #1e1e2e;
 
-  --terracotta: #f65d2d;
+  --terracotta: #fab387;
 
-  --nav: rgba(10, 10, 11, 0.72);
+  --nav: rgba(30, 30, 46, 0.78);
 
-  --code-bg: #0f0f11;
-  --code-text: #e4e4e2;
+  --code-bg: #181825; /* mantle */
+  --code-text: #cdd6f4;
 }
 
 .gradient {
