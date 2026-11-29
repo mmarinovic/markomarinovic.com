@@ -71,7 +71,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Crayon Castle',
-    href: 'https://crayon-castle.vercel.app',
+    href: 'https://crayoncastle.app',
     desc: 'A colouring game for kids, built with Effect.',
     icon: 'crayonCastle',
     tag: 'Open source',
