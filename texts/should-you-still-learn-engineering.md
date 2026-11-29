@@ -31,7 +31,7 @@ The engineers getting the most out of agents right now aren't the ones avoiding 
 
 They set up the environment so the agent's output is as predictable as possible: the stack, the conventions, the checks it has to pass. Fewer surprises means less time spent steering. Then they direct the agents and check their work. They bring the design and the taste. The agent brings the speed.
 
-They also know how closely to read what comes back. I build a lot of fintech. On those projects I have to understand the code and what the team is pushing, and keep the whole mental model in my head. On personal projects that ship to solve one particular problem, I usually don't look at the code at all. I pick the stack, write the tech design, and make sure everything works the way I expect. [Crayon Castle](/texts/building-crayon-castle-with-my-four-year-old), a coloring game I built with my four-year-old, is one of those.
+They also know how closely to read what comes back. I build a lot of fintech. On those projects I have to understand the code and what the team is pushing, and keep the whole mental model in my head. On personal projects that ship to solve one particular problem, I usually don't look at the code at all. I pick the stack, write the tech design, and make sure everything works the way I expect. [Crayon Castle](https://crayoncastle.app), a coloring game I built with my four-year-old, is one of those.
 
 That's what strong fundamentals buy you: you know when to read every line, and when to let the agent rip.
 
