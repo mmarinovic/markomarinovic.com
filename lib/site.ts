@@ -78,6 +78,7 @@ export const projects: Project[] = [
     desc: 'A colouring game for kids, built with Effect.',
     icon: 'crayonCastle',
     tag: 'Open source',
+    meta: 'Built with my daughter',
     repo: 'https://github.com/mmarinovic/crayon-castle',
   },
   {
