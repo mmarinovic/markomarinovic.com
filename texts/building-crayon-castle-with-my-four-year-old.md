@@ -12,36 +12,32 @@ We wanted something cool and free, with no ads and no tracking, that we could ke
 
 My daughter is four. She can't read code, and she doesn't need to.
 
-She said what she wanted by talking to Opus, by voice, on my phone, and a lot of the app started that way. A mixing pot where you drop in colors and they blend like real paint. Half a snowman for her to finish herself. A picture of the day. An "Inspire me" button that shows a colored example when she doesn't know where to start. And a little magic reveal, with confetti, when a picture is done.
+She talked to Opus by voice on my phone and told it what she wanted. A lot of the app started there. A mixing pot where you drop in colors and they blend like real paint. Half a snowman for her to finish herself. A picture of the day. An "Inspire me" button that shows a colored example when she doesn't know where to start. And a little magic reveal, with confetti, when a picture is done.
 
 When something broke, she didn't come to me and say "it doesn't work when I click this dot". She told the phone. The agent picked it up, and it was fixed right away.
 
-## I picked the tech
+## My part
 
-My part was the technology, because that's the part I enjoy. I'd say "use Effect", "use Bun", "use oxlint", "use Tailwind". She never needed to know any of it.
+I handled the tech, because that's the part I enjoy. I'd say "use Effect", "use Bun", "use oxlint", "use Tailwind". She never needed to know any of it.
 
-I also set the direction: what the project is, and how it should grow. That part didn't come from her, and it didn't come from the agent either.
+I also set the direction: what the project is, and how it should grow.
 
-## How much code did I need to understand?
+Usually I want to understand every line I ship. Crayon Castle was the opposite. Here I wanted the outcome. How the flood fill works under the hood didn't matter to me. If the paint lands where she taps, it works.
 
-I've been writing about learning engineering in the agent era, and one line keeps coming back: you can't review what you couldn't have written. Crayon Castle is the other side of that.
+There are levels of understanding. Knowing the internals has its place. Here, what mattered were the concepts and the direction, and those I did have to understand and decide on.
 
-Here I wanted the outcome. How the flood fill works under the hood didn't matter to me. If the paint lands where she taps, it works.
+## Built to be shared
 
-There are levels of understanding. If you enjoy knowing the internals, great. But for a project like this, what matters are the concepts and the direction. Those I did have to understand, and decide on.
+**It's free, forever.** Crayon Castle is MIT-licensed open source. No paywalls, no ads, no tracking, no accounts. Everything stays on the device, it works offline, and you can install it like an app.
 
-## The concepts that matter
+**Adding a pack is easy.** A pack is a folder of SVG pictures with a small YAML file that names it. There are almost 500 pictures in 28 packs so far.
 
-**It's free, forever.** Crayon Castle is open source under the MIT licence. No money, no ads, no tracking, no accounts. Everything stays on the device, it works offline, and you can install it like an app.
-
-**Adding a pack is easy.** A pack is a folder of SVG pictures with a small YAML file that names it. A parent can fork the repo, drop in some pictures, and open a pull request. There are about 500 pictures in 31 packs so far.
-
-**Adding a language is easy too.** Every language is one file. You copy the English one and translate it. English and Croatian come first, and every picture can carry its name in each language, so a child can search in their own words.
+**Adding a language is easy too.** Every language is one file. You copy the English one and translate it. English and Croatian are already in, and every picture has a name in each language, so kids can search in their own words.
 
 ## It grows with every family
 
-That's the part I like most. Crayon Castle isn't finished, and it doesn't have to be finished by us.
+That's the part I like most. Crayon Castle is just getting started, and we don't have to build the rest alone.
 
-Any parent can fork it and open a PR. Their kids can do what mine did: say what they want, and watch it appear. Every family that does adds something for everyone else.
+Any parent can fork it and open a PR. Their kids can do what mine did: say what they want, and watch it appear. What one family adds, every other kid gets to color.
 
 If your kid has an idea for a picture, a pack or a language, [the repo is on GitHub](https://github.com/mmarinovic/crayon-castle). Or just open [crayoncastle.app](https://crayoncastle.app) and color.
