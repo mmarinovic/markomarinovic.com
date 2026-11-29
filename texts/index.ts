@@ -2,6 +2,13 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "Building Crayon Castle with my four-year-old",
+    date: "2026-11-29",
+    description: "We couldn't find nice coloring pages online, so my daughter and I built our own coloring game. She was the product owner, I picked the tech, and it's free and open source for any family to grow.",
+    href: "/texts/building-crayon-castle-with-my-four-year-old",
+    track: 'personal',
+  },
+  {
     title: "A storybook about anything she wants",
     date: "2026-11-27",
     description: "My daughter loves stories, and with Čičamiča, the app we built at blank, I can turn whatever she wants into an illustrated book, printed or on a tablet. Here's what was hard to build.",
