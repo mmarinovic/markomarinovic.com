@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
@@ -61,6 +61,35 @@ const components: Components = {
   img: ({ src, alt }) => {
     const source = typeof src === 'string' ? src : ''
     const altText = alt ?? ''
+    if (/\.(mp4|webm)$/i.test(source)) {
+      const posterPath = source.replace(/(-sound)?\.(mp4|webm)$/i, '.jpg')
+      const poster = existsSync(path.resolve(publicRoot, posterPath.slice(1))) ? posterPath : undefined
+      if (/-sound\.(mp4|webm)$/i.test(source)) {
+        return (
+          <div className="my-10">
+            <video src={source} poster={poster} aria-label={altText} title={altText} controls playsInline preload="metadata" className={frame}>
+              <track kind="captions" src={source.replace(/\.(mp4|webm)$/i, '.vtt')} srcLang="en" label="English" />
+            </video>
+          </div>
+        )
+      }
+      return (
+        <div className="my-10">
+          <video
+            src={source}
+            poster={poster}
+            aria-label={altText}
+            title={altText}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className={frame}
+          />
+        </div>
+      )
+    }
     const size = source ? localPngSize(source) : null
     return (
       <div className="my-10">
