@@ -1,4 +1,5 @@
 export const siteUrl = 'https://www.markomarinovic.com'
+export const mediaUrl = 'https://media.markomarinovic.com'
 export const author = 'Marko Marinovic'
 
 export const navLinks = [

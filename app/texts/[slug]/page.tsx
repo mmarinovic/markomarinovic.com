@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { formatTextDate, getText, publishedTexts, textSlug } from '@/lib/texts'
-import { author } from '@/lib/site'
+import { author, mediaUrl } from '@/lib/site'
 import { Page } from '@/components/ui/page'
 import { Markdown } from '@/components/texts/markdown'
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       authors: [author],
       publishedTime: text.date,
-      images: [text.image ?? '/og.jpg'],
+      images: [text.image ? `${mediaUrl}${text.image}` : '/og.jpg'],
     },
   }
 }

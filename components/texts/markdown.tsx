@@ -1,24 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs'
-import path from 'node:path'
 import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { mediaUrl } from '@/lib/site'
 
-const publicRoot = path.resolve(process.cwd(), 'public')
-
-function localPngSize(src: string): { width: number; height: number } | null {
-  if (!src.startsWith('/')) return null
-  const file = path.resolve(publicRoot, src.slice(1))
-  if (!file.startsWith(publicRoot + path.sep)) return null
-  try {
-    const buf = readFileSync(file)
-    if (buf.length < 24 || buf.readUInt32BE(0) !== 0x89504e47) return null
-    const width = buf.readUInt32BE(16)
-    const height = buf.readUInt32BE(20)
-    return width && height ? { width, height } : null
-  } catch {
-    return null
-  }
+function mediaSource(src: string) {
+  return src.startsWith('/images/') ? `${mediaUrl}${src}` : src
 }
 
 const frame = 'w-full h-auto rounded-xl border border-border'
@@ -59,15 +45,14 @@ const components: Components = {
     </a>
   ),
   img: ({ src, alt }) => {
-    const source = typeof src === 'string' ? src : ''
+    const source = mediaSource(typeof src === 'string' ? src : '')
     const altText = alt ?? ''
     if (/\.(mp4|webm)$/i.test(source)) {
-      const posterPath = source.replace(/(-sound)?\.(mp4|webm)$/i, '.jpg')
-      const poster = existsSync(path.resolve(publicRoot, posterPath.slice(1))) ? posterPath : undefined
+      const poster = source.replace(/(-sound)?\.(mp4|webm)$/i, '.jpg')
       if (/-sound\.(mp4|webm)$/i.test(source)) {
         return (
           <div className="my-10">
-            <video src={source} poster={poster} aria-label={altText} title={altText} controls playsInline preload="metadata" className={frame}>
+            <video src={source} poster={poster} aria-label={altText} title={altText} controls playsInline preload="metadata" crossOrigin="anonymous" className={frame}>
               <track kind="captions" src={source.replace(/\.(mp4|webm)$/i, '.vtt')} srcLang="en" label="English" />
             </video>
           </div>
@@ -90,21 +75,9 @@ const components: Components = {
         </div>
       )
     }
-    const size = source ? localPngSize(source) : null
     return (
       <div className="my-10">
-        {size ? (
-          <Image
-            src={source}
-            alt={altText}
-            width={size.width}
-            height={size.height}
-            sizes="(min-width: 720px) 680px, 100vw"
-            className={frame}
-          />
-        ) : (
-          <Image src={source} alt={altText} width={0} height={0} unoptimized className={frame} />
-        )}
+        <Image src={source} alt={altText} width={0} height={0} unoptimized className={frame} />
       </div>
     )
   },
