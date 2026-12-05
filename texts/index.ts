@@ -2,6 +2,14 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "I built the kids' app I couldn't find",
+    date: "2026-12-04",
+    description: "It started as a coloring app for my daughter. Now Crayon Castle is a free, open source castle of games for kids about color, learning and thinking: 50+ things to do, with no ads and no accounts.",
+    href: "/texts/i-built-the-kids-app-i-couldnt-find",
+    track: 'personal',
+    image: "/images/i-built-the-kids-app-i-couldnt-find/og.jpg",
+  },
+  {
     title: "Should you still learn engineering when agents write the code?",
     date: "2026-11-29",
     description: "Agents multiply what you know. Bring deep understanding and one engineer can ship what used to take a team; bring nothing and you get confident code nobody understands. Here's why learning engineering is worth more than ever, and how to learn now.",
