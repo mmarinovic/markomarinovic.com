@@ -6,7 +6,7 @@ export const texts: Text[] = [
     date: "2026-12-05",
     description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas.",
     href: "/texts/elliptic-curves-primer",
-    track: 'money',
+    track: 'crypto',
     image: "/images/elliptic-curves-primer/v2/cover.jpg",
   },
   {
@@ -38,7 +38,7 @@ export const texts: Text[] = [
     date: "2026-11-22",
     description: "You can't keep a current model of a large codebase in your head - keep the architecture, have an agent rebuild the local detail before each change, and write down where your checking stopped.",
     href: "/texts/stop-trying-to-remember-your-codebase",
-    track: 'craft',
+    track: 'engineering',
   },
 
   {
@@ -78,7 +78,7 @@ export const texts: Text[] = [
     date: "2026-07-27",
     description: "A balance column fails four questions every payments product eventually gets asked - here's the ledger model that answers them: journal entries, one sign convention, three balances, and what to do when a wallet goes negative.",
     href: "/texts/how-to-build-a-double-entry-ledger",
-    track: 'money',
+    track: 'payments',
   },
 
   {
@@ -86,7 +86,7 @@ export const texts: Text[] = [
     date: "2026-06-29",
     description: "Integer minor units make adding money exact, not dividing it - a 1.5% fee on £9.99 is 14.985p, and somebody has to decide who gets the half penny. Floats, splits, fees, accruals and currency exponents, in C#.",
     href: "/texts/rounding-is-a-product-decision",
-    track: 'money',
+    track: 'payments',
   },
 
   {
@@ -94,7 +94,7 @@ export const texts: Text[] = [
     date: "2026-06-01",
     description: "When implementation becomes abundant, review should move from syntax toward consequences - what I spend less time on now, and what gets more of my attention.",
     href: "/texts/what-i-no-longer-care-about-when-reviewing-code",
-    track: 'craft',
+    track: 'engineering',
   },
 
   {
@@ -151,7 +151,7 @@ export const texts: Text[] = [
     date: "2025-11-18",
     description: "With great power comes great attack surface.",
     href: "/texts/frontend-used-to-be-simple",
-    track: 'craft',
+    track: 'engineering',
   },
 
   {
@@ -175,7 +175,7 @@ export const texts: Text[] = [
     date: "2025-08-26",
     description: "Best practices for generating and securing private keys, and safely signing blockchain transactions.",
     href: "/texts/secure-pk-generation-and-tx-signing",
-    track: 'money',
+    track: 'crypto',
   },
 
   {
@@ -191,7 +191,7 @@ export const texts: Text[] = [
     date: "2025-07-01",
     description: "Answers to RareSkills Solidity interview questions",
     href: "/texts/solidity-interview-questions",
-    track: 'money',
+    track: 'crypto',
   },
 
   {
@@ -199,7 +199,7 @@ export const texts: Text[] = [
     date: "2025-06-03",
     description: "Immunability is a social construct",
     href: "/texts/code-is-law",
-    track: 'money',
+    track: 'crypto',
   },
 
   {
@@ -207,7 +207,7 @@ export const texts: Text[] = [
     date: "2025-05-07",
     description: "One of the biggest cultural crypto events",
     href: "/texts/trump-lauches-meme-coin",
-    track: 'onchain',
+    track: 'crypto',
   },
 
   {
@@ -215,7 +215,7 @@ export const texts: Text[] = [
     date: "2025-03-12",
     description: "Execute your next NFT collection launch with no issues",
     href: "/texts/launching-nft-collections",
-    track: 'onchain',
+    track: 'crypto',
   },
 
   {
@@ -223,7 +223,7 @@ export const texts: Text[] = [
     date: "2025-02-12",
     description: "A technical deep-dive into the BAYC smart contract, examining its ERC721 implementation, security features, and core functionality.",
     href: "/texts/bored-ape-breakdown",
-    track: 'onchain',
+    track: 'crypto',
   },
 
   {
@@ -231,6 +231,6 @@ export const texts: Text[] = [
     date: "2025-01-15",
     description: "An overview of NEAR Protocol's key features including accounts, access keys, gas mechanics and smart contracts.",
     href: "/texts/cool-things-about-near",
-    track: 'money',
+    track: 'crypto',
   },
 ]
