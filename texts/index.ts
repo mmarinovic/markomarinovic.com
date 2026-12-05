@@ -2,12 +2,12 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
-    title: "A plain-English primer on the curves that protect the internet",
+    title: "The curves that protect the internet",
     date: "2026-12-05",
     description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas.",
     href: "/texts/elliptic-curves-primer",
     track: 'money',
-    image: "/images/elliptic-curves-primer/v2/og.jpg",
+    image: "/images/elliptic-curves-primer/v2/cover.jpg",
   },
   {
     title: "I built the kids' app I couldn't find",

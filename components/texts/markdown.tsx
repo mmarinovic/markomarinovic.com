@@ -2,6 +2,7 @@ import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { mediaUrl } from '@/lib/site'
+import { InViewVideo } from '@/components/texts/in-view-video'
 
 function mediaSource(src: string) {
   return src.startsWith('/images/') ? `${mediaUrl}${src}` : src
@@ -60,18 +61,7 @@ const components: Components = {
       }
       return (
         <div className="my-10">
-          <video
-            src={source}
-            poster={poster}
-            aria-label={altText}
-            title={altText}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className={frame}
-          />
+          <InViewVideo src={source} poster={poster} label={altText} className={frame} />
         </div>
       )
     }

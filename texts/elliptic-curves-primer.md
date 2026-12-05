@@ -1,5 +1,5 @@
 ---
-title: "A plain-English primer on the curves that protect the internet"
+title: "The curves that protect the internet"
 date: "2026-12-05"
 description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas."
 ---
