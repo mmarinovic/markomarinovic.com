@@ -28,6 +28,10 @@ The clock size matters. Try jumping forward 4 hours at a time, starting at 0.
 
 On the 12-hour clock you visit 0, 4 and 8, and land back on 0. You're stuck on three hours, and the other nine are never reached. 17 is a prime number, a whole number that only divides evenly by 1 and itself, and on the 17-hour clock the same jumps reach every hour once before coming back to 0. Bitcoin's clock is prime too, with about 1.16 × 10⁷⁷ hours, a number with 78 digits. Jumping 4 hours at a time, a billion jumps a second, going once around it would take about 10⁶⁰ years.
 
+```widget
+clock-playground
+```
+
 That's why real cryptography uses prime-sized clocks. Whatever jump size you pick, you reach every hour, so nothing gets stuck in a smaller loop. A prime clock also lets you divide, which means undoing a multiplication. On the 17-hour clock, 4 × 13 = 52, which wraps to 1, so multiplying by 13 undoes multiplying by 4. On a prime clock, every number except 0 has a partner like that. The curve below needs that, and so do the attacks later on.
 
 But a giant clock on its own isn't a lock. If everyone jumped 4 hours at a time and your private key just said how many jumps, anyone who saw where you landed could divide by 4 on the clock and get your key back instantly. You need a way to combine things that has no division button. That's what the curve is for.
@@ -65,6 +69,10 @@ How the dots are found:
 
 The adding rule still works on the dots. In the video, a line through a dot labelled G, (1, 28), and its double, 2G, (68, 81), runs off one edge of the grid and comes back on the opposite edge, like Pac-Man. Its third hit is (53, 59), and flipping it gives (53, 38): 3G, three copies of G added together.
 
+```widget
+curve-adder
+```
+
 Now the 7. Almost any number can stand in for it, as long as it isn't 0: y² = x³ has a sharp point where the adding rule breaks. The number works like a dial: turning it changes how many points the curve has. Designers want that count to be a prime number, for the same reason the clock should be prime-sized: nothing gets stuck in a smaller loop. On this clock, + 7 gives 79 points, which is prime. + 8 would give 84, which isn't, while + 5 also gives 79 and would work just as well. For Bitcoin's real clock, 7 is the smallest positive number that gives a prime count, which is why it was picked.
 
 ## From a private key to a public key
@@ -89,6 +97,10 @@ Now try it the other way. You know the starting dot and the public key, and you 
 ![On the 97-hour clock, an attacker tries 1 × start, 2 × start, 3 × start and so on, each try landing on a different dot. One try lands close to the public key on screen and still misses. Try 53 hits it. Then the real numbers appear: about 1.16 × 10⁷⁷ possible keys, a shortcut of about 3.4 × 10³⁸ steps, and a timeline that zooms out until the age of the universe is a thin red sliver next to 10.8 trillion years](/images/elliptic-curves-primer/v3/guessing.mp4)
 
 Where each try lands looks random. In the video, try 41 lands close to the public key on screen, and that tells you nothing. Try 53 hits it. On a 97-hour clock, that takes a split second.
+
+```widget
+key-game
+```
 
 Bitcoin's real curve has 115,792,089,237,…,494,336 possible private keys, about 1.16 × 10⁷⁷. That's close to the size of its clock, but a different number. The best known shortcut, explained in the next section, cuts the work to about 2¹²⁸ curve additions, where 2¹²⁸ means 128 twos multiplied together: roughly 3.4 × 10³⁸. Even at 10¹⁸ additions a second, a billion billion and far faster than any computer that exists, that takes about 10.8 trillion years. The universe is 13.8 billion years old, so the search would take about 780 times as long.
 
