@@ -2,6 +2,19 @@ import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { mediaUrl } from '@/lib/site'
+import { InViewVideo } from '@/components/texts/in-view-video'
+import { widgets } from '@/components/texts/widgets'
+
+type HastNode = { type: string; tagName?: string; value?: string; properties?: { className?: unknown }; children?: HastNode[] }
+
+/** A fenced ```widget block names an interactive figure to render in its place. */
+function widgetIn(node: HastNode | undefined) {
+  const code = node?.children?.[0]
+  const classes = code?.properties?.className
+  if (code?.tagName !== 'code' || !Array.isArray(classes) || !classes.includes('language-widget')) return null
+  const name = (code.children ?? []).map((child) => child.value ?? '').join('').trim()
+  return widgets[name] ?? null
+}
 
 function mediaSource(src: string) {
   return src.startsWith('/images/') ? `${mediaUrl}${src}` : src
@@ -60,18 +73,7 @@ const components: Components = {
       }
       return (
         <div className="my-10">
-          <video
-            src={source}
-            poster={poster}
-            aria-label={altText}
-            title={altText}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className={frame}
-          />
+          <InViewVideo src={source} poster={poster} label={altText} className={frame} />
         </div>
       )
     }
@@ -91,7 +93,10 @@ const components: Components = {
   blockquote: ({ node, ...props }) => (
     <blockquote className="border-l-2 border-terracotta italic text-foreground pl-5 my-[1.6em]" {...props} />
   ),
-  pre: ({ node, children, ...props }) => (
+  pre: ({ node, children, ...props }) => {
+    const Widget = widgetIn(node)
+    if (Widget) return <Widget />
+    return (
     <div className="code-block my-[1.6em] overflow-hidden rounded-xl bg-code-bg border border-border">
       <pre className="p-4 sm:py-[18px] sm:px-5 overflow-x-auto">
         <code
@@ -102,7 +107,8 @@ const components: Components = {
         </code>
       </pre>
     </div>
-  ),
+    )
+  },
   code: ({ node, ...props }) => <code className="code-inline" {...props} />,
   strong: ({ node, ...props }) => <strong className="font-semibold text-foreground" {...props} />,
   hr: ({ node, ...props }) => <hr className="border-border my-14" {...props} />,

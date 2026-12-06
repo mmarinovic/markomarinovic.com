@@ -4,7 +4,7 @@ import { cache } from 'react'
 import matter from 'gray-matter'
 import { texts } from '@/texts'
 
-export type TextTrack = 'money' | 'ai' | 'craft' | 'onchain' | 'personal'
+export type TextTrack = 'ai' | 'engineering' | 'payments' | 'crypto' | 'personal'
 
 export interface Text {
   title: string
@@ -19,10 +19,10 @@ export interface Text {
 }
 
 export const trackLabels: Record<TextTrack, string> = {
-  money: 'Money systems',
-  ai: 'AI systems',
-  craft: 'Craft',
-  onchain: 'Tokens and NFTs',
+  ai: 'AI',
+  engineering: 'Engineering',
+  payments: 'Payments',
+  crypto: 'Crypto',
   personal: 'Personal',
 }
 
