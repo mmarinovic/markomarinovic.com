@@ -40,7 +40,7 @@ On a prime-sized clock, any jump size reaches every number before repeating, as 
 
 The second ingredient is a curve. Bitcoin's is written y² = x³ + 7. Pick a number for x, multiply three copies of it together (x × x × x) and add 7. A point is on the curve when y times y gives that same result.
 
-![The curve y² = x³ + 7 drawn on a grid: a smooth line that comes in from the top right, bends around the left side near x = −1.9, and goes back out to the bottom right, mirrored across the horizontal axis](/images/elliptic-curves-primer/v3/curve.svg)
+![The curve y² = x³ + 7 drawn on a grid: a smooth line that comes in from the top right, bends around the left side near x = −1.9, and goes back out to the bottom right, mirrored across the horizontal axis](/images/elliptic-curves-primer/v3/curve-y2-x3-7.svg)
 
 P-256 has a slightly different formula, but the same shape and the same rules.
 
