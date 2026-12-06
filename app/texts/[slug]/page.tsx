@@ -30,8 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       authors: [author],
       publishedTime: text.date,
-      images: [text.image ? `${mediaUrl}${text.image}` : '/og.jpg'],
+      images: [text.image ? `${mediaUrl}${text.image}` : `/texts/${slug}/og.png`],
     },
+    twitter: { card: 'summary_large_image' },
   }
 }
 
