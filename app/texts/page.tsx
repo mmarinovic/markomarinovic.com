@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { listedTexts } from '@/lib/texts'
+import { listedTexts, trackLabels } from '@/lib/texts'
 import { author } from '@/lib/site'
 import { Page, PageHeader } from '@/components/ui/page'
-import { TextRow } from '@/components/texts/text-row'
+import { TextsIndex } from '@/components/texts/texts-index'
 
 const title = `Texts | ${author}`
+
+const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
 
 export const metadata: Metadata = {
   title,
@@ -17,21 +19,21 @@ export const metadata: Metadata = {
 export default function Texts() {
   return (
     <Page>
-      <PageHeader label="Writing" title="Texts">
+      <PageHeader title="Texts">
         <p>On money systems, AI in production, and the craft of building software.</p>
       </PageHeader>
 
-      <div className="mt-12 sm:mt-16 border-t border-border">
-        {listedTexts.map((text, index) => (
-          <div
-            key={text.href}
-            className="animate-fade-up"
-            style={{ animationDelay: `${Math.min(index * 0.03, 0.24)}s` }}
-          >
-            <TextRow text={text} />
-          </div>
-        ))}
-      </div>
+      <TextsIndex
+        labels={trackLabels}
+        texts={listedTexts.map((text) => ({
+          href: text.href,
+          title: text.title,
+          date: text.date,
+          dateLabel: month.format(new Date(`${text.date}T00:00:00Z`)),
+          topic: trackLabels[text.track],
+          track: text.track,
+        }))}
+      />
     </Page>
   )
 }

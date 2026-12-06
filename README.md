@@ -29,7 +29,7 @@ The code is MIT, see [LICENSE](LICENSE). The texts in `texts/` and the images in
 
 ## Contact
 
-- Email: marko@blankhq.co
+- Email: marinovic.marko@pm.me
 - GitHub: [@mmarinovic](https://github.com/mmarinovic)
 - LinkedIn: [markomarinovic](https://www.linkedin.com/in/markomarinovic/)
 - X: [@markomarinovic](https://x.com/markomarinovic)

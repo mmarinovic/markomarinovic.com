@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -14,6 +15,7 @@
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-terracotta: var(--terracotta);
   --color-on-accent: var(--on-accent);
   --color-nav: var(--nav);
   --color-code-bg: var(--code-bg);
@@ -28,29 +30,32 @@
 }
 
 :root {
+  /* Catppuccin Latte, the light sibling of the Mocha dark theme */
   color-scheme: light;
 
-  --background: #ffffff;
-  --surface: #fafafa;
-  --surface-hover: #f4f4f5;
+  --background: #eff1f5; /* base */
+  --surface: #e6e9ef; /* mantle */
+  --surface-hover: #dce0e8; /* crust */
 
-  --foreground: #18181b;
-  --foreground-muted: #3f3f46;
-  --foreground-subtle: #52525b;
+  --foreground: #4c4f69; /* text */
+  --foreground-muted: #5c5f77; /* subtext1 */
+  --foreground-subtle: #6c6f85; /* subtext0 */
 
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --border: #ccd0da; /* surface0 */
+  --border-strong: #bcc0cc; /* surface1 */
 
-  --accent: #ffe8dc;
+  --accent: #fe640b; /* peach */
   --accent-ink: #c2410c;
-  --on-accent: #18181b;
+  --on-accent: #eff1f5;
 
-  --terracotta: #c2410c;
+  --terracotta: #fe640b;
 
-  --nav: rgba(255, 255, 255, 0.86);
+  --nav: rgba(239, 241, 245, 0.84);
 
-  --code-bg: #fafafa;
-  --code-text: #18181b;
+  --code-bg: #e6e9ef;
+  --code-text: #4c4f69;
+
+  --graph-side: #8839ef; /* mauve */
 }
 
 .dark {
@@ -78,6 +83,8 @@
 
   --code-bg: #181825; /* mantle */
   --code-text: #cdd6f4;
+
+  --graph-side: #cba6f7; /* mauve */
 }
 
 .gradient {
@@ -104,6 +111,8 @@
 
   --code-bg: rgba(26, 8, 16, 0.55);
   --code-text: #ffffff;
+
+  --graph-side: #ffc6e0;
 }
 
 * {
@@ -132,11 +141,8 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 @layer components {
   .label {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--foreground-subtle);
   }
 
@@ -181,16 +187,6 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     background-image: none;
   }
 }
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
-.stagger-1 { animation-delay: 0.08s; }
-.stagger-2 { animation-delay: 0.16s; }
-.stagger-3 { animation-delay: 0.24s; }
-.stagger-4 { animation-delay: 0.32s; }
 
 .gradient-field {
   display: none;
@@ -302,7 +298,126 @@ html.gradient .gradient-field {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .animate-fade-up,
   .gradient-spin,
   .gradient-blob { animation: none !important; }
 }
+
+/* Timeline, drawn as a git history: main line, side branches, HEAD at the end. */
+.timeline {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  --lane: 10px;
+  --lane-side: 34px;
+  --dot-top: 21px;
+}
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--lane) - 1px);
+  top: var(--dot-top);
+  bottom: 26px;
+  width: 2px;
+  border-radius: 2px;
+}
+.timeline::before { background: var(--border-strong); }
+.timeline::after {
+  background: linear-gradient(to bottom, var(--graph-side), var(--terracotta));
+  transform-origin: top;
+}
+.commit {
+  position: relative;
+  padding: 10px 0 10px 52px;
+}
+
+.commit-dot {
+  position: absolute;
+  left: calc(var(--lane) - 6px);
+  top: calc(var(--dot-top) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  box-shadow: 0 0 0 4px var(--background);
+}
+.commit-side .commit-dot {
+  left: calc(var(--lane-side) - 5px);
+  top: calc(var(--dot-top) - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--graph-side);
+}
+.commit-branch {
+  position: absolute;
+  left: var(--lane);
+  top: 0;
+  bottom: 0;
+  width: calc(var(--lane-side) - var(--lane) + 1px);
+  overflow: visible;
+  color: var(--graph-side);
+}
+.commit-head .commit-dot {
+  width: 16px;
+  height: 16px;
+  left: calc(var(--lane) - 8px);
+  top: calc(var(--dot-top) - 8px);
+  box-shadow: 0 0 0 4px var(--background), 0 0 18px 2px var(--terracotta);
+}
+.head-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 7px;
+  border: 1px solid var(--terracotta);
+  border-radius: 999px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  vertical-align: 2px;
+  color: var(--foreground);
+}
+.gradient .commit-dot { box-shadow: none; }
+.gradient .commit-head .commit-dot { box-shadow: 0 0 18px 2px var(--terracotta); }
+
+/* The one moving piece: the history draws itself as you read down it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline::after {
+      animation: graph-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+    .commit-dot,
+    .commit-branch {
+      animation: graph-light linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover 50vh;
+    }
+  }
+}
+@keyframes graph-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes graph-light {
+  from { opacity: 0.25; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  line-height: 1.6;
+  color: var(--foreground);
+  background: var(--surface);
+}
+
+.shortcuts::backdrop { background: rgb(17 17 27 / 0.55); backdrop-filter: blur(3px); }
