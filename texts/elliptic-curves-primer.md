@@ -1,10 +1,10 @@
 ---
 title: "The curves that protect the internet"
 date: "2026-12-05"
-description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas."
+description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of heavy math."
 ---
 
-Every time you open a website over HTTPS, and every time someone moves bitcoin, a curve helps do the security work. On the web, curves do two jobs. They set up the secret key that encrypts your connection, and a large share of the certificates that prove a website is who it says it is carry a curve key, most often on a curve called P-256. Bitcoin uses another curve, called secp256k1, to sign transactions. They all run on the same idea, and you can understand that idea without any formulas.
+Almost every time you open a website over HTTPS, and every time someone moves bitcoin, a curve helps do the security work. On the web, curves do two jobs. They set up the secret key that encrypts your connection. They also sit inside many of the certificates that prove a website is who it says it is, most often a curve called P-256. Bitcoin uses another curve, called secp256k1, to sign transactions. They all run on the same idea, and you can understand that idea without a math background.
 
 This is a primer on how it works, why it's hard to break, and what could change that.
 
@@ -28,9 +28,9 @@ The clock size matters. Try jumping forward 4 hours at a time, starting at 0.
 
 On the 12-hour clock you visit 0, 4 and 8, and land back on 0. You're stuck on three hours, and the other nine are never reached. 17 is a prime number, a whole number that only divides evenly by 1 and itself, and on the 17-hour clock the same jumps reach every hour once before coming back to 0. Bitcoin's clock is prime too, with about 1.16 × 10⁷⁷ hours, a number with 78 digits. Jumping 4 hours at a time, a billion jumps a second, going once around it would take about 10⁶⁰ years.
 
-That's why real cryptography uses prime-sized clocks. Any jump that actually moves reaches every hour, so nothing gets stuck in a smaller loop. A prime clock also lets you always divide: for any hour except 0, some number of copies of it lands exactly on 1. The curve below needs that, and so do the attacks later on.
+That's why real cryptography uses prime-sized clocks. Whatever jump size you pick, you reach every hour, so nothing gets stuck in a smaller loop. A prime clock also lets you divide, which means undoing a multiplication. On the 17-hour clock, 4 × 13 = 52, which wraps to 1, so multiplying by 13 undoes multiplying by 4. On a prime clock, every number except 0 has a partner like that. The curve below needs that, and so do the attacks later on.
 
-But a giant clock on its own isn't a lock. If your private key just said "jump this many times", anyone who saw where you landed could divide on the clock and get your key back instantly. You need a way to combine things that has no division button. That's what the curve is for.
+But a giant clock on its own isn't a lock. If everyone jumped 4 hours at a time and your private key just said how many jumps, anyone who saw where you landed could divide by 4 on the clock and get your key back instantly. You need a way to combine things that has no division button. That's what the curve is for.
 
 ## The curve
 
@@ -54,7 +54,7 @@ It looks like an odd rule, but it behaves like real addition. The order doesn't 
 
 Now combine the two ingredients and draw the curve with clock arithmetic. A 97-hour clock has only the whole hours 0 to 96, so the smooth line turns into separate dots. A dot is a pair (x, y) where y × y and x³ + 7 land on the same hour.
 
-![The smooth curve breaks into particles that settle onto a 97 by 97 grid. The grid then fills column by column. A side panel shows x³ + 7 for each x, a small 97-hour clock dial spinning to where it wraps, and which y values fit. It ends with 78 dots mirrored across the middle row. Then a straight line through two dots, the start and the start added to itself, wraps off one edge and back on the other, hits a third dot, and flips to the start added three times](/images/elliptic-curves-primer/v3/curve-on-a-clock.mp4)
+![The smooth curve breaks into particles that settle onto a 97 by 97 grid. The grid then fills column by column. A side panel shows x³ + 7 for each x, a small 97-hour clock dial spinning to where it wraps, and which y values fit. It ends with 78 dots mirrored across the middle row. Then a straight line through two dots, G and 2G, wraps off one edge and back on the other, hits a third dot, and flips to 3G](/images/elliptic-curves-primer/v3/curve-on-a-clock.mp4)
 
 How the dots are found:
 
@@ -63,17 +63,17 @@ How the dots are found:
 3. Every dot has a twin across the middle of the grid, because y and 97 − y always give the same y × y on this clock. 36 and 61 are one such pair.
 4. You end up with 78 dots. Add the invisible zero point, and the curve has 79 points in all.
 
-The adding rule still works on the dots. In the video, a line through a starting dot, (1, 28), and that dot added to itself, (68, 81), runs off one edge of the grid and comes back on the opposite edge, like Pac-Man. Its third hit is (53, 59), and flipping it gives (53, 38): the starting dot added three times.
+The adding rule still works on the dots. In the video, a line through a dot labelled G, (1, 28), and its double, 2G, (68, 81), runs off one edge of the grid and comes back on the opposite edge, like Pac-Man. Its third hit is (53, 59), and flipping it gives (53, 38): 3G, three copies of G added together.
 
-Now the 7. Almost any number can stand in for it, as long as it isn't 0: y² = x³ has a sharp point where the adding rule breaks. The number works like a dial, and each setting gives a different number of points. Designers want that count to be a prime number, for the same reason the clock should be prime-sized: nothing gets stuck in a smaller loop. On this clock, + 7 gives 79 points, which is prime. + 8 would give 84, which isn't, while + 5 would work just as well as 7. For Bitcoin's real clock, 7 is the smallest number that gives a prime count, which is why it was picked.
+Now the 7. Almost any number can stand in for it, as long as it isn't 0: y² = x³ has a sharp point where the adding rule breaks. The number works like a dial: turning it changes how many points the curve has. Designers want that count to be a prime number, for the same reason the clock should be prime-sized: nothing gets stuck in a smaller loop. On this clock, + 7 gives 79 points, which is prime. + 8 would give 84, which isn't, while + 5 also gives 79 and would work just as well. For Bitcoin's real clock, 7 is the smallest positive number that gives a prime count, which is why it was picked.
 
 ## From a private key to a public key
 
-Everyone using the same curve agrees on one starting dot. Your private key is a random number, and it says how many copies of the starting dot to add together. The dot you get is your public key.
+Everyone using the same curve agrees on one starting dot, like G above. Your private key is a random number, and it says how many copies of the starting dot to add together. The dot you get is your public key.
 
 ![On the left, 256 coin flips fill a 16 by 16 grid, and the bits become a private key written in hex and in decimal. Then the toy key 53 appears in binary, 110101. A cursor walks along the bits while arcs jump across the 97-hour clock's dots, doubling for every bit and adding the start for every 1, until they land on the public key, 53 × start](/images/elliptic-curves-primer/v3/private-to-public.mp4)
 
-1. Flip a coin 256 times. Heads is 1, tails is 0. Each flip is one bit, and together they make one huge number: your private key. In normal digits, it's up to 78 digits long. Wallets write it more compactly, as 64 characters.
+1. Flip a coin 256 times. Heads is 1, tails is 0. Each flip is one bit, and together they make one huge number: your private key. In normal digits, it's up to 78 digits long. Programmers write it more compactly, as 64 characters.
 2. A real key is too big to draw, so the video switches to a toy key, 53. Written in ones and zeros (binary), 53 is 110101.
 3. You don't add the starting dot 53 times one by one. Start with one copy for the leading 1. Then read the remaining digits from left to right: each one doubles what you have, and if it's a 1, you add one more copy of the start. That gives 1, 2, 3, 6, 12, 13, 26, 52 and finally 53 copies, in 8 steps instead of 52.
 4. The dot you land on, 53 × start, is your public key.
@@ -84,7 +84,7 @@ One detail matters later. This toy curve has 79 points, counting the zero, so ad
 
 ## Why you can't go backward
 
-Now try it the other way. You know the starting dot and the public key, and you want the private key: how many copies it took. The only general way is to try. Add the start once, twice, three times and so on, one line-and-flip each time, and check whether you've landed on the public key.
+Now try it the other way. You know the starting dot and the public key, and you want the private key: how many copies it took. There's no formula that gives it to you directly, so the simplest way is to try. Add the start once, twice, three times and so on, one line-and-flip each time, and check whether you've landed on the public key.
 
 ![On the 97-hour clock, an attacker tries 1 × start, 2 × start, 3 × start and so on, each try landing on a different dot. One try lands close to the public key on screen and still misses. Try 53 hits it. Then the real numbers appear: about 1.16 × 10⁷⁷ possible keys, a shortcut of about 3.4 × 10³⁸ steps, and a timeline that zooms out until the age of the universe is a thin red sliver next to 10.8 trillion years](/images/elliptic-curves-primer/v3/guessing.mp4)
 
@@ -102,16 +102,16 @@ In the video, the attacker walks from dot to dot. Every dot on the walk is a mix
 
 ![On the 97-hour clock, a walk of points starts at a mix of the start and the public key. Each step adds one of three fixed mixes, chosen by the point it's on. At step 11 the walk lands on point 5 again. The points rearrange into the shape of the Greek letter ρ, a tail running into a loop, and the two recipes for the repeated point give the private key, 53. Then two bars compare 2²⁵⁶ tries for brute force with 2¹²⁸ steps for the walk](/images/elliptic-curves-primer/v3/pollard-rho-2.mp4)
 
-1. Each point is a × start + b × public key, with a and b picked by the attacker. What they don't know is how many copies of the start that adds up to, because that depends on the private key.
+1. Each point is a × start + b × public key, with a and b that the attacker keeps track of. What they don't know is how many copies of the start that adds up to, because that depends on the private key.
 2. Each step adds one of three fixed mixes, picked by a fixed rule from the point's own coordinates, so the same point always takes the same step.
 3. There are only 79 points, so the walk is bound to land on a point it has already visited. Here, point 11 is point 5.
 4. From there it would go round the same loop forever. Drawn out, the walk is a tail running into a loop, the shape of the Greek letter ρ, which gives the attack its name.
 
-The repeated point has two recipes: 19 × start + 20 × public key, and 37 × start + 45 × public key. The second recipe has 18 more copies of the start and 25 more copies of the public key, yet lands on the same dot. So on the 79-hour clock, 25 times the private key has to land 18 hours before 0, at hour 61. Only 53 does that: 25 × 53 = 1,325, which wraps to 61. It took 12 points, where trying every key could take up to 78.
+The repeated point has two recipes: 19 × start + 20 × public key, and 37 × start + 45 × public key. The second recipe has 18 more copies of the start and 25 more copies of the public key, yet lands on the same dot. So the extra 25 copies of the public key have to cancel out 18 copies of the start. On the 79-hour clock that counts copies, that means 25 times the private key lands 18 hours before 0, at hour 61. Only 53 does that: 25 × 53 = 1,325, which wraps to 61. It took 12 points, where trying every key could take up to 78.
 
 Repeats come quickly for the same reason that 23 people in a room have a better-than-even chance that two share a birthday: you're comparing every pair. Among n possible points, a repeat is expected after about √n of them. For Bitcoin, √(2²⁵⁶) = 2¹²⁸. Cryptographers call that 128 bits of security: about 2¹²⁸ steps to break a 256-bit key. That's not half the work. It's 2¹²⁸ times less, and still far out of reach.
 
-Real attackers run thousands of these walks at once on graphics cards and wait for two of them to collide. The largest curve keys broken this way in public are about 112 to 117 bits, by academic teams using clusters of game consoles and programmable chips. Bitcoin also has a set of public puzzle keys that are deliberately small. One of them, puzzle 135, was [reportedly cracked](https://habr.com/ru/articles/1064866/) in 2026 with a close cousin of this walk, built for keys known to sit in a limited range, in about 2⁶⁷ steps. A full 256-bit key needs about 2¹²⁸ steps, 2⁶¹ times more work.
+Real attackers run thousands of these walks at once on graphics cards and wait for two of them to collide. The largest full-size curve keys broken this way in public are about 112 to 117 bits long, by academic teams using clusters of game consoles and programmable chips. Bitcoin also has a set of public puzzle keys that are deliberately weak: each is known to sit in a small range. One of them, puzzle 135, was [reportedly cracked](https://habr.com/ru/articles/1064866/) in 2026 with a close cousin of this walk built for exactly that case. Its expected cost was about 2⁶⁷ steps. A full 256-bit key needs about 2¹²⁸, which is 2⁶¹ times more work: over two billion billion times as much.
 
 Curves are chosen so that nothing faster than this general attack is known. That's also why curve keys are so short: an older system called RSA has faster attacks against it, so it needs 3,072-bit keys for the same 128-bit security.
 
@@ -133,20 +133,20 @@ In the video, each square on the left is one pair of numbers, (a, b), standing f
 
 ![On the left, a grid of all pairs (a, b), where each pair stands for a × start + b × public key. It fills with one color per landing dot, then everything dims except the pairs that land on the start, which form tilted lines. On the right, a grid of possible results starts fully lit and ripples as waves interfere, until only tilted lines of green cells survive. One result, (3, 1), is read out, and dividing 1 by 3 on a 79-hour clock gives the private key, 53](/images/elliptic-curves-primer/v3/quantum.mp4)
 
-1. A regular computer checks one pair at a time. A quantum computer can hold all 6,241 pairs of this toy version at once and work out where each one lands. In the video, each landing dot has its own color.
+1. A regular computer checks one pair at a time. A quantum computer can hold all 6,241 pairs of this toy version at once (79 × 79, every pair of hours on the 79-hour clock) and work out where each one lands. In the video, each landing dot has its own color.
 2. Look at the pairs that land on one dot, here the start itself. They form tilted lines. Every dot gives lines with the same tilt, and the tilt is set by the private key.
 3. Then the quantum computer makes the pairs interfere, like ripples on a pond. Where waves line up they grow, and where they clash they cancel. Everything that doesn't fit the pattern cancels out.
 4. Read the result once. You don't get one of the pairs. You get two numbers that describe the pattern, here (3, 1). One possible result, (0, 0), says nothing, and if you get it, you simply run again.
-5. One division on the 79-hour clock turns the result into the private key. 1 ÷ 3 asks what number, times 3, lands on 1. The answer is 53, because 3 × 53 = 159, which wraps to 1.
+5. One division on the 79-hour clock turns the result into the private key: divide the second number by the first. 1 ÷ 3 asks what number, times 3, lands on 1. The answer is 53, because 3 × 53 = 159, which wraps to 1.
 
 Two limits matter.
 
-- It needs a public key to start from. In Bitcoin, an address usually hides the public key until you spend from it. A website's public key is always visible.
+- It needs a public key to start from. In Bitcoin, most kinds of address hide the public key until you spend from them. The newest kind, and the very earliest coins, show it from the start. A website's public key is always visible.
 - It needs a large, stable quantum computer. Today's machines have up to a few thousand physical qubits, and they make frequent errors. Breaking a 256-bit curve would take one to two thousand error-corrected qubits, and because many noisy qubits have to team up to make one reliable one, most estimates call for hundreds of thousands of physical qubits. The most optimistic designs need tens of thousands. Nobody knows when, or whether, such a machine will exist.
 
-Curves also do their second job here: agreeing on the secret key that encrypts a connection. That's the part with the most urgent problem, because encrypted traffic can be recorded today and decrypted later, once a big enough quantum computer exists. So the internet is already switching it to post-quantum cryptography, new locks built on different math puzzles that Shor's method doesn't help with. NIST published the first standards in 2024, and most browsers already use them to set up connections. Signatures, including website certificates and Bitcoin's, mostly haven't switched yet.
+Remember the other job curves do on the web: setting up the secret key that encrypts a connection. That's the part with the most urgent problem, because encrypted traffic can be recorded today and decrypted later, once a big enough quantum computer exists. So the internet is already switching it to post-quantum cryptography, new locks built on different math puzzles that Shor's method doesn't help with. NIST published the first standards in 2024, and most browsers already use them to set up connections. Signatures, including website certificates and Bitcoin's, mostly haven't switched yet.
 
-Bitcoin can switch too. It's software plus rules that its users agree on, and the rules can change. The tricky part is coins whose public keys are already visible on the blockchain, which would have to move to a new kind of address first.
+Bitcoin can switch too. It's software plus rules that its users agree on, and the rules can change. The tricky part is existing coins, especially those whose public keys are already visible on the blockchain. Their owners would have to move them to a new kind of address before a big enough quantum computer exists, and coins in lost wallets can't be moved at all.
 
 ## The short version
 
