@@ -96,7 +96,7 @@ export const socials = [
   { label: 'GitHub', href: 'https://github.com/mmarinovic' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/markomarinovic/' },
   { label: 'X', href: 'https://x.com/markomarinovic' },
-  { label: 'Email', href: 'mailto:marko@blankhq.co' },
+  { label: 'Email', href: 'mailto:marinovic.marko@pm.me' },
 ]
 
 export const sourceLabel = (href: string) =>
