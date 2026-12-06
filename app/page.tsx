@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { listedTexts } from '@/lib/texts'
+import { formatTextDate, listedTexts, trackLabels } from '@/lib/texts'
 import { timeline } from '@/lib/site'
-import { Page, PageHeader, Section } from '@/components/ui/page'
+import { Page, Section } from '@/components/ui/page'
+import { Timeline } from '@/components/home/timeline'
 import { TextRow } from '@/components/texts/text-row'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
-  'Software engineer in fintech, AI and blockchain. Lead software engineer and co-founder of Blank, and staff engineer at Lisk.'
+  'Software engineer interested in AI, blockchain and engineering.'
 
 export const metadata: Metadata = {
   title,
@@ -26,8 +27,12 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <Page>
-      <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <PageHeader label="About" title="Marko Marinović" />
+      <header className="flex flex-col-reverse gap-7 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className="font-serif text-[52px] sm:text-[80px] leading-[0.95] tracking-[-0.03em] font-medium text-foreground">
+          Marko
+          <br />
+          Marinović
+        </h1>
         <Image
           src="/avatar.webp"
           alt="Illustrated side profile of Marko Marinovic"
@@ -35,55 +40,47 @@ export default function Home() {
           height={1024}
           priority
           unoptimized
-          sizes="112px"
-          className="size-20 sm:size-28 rounded-2xl object-cover animate-fade-up"
+          sizes="128px"
+          className="size-24 sm:size-32 rounded-[28px] object-cover"
         />
-      </div>
+      </header>
 
-      <p className="mt-5 text-[17px] sm:text-[18px] leading-[1.6] max-w-[58ch] animate-fade-up stagger-2">
-        Software engineer in <span className="terracotta">fintech</span>,{' '}
-        <span className="terracotta">AI</span> and{' '}
-        <span className="terracotta">blockchain</span>.
-      </p>
-
-      <div className="mt-8 space-y-5 text-[17px] sm:text-[18px] leading-[1.65] max-w-[58ch] animate-fade-up stagger-2">
-        <p>
-          I&apos;m a co-founder and lead software engineer at{' '}
-          <a href="https://blankhq.co" target="_blank" rel="noopener noreferrer" className="link">
-            Blank
-          </a>
-          . We build our own products and help companies ship AI-native fintech, from strategy to production.
+      <div className="mt-8 max-w-[52ch] space-y-4">
+        <p className="font-serif text-[23px] sm:text-[27px] leading-[1.35] tracking-[-0.01em] text-foreground">
+          I&apos;m a software engineer interested in AI, blockchain and engineering.
         </p>
-        <p>
-          I started in crypto and most of what I build now is connected to
-          fintech and AI.
+        <p className="text-[17px] sm:text-[18px] leading-[1.6]">
+          I started in crypto and most of what I build now is connected to fintech and AI.
         </p>
       </div>
 
-      <Section label="Timeline">
-        <ul className="list-disc space-y-3 pl-5 text-[17px] leading-[1.6] text-foreground-muted marker:text-foreground-subtle sm:text-[18px]">
-          {timeline.map((item) => (
-            <li key={item} className="max-w-[62ch] pl-1">
-              {item}
-            </li>
-          ))}
-        </ul>
+      <Section title="Timeline">
+        <Timeline entries={timeline} />
       </Section>
 
       <Section
-        label="Latest texts"
+        title="Latest texts"
         aside={
           <Link
             href="/texts"
-            className="font-mono text-[12px] text-foreground-subtle hover:text-foreground transition-colors duration-200"
+            className="text-[14px] text-foreground-subtle hover:text-foreground transition-colors duration-200"
           >
-            All texts →
+            All texts
           </Link>
         }
       >
-        <div className="border-t border-border">
+        <div>
           {listedTexts.slice(0, 3).map((text) => (
-            <TextRow key={text.href} text={text} />
+            <TextRow
+              key={text.href}
+              item={{
+                href: text.href,
+                title: text.title,
+                date: text.date,
+                dateLabel: formatTextDate(text.date),
+                topic: trackLabels[text.track],
+              }}
+            />
           ))}
         </div>
       </Section>
