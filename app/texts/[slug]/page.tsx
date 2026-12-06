@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { formatTextDate, getText, publishedTexts, textSlug } from '@/lib/texts'
 import { author, mediaUrl } from '@/lib/site'
@@ -34,8 +35,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const footerLink =
-  'inline-flex items-center min-h-[44px] font-mono text-[12px] transition-colors duration-200'
+const footerLink = 'inline-flex items-center min-h-[44px] text-[15px] transition-colors duration-200'
+
+/** Words in the prose, at a relaxed 230 a minute. Images and code don't count. */
+function readingMinutes(body: string) {
+  const prose = body.replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  const words = prose.split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 230))
+}
 
 export default async function TextPage({ params }: Props) {
   const text = await getText((await params).slug)
@@ -44,17 +51,17 @@ export default async function TextPage({ params }: Props) {
   return (
     <Page narrow>
       <article>
-        <header className="mb-12">
-          <p className="label">{text.label}</p>
-          <h1 className="mt-4 text-[34px] sm:text-[48px] font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
+        <header className="mb-12 sm:mb-14">
+          <h1 className="font-serif text-[40px] sm:text-[58px] font-medium leading-[1.02] tracking-[-0.025em] text-foreground text-balance">
             {text.title}
           </h1>
-          <time
-            dateTime={text.date}
-            className="mt-5 block font-mono text-[12px] text-foreground-subtle tabular-nums"
-          >
-            {formatTextDate(text.date)}
-          </time>
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14.5px] text-foreground-subtle">
+            <span className="text-foreground-muted">{text.label}</span>
+            <time dateTime={text.date} className="tabular-nums">
+              {formatTextDate(text.date)}
+            </time>
+            <span>{readingMinutes(text.body)} min read</span>
+          </p>
         </header>
 
         <Markdown>{text.body}</Markdown>
@@ -68,14 +75,14 @@ export default async function TextPage({ params }: Props) {
               className={`${footerLink} gap-1.5 text-foreground hover:text-accent-ink`}
             >
               Read the full writeup
-              <span aria-hidden="true">→</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>
         )}
 
         <div className="mt-11 pt-3 border-t border-border">
           <Link href="/texts" className={`${footerLink} text-foreground-subtle hover:text-foreground`}>
-            ← All texts
+            All texts
           </Link>
         </div>
       </article>

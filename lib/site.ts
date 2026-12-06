@@ -102,29 +102,35 @@ export const socials = [
 export const sourceLabel = (href: string) =>
   href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
-export const timeline = [
-  'Spent high school playing video games, mostly Guild Wars and World of Warcraft',
-  'Wrote my first line of code in high school. HTML and CSS, a button that showed an alert on click, and I was hooked',
-  'Wrote most of my high school code on paper, plus some C on an actual computer. For and while loops blew my mind',
-  'Went to FESB to study computing',
-  'Found ASP.NET MVC and C#. Mind blown, again',
-  "Studied databases and was sure I'd end up a database engineer writing SQL all day",
-  'Built Authink with a few friends. It won an award at Microsoft Imagine VIP in Russia, then several more',
-  'Started pushing code for my university, building products for students',
-  'Landed a great internship at an LA company that had opened an office in Croatia',
-  'Went from intern to senior lead over a couple of years',
-  'Joined a food delivery startup on the side to build their tech',
-  "Got a call to build a crypto exchange as a side gig. That's how I found the space, and Ethereum",
-  'Built that exchange and got deep into smart contracts and crypto',
-  'Went full time on a more serious exchange. Then the funding stopped',
-  'Started Blank with friends to bring our freelance work under one roof',
-  'Freelanced for a Swiss carsharing company',
-  'NFTs happened. Launched a bunch of collections',
-  'Worked on DeFi, then got a call to build a token integration for a crypto casino',
-  'AI was starting to be a thing. Built a GPU lending marketplace and an AI apps marketplace',
-  'Kept working in fintech, traditional and crypto',
-  'Stablecoins are cool, so I joined Lisk. Still there now',
-  'These days I mostly think about AI in fintech, and about using swarms of agents to build software crazy fast',
-  'Crypto is still cool',
-  'Ran a couple of marathons, best 3:18',
+export interface TimelineEntry {
+  text: string
+  /** Done alongside the main path, drawn as a branch. */
+  side?: boolean
+}
+
+export const timeline: TimelineEntry[] = [
+  { text: 'Spent high school playing video games, mostly Guild Wars and World of Warcraft' },
+  { text: 'Wrote my first line of code in high school. HTML and CSS, a button that showed an alert on click, and I was hooked' },
+  { text: 'Wrote most of my high school code on paper, plus some C on an actual computer. For and while loops blew my mind' },
+  { text: 'Went to FESB to study computing' },
+  { text: 'Found ASP.NET MVC and C#. Mind blown, again' },
+  { text: "Studied databases and was sure I'd end up a database engineer writing SQL all day" },
+  { text: 'Built Authink with a few friends. It won an award at Microsoft Imagine VIP in Russia, then several more', side: true },
+  { text: 'Started pushing code for my university, building products for students' },
+  { text: 'Landed a great internship at an LA company that had opened an office in Croatia' },
+  { text: 'Went from intern to senior lead over a couple of years' },
+  { text: 'Joined a food delivery startup on the side to build their tech', side: true },
+  { text: "Got a call to build a crypto exchange as a side gig. That's how I found the space, and Ethereum", side: true },
+  { text: 'Built that exchange and got deep into smart contracts and crypto' },
+  { text: 'Went full time on a more serious exchange. Then the funding stopped' },
+  { text: 'Started Blank with friends to bring our freelance work under one roof' },
+  { text: 'Freelanced for a Swiss carsharing company', side: true },
+  { text: 'NFTs happened. Launched a bunch of collections' },
+  { text: 'Worked on DeFi, then got a call to build a token integration for a crypto casino' },
+  { text: 'AI was starting to be a thing. Built a GPU lending marketplace and an AI apps marketplace' },
+  { text: 'Kept working in fintech, traditional and crypto' },
+  { text: 'Stablecoins are cool, so I joined Lisk. Still there now' },
+  { text: 'These days I mostly think about AI in fintech, and about using swarms of agents to build software crazy fast' },
+  { text: 'Crypto is still cool' },
+  { text: 'Ran a couple of marathons, best 3:18' },
 ]
