@@ -10,7 +10,7 @@ We wanted something cool and free, with no ads, and with exactly the pictures sh
 
 It didn't stay a coloring app for long. Today it's a castle of games for kids about color, learning and thinking. There are 50+ things to do across rooms called Color, Paint, Draw, Make, Learn, Think and Play, plus My stuff, which keeps everything a child has made.
 
-![The Crayon Castle home screen, "Welcome to the castle!", with eight colorful room cards: Color, Paint, Draw, Make, Learn, Think, Play and My stuff, each showing how many things there are to do](/images/i-built-the-kids-app-i-couldnt-find/home.jpg)
+![The Crayon Castle home screen, "Welcome to the castle!", with eight colorful room cards: Color, Paint, Draw, Make, Learn, Think, Play and My stuff, each showing how many things there are to do](/images/i-built-the-kids-app-i-couldnt-find/v2/home.jpg)
 
 ## What I didn't want
 
@@ -39,7 +39,7 @@ The first version was coloring pages, and most of its features came out of watch
 
 Every round of feedback went straight to the agent, and the fix was usually ready before she'd finished her next picture.
 
-![Coloring Kitty Cat: Fill, Paint, Pen, Stickers and Inspire me on the left, and a big crayon palette on the right](/images/i-built-the-kids-app-i-couldnt-find/color.jpg)
+![Coloring Kitty Cat: Fill, Paint, Pen, Stickers and Inspire me on the left, and a big crayon palette on the right](/images/i-built-the-kids-app-i-couldnt-find/v2/color.jpg)
 
 Coloring is still there, with hundreds of pictures to choose from. But once the coloring worked, the question changed. Not "what else can we color?" but "what else can a kid do with color?"
 
@@ -49,7 +49,7 @@ Coloring is still there, with hundreds of pictures to choose from. But once the 
 
 Every color is an instrument: piano, marimba, bells, flute, harp, music box, kalimba and drum. You paint lines on the music paper, and they sing while you paint. Press "Play my song" and a glowing line sweeps across and plays your picture back, slow like a turtle or fast like a rabbit. Or tap "Songs", and Twinkle Twinkle paints itself so you can paint on top of it.
 
-![A child paints three colorful lines with bells, harp and marimba in Crayon Castle's Music painting, then taps Play my song and a glowing playhead plays the lines back as a tune](/images/i-built-the-kids-app-i-couldnt-find/music-painting-sound.mp4)
+![A child paints three colorful lines with bells, harp and marimba in Crayon Castle's Music painting, then taps Play my song and a glowing playhead plays the lines back as a tune](/images/i-built-the-kids-app-i-couldnt-find/v2/music-painting-sound.mp4)
 
 Turn the sound on for this one.
 
@@ -59,7 +59,7 @@ It's in the Paint room because it's about joy, not brain training. It's just mus
 
 Pick a letter or a number. A big outline appears with a numbered dot where you start and an arrow showing the way. Follow it with your finger, and every stroke fills in with a new color. When the letter is done, stars pop and it says "You wrote B!"
 
-![A finger traces the letter B stroke by stroke, following a numbered start dot and pink arrows, each stroke filling in a new color until stars pop and the board says "You wrote B!"](/images/i-built-the-kids-app-i-couldnt-find/trace-letters.mp4)
+![A finger traces the letter B stroke by stroke, following a numbered start dot and pink arrows, each stroke filling in a new color until stars pop and the board says "You wrote B!"](/images/i-built-the-kids-app-i-couldnt-find/v2/trace-letters.mp4)
 
 It has the capital letters and numbers in English, and all 31 letters in Croatian, including Č, Ć, Đ, Š and Ž. It's practice for letter shapes and stroke order. A finger on glass isn't a pencil, so it doesn't pretend to teach handwriting.
 
@@ -67,7 +67,7 @@ It has the capital letters and numbers in English, and all 31 letters in Croatia
 
 A dark light table with lamps, mirrors and gems. You tap the mirrors to turn them, the beams swing to follow, and every gem wants its own color of light. Then a prism splits white light into red, green and blue, and the puzzle quietly teaches something surprising: light mixes to white, while ink mixes to dark.
 
-![On a dark light table, a finger taps three mirrors one by one, turning them so the red, green and blue beams from a prism swing around to reach the gems until every gem glows](/images/i-built-the-kids-app-i-couldnt-find/sunbeam-split.mp4)
+![On a dark light table, a finger taps three mirrors one by one, turning them so the red, green and blue beams from a prism swing around to reach the gems until every gem glows](/images/i-built-the-kids-app-i-couldnt-find/v2/sunbeam-split.mp4)
 
 It lives in the Think room. Before you turn a mirror you have to guess where the light will go, then check, and that's the fun part.
 
@@ -75,7 +75,7 @@ It lives in the Think room. Before you turn a mirror you have to guess where the
 
 A board game for two: a grown-up and a kid, two kids passing the tablet, or a kid against the friendly Castle Knight. Spin or roll, then hop your crayon along the numbered squares while you count out loud. Every square you pass gets a splash of paint. First to the castle wins.
 
-![Two players take turns on Rainbow road: a finger taps the dice, then hops the player's token square by square along the numbered road, leaving a paint splash on each square](/images/i-built-the-kids-app-i-couldnt-find/rainbow-road.mp4)
+![Two players are picked on the "Who is racing?" screen, then take turns on Rainbow road: a finger taps the dice, then hops the player's token square by square along the numbered road, leaving a paint splash on each square](/images/i-built-the-kids-app-i-couldnt-find/v2/rainbow-road.mp4)
 
 The numbers are the point. You say each one out loud as you hop, so counting turns into a race to the castle. The road grows with the child too: 10 squares and a spinner to start, then dice, then two dice that add up, up to a road of 100.
 
