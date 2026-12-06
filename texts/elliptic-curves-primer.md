@@ -42,6 +42,8 @@ The second ingredient is a curve. Bitcoin's is written y² = x³ + 7. Pick a num
 
 ![The curve y² = x³ + 7 drawn on a grid: a smooth line that comes in from the top right, bends around the left side near x = −1.9, and goes back out to the bottom right, mirrored across the horizontal axis](/images/elliptic-curves-primer/v3/curve-y2-x3-7.svg)
 
+Why add 7, and not 5 or 8? The 7 isn't special on its own. Almost any number gives a curve like this one. Only 0 is ruled out: y² = x³ has a sharp point at the center, where the adding rule in the next section breaks. The number works like a dial. Different numbers give curves with different numbers of points, and designers keep turning the dial until that count is a prime number, for the same reason the clock above should be prime-sized: nothing gets stuck in a smaller loop. For Bitcoin's clock, 7 is the smallest number that gives a prime count. The number you add doesn't have to be prime itself. It just happens to be here.
+
 P-256 has a slightly different formula, but the same shape and the same rules.
 
 ## Adding two points
@@ -73,7 +75,7 @@ As you can see in the video:
 3. Go through every x from 0 to 96. Work out x³ + 7 and wrap it around the 97-hour clock. For x = 5, that's 132, which wraps to 35.
 4. Keep every y whose y × y wraps to the same number. 36 × 36 is 1,296, which also wraps to 35, and so does 61 × 61. So x = 5 gets two dots. Some x values have no y that fits, and get no dots.
 5. Every column gets the same treatment. For x = 65, x³ + 7 is 274,632, which wraps to 25, and the dots are at y = 5 and y = 92.
-6. You end up with 78 dots. Add the invisible zero point from the last section, and the curve has 79 points in all. The dots mirror each other across the middle of the grid, because y and 97 − y always give the same y × y on this clock.
+6. You end up with 78 dots. Add the invisible zero point from the last section, and the curve has 79 points in all. 79 is a prime number, which is exactly what you want. With + 8 instead of + 7, this clock would give 84 points, which isn't prime. The dots mirror each other across the middle of the grid, because y and 97 − y always give the same y × y on this clock.
 7. The adding rule still works. A line through G = (1, 28) and 2G = (68, 81) runs off one edge of the grid and comes back on the opposite edge, like Pac-Man. Its third hit is (53, 59), and flipping it gives (53, 38), which is G + 2G = 3G.
 
 ## From a private key to a public key
@@ -133,7 +135,7 @@ In practice, keys that do get stolen are almost never broken by math. They leak 
 
 ## Two curves
 
-Bitcoin's curve is called secp256k1. P-256 is also called secp256r1. Both are the same machine with different settings.
+Bitcoin's curve is called secp256k1. P-256 is also called secp256r1. Both are the same machine with different settings, and neither was invented for Bitcoin. Both come from a list of standard curves called SEC 2, published in 2000 by a group of companies led by Certicom. Bitcoin's creator picked secp256k1 from that list.
 
 Bitcoin's settings are very simple, the 7 in y² = x³ + 7 and a clock of a specific, easy-to-describe size. P-256's settings include a long number derived from a starting value that the NSA supplied in the 1990s with no explanation. For years people wondered whether it hid a trapdoor, and that's one reason people trusted simple curves more. In 2026, [researchers reported](https://www.anthropic.com/news/ecdsa-curve-origins) that the starting value came from an ordinary random-number generator seeded from a computer's clock in 1997, which makes a hidden trapdoor much less likely.
 
