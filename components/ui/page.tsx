@@ -6,7 +6,7 @@ export function Page({
   narrow?: boolean
 }) {
   return (
-    <div className="relative min-h-screen pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-hidden">
+    <div className="relative min-h-screen pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-x-clip">
       <div className={`relative mx-auto px-5 sm:px-6 ${narrow ? 'max-w-[680px]' : 'max-w-[720px]'}`}>
         {children}
       </div>
