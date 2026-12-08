@@ -160,6 +160,11 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   }
 }
 
+/* Portrait: colour in light, black and white in dark. Keyed off the theme class, not the OS. */
+.portrait-bw { display: none; }
+.dark .portrait-color { display: none; }
+.dark .portrait-bw { display: block; }
+
 .theme-icon { display: none; }
 :root:not(.dark) .theme-icon-moon { display: block; }
 .dark .theme-icon-sun { display: block; }
