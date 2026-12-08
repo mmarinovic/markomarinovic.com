@@ -59,32 +59,32 @@
 }
 
 .dark {
-  /* Catppuccin Mocha, the theme used in Neovim and Rex */
+  /* Neutral near-black, monochrome. Visual reference: letters.thedankoe.com */
   color-scheme: dark;
 
-  --background: #1e1e2e; /* base */
-  --surface: #181825; /* mantle */
-  --surface-hover: #313244; /* surface0 */
+  --background: #0a0a0a;
+  --surface: #141414;
+  --surface-hover: #1c1c1c;
 
-  --foreground: #cdd6f4; /* text */
-  --foreground-muted: #bac2de; /* subtext1 */
-  --foreground-subtle: #9399b2; /* overlay2 */
+  --foreground: #f2f2f2;        /* titles */
+  --foreground-muted: #d4d4d4;  /* body text */
+  --foreground-subtle: #a3a3a3; /* meta, dates, inactive nav */
 
-  --border: #313244; /* surface0 */
-  --border-strong: #45475a; /* surface1 */
+  --border: #262626;
+  --border-strong: #3a3a3a;
 
-  --accent: #fab387; /* peach */
-  --accent-ink: #fab387;
-  --on-accent: #1e1e2e;
+  --accent: #f2f2f2;
+  --accent-ink: #f2f2f2;
+  --on-accent: #0a0a0a;
 
-  --terracotta: #fab387;
+  --terracotta: #f2f2f2;        /* timeline main dots, HEAD tag border */
 
-  --nav: rgba(30, 30, 46, 0.78);
+  --nav: rgba(10, 10, 10, 0.8);
 
-  --code-bg: #181825; /* mantle */
-  --code-text: #cdd6f4;
+  --code-bg: #141414;
+  --code-text: #d4d4d4;
 
-  --graph-side: #cba6f7; /* mauve */
+  --graph-side: #8a8a8a;        /* timeline side branch and side dots */
 }
 
 * {
