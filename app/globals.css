@@ -87,34 +87,6 @@
   --graph-side: #cba6f7; /* mauve */
 }
 
-.gradient {
-  color-scheme: dark;
-
-  --background: transparent;
-  --surface: rgba(255, 255, 255, 0.08);
-  --surface-hover: rgba(255, 255, 255, 0.14);
-
-  --foreground: #ffffff;
-  --foreground-muted: #fff7f2;
-  --foreground-subtle: #fff7f2;
-
-  --border: rgba(255, 255, 255, 0.22);
-  --border-strong: rgba(255, 255, 255, 0.45);
-
-  --accent: #2a0814;
-  --accent-ink: #ffffff;
-  --on-accent: #ffffff;
-
-  --terracotta: #ffe082;
-
-  --nav: rgba(42, 8, 20, 0.5);
-
-  --code-bg: rgba(26, 8, 16, 0.55);
-  --code-text: #ffffff;
-
-  --graph-side: #ffc6e0;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -188,106 +160,9 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   }
 }
 
-.gradient-field {
-  display: none;
-}
-
-html.gradient {
-  background: linear-gradient(128deg, #7b1fa2 0%, #9c1458 48%, #a33a10 100%);
-}
-
-html.gradient .gradient-field {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: linear-gradient(128deg, #7b1fa2 0%, #9c1458 48%, #a33a10 100%);
-}
-
-.gradient-spin {
-  position: absolute;
-  inset: -30%;
-  animation: gradient-spin 40s linear infinite;
-}
-
-.gradient-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(36px);
-  will-change: transform;
-}
-
-.gradient-blob-a {
-  width: 72vw;
-  height: 72vw;
-  left: -12%;
-  top: -22%;
-  background: #4a148c;
-  animation: gradient-drift-a 16s ease-in-out infinite alternate;
-}
-
-.gradient-blob-b {
-  width: 58vw;
-  height: 58vw;
-  right: -16%;
-  top: 6%;
-  background: #ad1457;
-  animation: gradient-drift-b 20s ease-in-out infinite alternate;
-}
-
-.gradient-blob-c {
-  width: 80vw;
-  height: 60vw;
-  left: 6%;
-  bottom: -24%;
-  background: #6b2408;
-  animation: gradient-drift-c 18s ease-in-out infinite alternate;
-}
-
-.gradient-blob-d {
-  width: 42vw;
-  height: 42vw;
-  left: 32%;
-  top: 28%;
-  background: #880e4f;
-  animation: gradient-drift-d 24s ease-in-out infinite alternate;
-}
-
-@keyframes gradient-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes gradient-drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(22vw, 14vh, 0) scale(1.28); }
-}
-
-@keyframes gradient-drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to { transform: translate3d(-20vw, 16vh, 0) scale(0.82); }
-}
-
-@keyframes gradient-drift-c {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(16vw, -18vh, 0) scale(1.32); }
-}
-
-@keyframes gradient-drift-d {
-  from { transform: translate3d(0, 0, 0) scale(0.88); }
-  to { transform: translate3d(-14vw, -16vh, 0) scale(1.22); }
-}
-
-@media (max-width: 640px) {
-  .gradient-blob { filter: blur(22px); }
-}
-
 .theme-icon { display: none; }
-:root:not(.dark):not(.gradient) .theme-icon-moon { display: block; }
-.dark .theme-icon-spark { display: block; }
-.gradient .theme-icon-sun { display: block; }
+:root:not(.dark) .theme-icon-moon { display: block; }
+.dark .theme-icon-sun { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -298,8 +173,6 @@ html.gradient .gradient-field {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .gradient-spin,
-  .gradient-blob { animation: none !important; }
 }
 
 /* Timeline, drawn as a git history: main line, side branches, HEAD at the end. */
@@ -377,8 +250,6 @@ html.gradient .gradient-field {
   vertical-align: 2px;
   color: var(--foreground);
 }
-.gradient .commit-dot { box-shadow: none; }
-.gradient .commit-head .commit-dot { box-shadow: 0 0 18px 2px var(--terracotta); }
 
 /* The one moving piece: the history draws itself as you read down it. */
 @supports (animation-timeline: view()) {

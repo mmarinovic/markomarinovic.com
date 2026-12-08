@@ -5,7 +5,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Nav } from '@/components/layout/nav'
 import { Footer } from '@/components/layout/footer'
-import { GradientField } from '@/components/layout/gradient-field'
 import { KeyboardShortcuts } from '@/components/layout/keyboard-shortcuts'
 import { ThemeProvider } from '@/components/theme/theme-provider'
 import { themeInitScript } from '@/lib/theme'
@@ -38,7 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} font-sans bg-background text-foreground-muted antialiased`}>
-        <GradientField />
         <ThemeProvider>
           <div className="relative z-1">
             <Nav />
