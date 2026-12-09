@@ -14,12 +14,8 @@ export function Nav() {
         <Link
           href="/"
           aria-current={pathname === '/' ? 'page' : undefined}
-          className="group inline-flex items-center gap-2.5 min-h-[44px] font-serif text-[19px] font-medium tracking-[-0.01em] text-foreground"
+          className="inline-flex items-center min-h-[44px] font-serif text-[19px] font-medium tracking-[-0.01em] text-foreground"
         >
-          <span
-            aria-hidden="true"
-            className="size-2 rounded-full bg-accent-ink shadow-[0_0_12px_var(--accent-ink)] transition-transform duration-300 group-hover:scale-125"
-          />
           <span>
             Marko<span className="hidden sm:inline"> Marinović</span>
           </span>
