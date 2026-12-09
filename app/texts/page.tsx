@@ -10,7 +10,7 @@ const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
 
 export const metadata: Metadata = {
   title,
-  description: 'Notes on life, building software and working with AI.',
+  description: 'Notes on life and building software.',
   alternates: { canonical: '/texts' },
   openGraph: { title, type: 'website', images: ['/og.jpg'] },
 }
@@ -19,7 +19,7 @@ export default function Texts() {
   return (
     <Page>
       <PageHeader title="Texts">
-        <p>Notes on life, building software and working with AI.</p>
+        <p>Notes on life and building software.</p>
       </PageHeader>
 
       <TextsIndex
