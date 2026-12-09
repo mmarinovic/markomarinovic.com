@@ -10,8 +10,7 @@ const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
 
 export const metadata: Metadata = {
   title,
-  description:
-    'Texts on money systems, AI in production, and the craft of building software - ledgers, reconciliation, payment rails, and what agents cost to run.',
+  description: 'Notes on life, building software and working with AI.',
   alternates: { canonical: '/texts' },
   openGraph: { title, type: 'website', images: ['/og.jpg'] },
 }
