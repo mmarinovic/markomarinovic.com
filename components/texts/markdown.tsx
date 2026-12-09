@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { mediaUrl } from '@/lib/site'
+import { ZoomImage } from '@/components/texts/zoom-image'
 import { InViewVideo } from '@/components/texts/in-view-video'
 import { widgets } from '@/components/texts/widgets'
 
@@ -79,7 +79,7 @@ const components: Components = {
     }
     return (
       <div className="my-10">
-        <Image src={source} alt={altText} width={0} height={0} unoptimized className={frame} />
+        <ZoomImage src={source} alt={altText} className={frame} />
       </div>
     )
   },

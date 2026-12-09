@@ -49,7 +49,8 @@ export function KeyboardShortcuts() {
 
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return
-      if (dialog.current?.open) return
+      // Any open modal (shortcuts, an enlarged image) keeps the keys to itself.
+      if (document.querySelector('dialog[open]')) return
       const { key } = event
 
       if (pending) {

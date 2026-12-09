@@ -10,7 +10,7 @@ Knowing a motion and having it in your fingers are two different things. The sec
 
 The name is a nod to the game I spent high school in. Everything else is original: the zones, the quest givers, the story and the jokes.
 
-![A World of Vim boss fight in a full Neovim window: a page of TypeScript with glowing tracks to walk onto, the keys and clock along the top, and the quest panel on the right showing 0 of 8 tracks, keys 7 / par 40 and the time left](/images/world-of-vim/v2/game.jpg)
+![A World of Vim boss fight in a full Neovim window: a page of TypeScript with glowing tracks to walk onto, the keys and clock along the top, and the quest panel on the right showing 0 of 8 tracks, keys 7 / par 40 and the time left](/images/world-of-vim/v3/game.jpg)
 
 ## How it plays
 
@@ -21,11 +21,11 @@ The name is a nod to the game I spent high school in. Everything else is origina
 - Findfar Cliffs is `f t ; ,` and the line jumps
 - then insert mode, deleting and changing, text objects, copy and paste, big jumps, search and replace, the dot command, and finally macros in the Macro Citadel
 
-![The World of Vim map in a full Neovim window: level, XP bar and stars at the top, the zones with their keys and status, and the selected zone's story and quest trail](/images/world-of-vim/v2/map.jpg)
+![The World of Vim map in a full Neovim window: level, XP bar and stars at the top, the zones with their keys and status, and the selected zone's story and quest trail](/images/world-of-vim/v3/map.jpg)
 
 Each zone has a quest giver who tells you what you're about to learn, with a tip for your hands, then three learn quests, optional practice, and a boss with a time limit. Beat the boss and the next zone opens. Along the way you earn XP, stars and achievements, like *No Arrows Attached* or *Macro Mage*.
 
-![A boss offer in a full Neovim window: Forester Hollis, the Hollow Stag, the h j k l keycaps, a tip, the reward, and a or d to accept or decline](/images/world-of-vim/v2/quest.jpg)
+![A boss offer in a full Neovim window: Forester Hollis, the Hollow Stag, the h j k l keycaps, a tip, the reward, and a or d to accept or decline](/images/world-of-vim/v3/quest.jpg)
 
 There are two kinds of challenge. In a move challenge you walk onto a glowing spot. In an edit challenge you make your buffer match a target shown next to it, with the differences highlighted as you type.
 
