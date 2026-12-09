@@ -10,7 +10,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       enableSystem
       enableColorScheme={false}
       disableTransitionOnChange
-      themes={['light', 'dark', 'gradient']}
+      themes={['light', 'dark']}
     >
       {children}
     </NextThemesProvider>

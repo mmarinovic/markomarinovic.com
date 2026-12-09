@@ -33,16 +33,29 @@ export default function Home() {
           <br />
           Marinović
         </h1>
-        <Image
-          src="/avatar.webp"
-          alt="Illustrated side profile of Marko Marinovic"
-          width={1024}
-          height={1024}
-          priority
-          unoptimized
-          sizes="128px"
-          className="size-24 sm:size-32 rounded-[28px] object-cover"
-        />
+        <span className="portrait relative block size-24 shrink-0 sm:size-32">
+          <Image
+            src="/avatar.webp"
+            alt="Illustrated side profile of Marko Marinovic"
+            width={1024}
+            height={1024}
+            priority
+            unoptimized
+            sizes="128px"
+            className="portrait-color size-full rounded-[28px] object-cover"
+          />
+          <Image
+            src="/portrait-bw.jpg"
+            alt=""
+            aria-hidden="true"
+            width={1024}
+            height={1024}
+            priority
+            unoptimized
+            sizes="128px"
+            className="portrait-bw absolute inset-0 size-full rounded-[28px] object-cover"
+          />
+        </span>
       </header>
 
       <div className="mt-8 max-w-[52ch] space-y-4">

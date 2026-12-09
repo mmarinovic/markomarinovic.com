@@ -13,8 +13,8 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 ## Layout
 
 - `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `texts/`, `work/`
-- `components/layout/` - nav, footer, gradient background
-- `components/theme/` - next-themes provider and the light/dark/gradient toggle
+- `components/layout/` - nav, footer
+- `components/theme/` - next-themes provider and the light/dark toggle
 - `components/ui/` - shared page frame: `Page`, `PageHeader`, `Section`
 - `components/texts/` - text list row and the markdown renderer
 - `components/work/` - project card and project icons
@@ -38,7 +38,7 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 
 ## Before a pull request
 
-Run `bun run lint`, `bunx tsc --noEmit` and `bun run build`. For a change you can see, run the built site with `bun run start` and check the page in light, dark and gradient themes.
+Run `bun run lint`, `bunx tsc --noEmit` and `bun run build`. For a change you can see, run the built site with `bun run start` and check the page in light and dark themes.
 
 ## Shipping
 

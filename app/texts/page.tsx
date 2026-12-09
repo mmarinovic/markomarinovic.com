@@ -24,14 +24,12 @@ export default function Texts() {
       </PageHeader>
 
       <TextsIndex
-        labels={trackLabels}
         texts={listedTexts.map((text) => ({
           href: text.href,
           title: text.title,
           date: text.date,
           dateLabel: month.format(new Date(`${text.date}T00:00:00Z`)),
           topic: trackLabels[text.track],
-          track: text.track,
         }))}
       />
     </Page>
