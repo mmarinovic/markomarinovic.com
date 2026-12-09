@@ -7,7 +7,7 @@ export const navLinks = [
   { href: '/texts', label: 'Texts' },
 ] as const
 
-export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud'
+export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'worldOfVim' | 'dotfiles' | 'database' | 'cloud'
 
 export interface Project {
   name: string
@@ -81,6 +81,14 @@ export const projects: Project[] = [
     tag: 'Open source',
     meta: 'Built with my daughter',
     repo: 'https://github.com/mmarinovic/crayon-castle',
+  },
+  {
+    name: 'World of Vim',
+    href: 'https://github.com/mmarinovic/wov.nvim',
+    desc: 'Learn Vim as a small RPG inside Neovim.',
+    icon: 'worldOfVim',
+    tag: 'Open source',
+    repo: 'https://github.com/mmarinovic/wov.nvim',
   },
   {
     name: '.dotfiles',

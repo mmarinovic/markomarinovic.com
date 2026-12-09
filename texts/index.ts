@@ -2,6 +2,13 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "I turned learning Vim into an RPG",
+    date: "2026-12-09",
+    description: "World of Vim is a small RPG inside Neovim: eleven zones, quest givers, bosses and XP, where every challenge has a par worked out by a solver and a coach that tells you where your keys went.",
+    href: "/texts/world-of-vim",
+    track: 'engineering',
+  },
+  {
     title: "The curves that protect the internet",
     date: "2026-12-05",
     description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas.",
