@@ -160,10 +160,10 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   }
 }
 
-/* Portrait: colour in light, black and white in dark. Keyed off the theme class, not the OS. */
-.portrait-bw { display: none; }
-.dark .portrait-color { display: none; }
-.dark .portrait-bw { display: block; }
+/* Portrait: on black in light mode, on white in dark mode, so it stands out from the page. Keyed off the theme class, not the OS. */
+.portrait-dark { display: none; }
+.dark .portrait-light { display: none; }
+.dark .portrait-dark { display: block; }
 
 .theme-icon { display: none; }
 :root:not(.dark) .theme-icon-moon { display: block; }
