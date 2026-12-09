@@ -206,6 +206,26 @@ So should you panic? Not yet. Two limits matter.
 - It needs a public key to start from. In Bitcoin, most kinds of address hide the public key until you spend from them. The newest kind, and the very earliest coins, show it from the start. A website's public key is always visible.
 - It needs a large, stable quantum computer. Today's machines have up to a few thousand physical qubits, and they make frequent errors. Breaking a 256-bit curve would take one to two thousand error-corrected qubits, and because many noisy qubits have to team up to make one reliable one, most estimates call for hundreds of thousands of physical qubits. The most optimistic designs need tens of thousands. Nobody knows when, or whether, such a machine will exist.
 
+### The race at spend time
+
+The first limit is weaker than it looks. Hiding your public key protects you only until you spend. The moment you send a transaction, the key is out in the open, and your coins sit there until a miner confirms it. Bitcoin finds a block every 10 minutes on average. Could an attacker recover your key inside that window and send your coins somewhere else first?
+
+In December 2026, five researchers, four of them from Google Quantum AI, published [a paper](https://arxiv.org/abs/2612.13694) that asks exactly that. Their answer rests on one observation: most of Shor's method doesn't need your key at all.
+
+The work splits in two. The first part needs only the curve and the shared starting point, so it can run before any target appears. The machine is *primed*, and then it waits. The second part starts when a public key shows up, and it's the only part that has to race the clock. Worse, one primed machine can go after many keys, one at a time, paying only for the second part each time.
+
+Then they split that second part across a fleet. Their estimate:
+
+- On one primed machine, a Bitcoin key takes about 292 seconds.
+- Spread across at most 13 machines linked by a quantum network, or at most 37 linked by ordinary networking, it takes about 21 seconds.
+- That raises the chance of finishing before the next block from about 61% to about 96%.
+
+Ethereum makes a new block every 12 seconds, which was too fast for this kind of race. For the first time, the paper puts it within reach too. And Ethereum shows an account's public key in its first outgoing transaction, so most keys there are exposed long before any race starts.
+
+Now read the fine print. This is a preprint, not yet peer-reviewed. It assumes fast quantum hardware, with error correction running about once a microsecond, and each machine needs 1,457 error-corrected qubits. The paper doesn't say how many physical qubits that takes. No such machine exists today, let alone 13 of them.
+
+But the direction is clear. Hiding your key won't save you, and neither will spending fast. The authors' conclusion is that only new signatures, built on post-quantum math, will.
+
 Remember the other job curves do on the web: setting up the secret key that encrypts a connection. That's where the problem is most urgent. Encrypted traffic can be recorded today and decrypted later, once a big enough quantum computer exists.
 
 So the internet isn't waiting. It's already switching that job to post-quantum cryptography: new locks built on different math puzzles that Shor's method doesn't help with. NIST published the first standards in 2024, and most browsers already use them to set up connections. Signatures, including website certificates and Bitcoin's, mostly haven't switched yet.
