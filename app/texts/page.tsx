@@ -20,7 +20,7 @@ export default function Texts() {
   return (
     <Page>
       <PageHeader title="Texts">
-        <p>On money systems, AI in production, and the craft of building software.</p>
+        <p>Notes on life, building software and working with AI.</p>
       </PageHeader>
 
       <TextsIndex
