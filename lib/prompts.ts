@@ -10,6 +10,8 @@ export interface Prompt {
   href: `/prompts/${string}`
   /** The model the prompt is written for, such as "Nano Banana". */
   model: string
+  /** Share image for this prompt; falls back to the site's /og.jpg. */
+  image?: `/${string}`
   draft?: boolean
 }
 

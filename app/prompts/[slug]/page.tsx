@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPrompt, promptSlug, publishedPrompts } from '@/lib/prompts'
 import { formatTextDate } from '@/lib/texts'
-import { author } from '@/lib/site'
+import { author, mediaUrl } from '@/lib/site'
 import { Page } from '@/components/ui/page'
 import { Markdown } from '@/components/texts/markdown'
 import { PromptBox } from '@/components/prompts/prompt-box'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: prompt.description,
     alternates: { canonical: `/prompts/${slug}` },
-    openGraph: { title, description: prompt.description, type: 'article', images: ['/og.jpg'] },
+    openGraph: { title, description: prompt.description, type: 'article', images: [prompt.image ? `${mediaUrl}${prompt.image}` : '/og.jpg'] },
     twitter: { card: 'summary_large_image' },
   }
 }
