@@ -34,7 +34,9 @@ Because it's one chat, the model sees everything it already made, and each new p
 
 ## The prompt
 
-![The Christmas studio prompt on a card, ready to paste into Gemini](/images/my-own-christmas-photo-studio/prompt-card.png)
+It's also on its own page, with a copy button: [Christmas studio](/prompts/christmas-studio).
+
+![The Christmas studio prompt on a card, ready to paste into Gemini](/images/my-own-christmas-photo-studio/card.png)
 
 ```
 These photos are my family. Keep every face exactly as it is: same features, same ages, same skin tones. A child stays a child, a baby stays a baby.

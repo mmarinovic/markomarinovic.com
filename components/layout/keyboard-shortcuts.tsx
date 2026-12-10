@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 
 export const openShortcutsEvent = 'shortcuts:open'
 
-const goTo: Record<string, string> = { h: '/', w: '/work', t: '/texts' }
+const goTo: Record<string, string> = { h: '/', w: '/work', t: '/texts', p: '/prompts' }
 
 const shortcuts: [keys: string[], action: string][] = [
   [['j'], 'Next item, or scroll down'],
@@ -15,6 +15,7 @@ const shortcuts: [keys: string[], action: string][] = [
   [['g', 'h'], 'Go home'],
   [['g', 'w'], 'Go to work'],
   [['g', 't'], 'Go to texts'],
+  [['g', 'p'], 'Go to prompts'],
   [['?'], 'Show these shortcuts'],
 ]
 
