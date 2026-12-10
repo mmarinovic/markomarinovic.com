@@ -5,6 +5,7 @@ export const author = 'Marko Marinovic'
 export const navLinks = [
   { href: '/work', label: 'Work' },
   { href: '/texts', label: 'Texts' },
+  { href: '/prompts', label: 'Prompts' },
 ] as const
 
 export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud'

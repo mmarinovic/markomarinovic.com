@@ -12,16 +12,19 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 
 ## Layout
 
-- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `texts/`, `work/`
+- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `texts/`, `prompts/`, `work/`
 - `components/layout/` - nav, footer
 - `components/theme/` - next-themes provider and the light/dark toggle
 - `components/ui/` - shared page frame: `Page`, `PageHeader`, `Section`
 - `components/texts/` - text list row and the markdown renderer
+- `components/prompts/` - the prompt box and its copy button
 - `components/work/` - project card and project icons
 - `lib/site.ts` - site URL, nav links, projects, socials, timeline
 - `lib/texts.ts` - text types, sorting, date formatting and `getText` for a page
 - `lib/theme.ts` - the inline script that sets the theme class before paint
 - `texts/index.ts` - the list of texts (data only); `texts/<slug>.md` - one markdown file per entry
+- `prompts/index.ts` - the list of prompts; `prompts/<slug>.md` - notes around one ```prompt block, which the page shows with a copy button
+- `lib/prompts.ts` - prompt types, sorting and `getPrompt` for a page
 - `public/` - avatar, OG image, and text images under `public/images/<text-slug>/`
 
 ## Conventions
