@@ -2,6 +2,13 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "My own Christmas photo studio",
+    date: "2026-12-10",
+    description: "A Christmas studio session for the kids costs around €500. This year I made ours at home from phone photos, one prompt and Nano Banana, for a few euros. Here's the prompt, and what I learned getting it right.",
+    href: "/texts/my-own-christmas-photo-studio",
+    track: 'ai',
+  },
+  {
     title: "The curves that protect the internet",
     date: "2026-12-05",
     description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas.",
