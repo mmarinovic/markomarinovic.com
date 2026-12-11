@@ -2,6 +2,13 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "Securing a platform when AI makes every attacker faster",
+    date: "2026-12-11",
+    description: "AI doesn't invent new attacks. It makes the old ones fast and cheap. Here's what changes for anyone running a platform, the questions worth asking, and the 100-day plan I'd start with.",
+    href: "/texts/securing-a-platform-in-the-age-of-ai",
+    track: 'engineering',
+  },
+  {
     title: "The curves that protect the internet",
     date: "2026-12-05",
     description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas.",
