@@ -9,7 +9,7 @@ import { TextRow } from '@/components/texts/text-row'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
-  'Software engineer interested in AI, blockchain and engineering.'
+  'Software engineer, thinking out loud about life, engineering and AI.'
 
 export const metadata: Metadata = {
   title,
@@ -60,10 +60,10 @@ export default function Home() {
 
       <div className="mt-8 max-w-[52ch] space-y-4">
         <p className="font-serif text-[23px] sm:text-[27px] leading-[1.35] tracking-[-0.01em] text-foreground">
-          I&apos;m a software engineer interested in AI, blockchain and engineering.
+          Software engineer, thinking out loud about life, engineering and AI.
         </p>
         <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I started in crypto and most of what I build now is connected to fintech and AI.
+          I started in crypto. Most of what I build now is fintech and AI.
         </p>
       </div>
 
