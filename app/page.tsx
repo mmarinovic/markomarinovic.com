@@ -64,7 +64,7 @@ export default function Home() {
           Software engineer, thinking out loud about life, engineering and AI.
         </p>
         <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I build applications and the systems behind them. Fast. Precise. Built to last.
+          I build web and mobile apps and the systems behind them, and I like shipping quickly without cutting corners.
         </p>
         <a
           href="#work-with-me"
