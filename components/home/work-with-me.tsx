@@ -1,9 +1,9 @@
 import { email } from '@/lib/site'
 
 const products = [
-  { name: 'Cicamica', href: 'https://cicamica.hr', desc: 'Storybooks written and illustrated by AI.' },
+  { name: 'Cicamica', href: 'https://cicamica.hr', desc: 'storybooks written and illustrated by AI.' },
   { name: 'Totebot', href: 'https://totebot.ai', desc: 'AI assistants that sell inside online stores.' },
-  { name: 'dobartek.hr', href: 'https://dobartek.hr', desc: 'Online food delivery.' },
+  { name: 'dobartek.hr', href: 'https://dobartek.hr', desc: 'online food delivery.' },
 ]
 
 const offers = [
@@ -61,7 +61,7 @@ export function WorkWithMe() {
               <a href={product.href} target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
                 {product.name}
               </a>{' '}
-              <span>{product.desc}</span>
+              <span>— {product.desc}</span>
             </li>
           ))}
         </ul>
