@@ -38,8 +38,9 @@ export function WorkWithMe() {
       </ul>
 
       <p className="mt-8 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
-        I co-founded Croatia&apos;s largest food-delivery platform, build money software for finance teams at Lisk, and ship AI
-        products of my own, from an empty repository to production.
+        I co-founded Blank, a software development studio. We built products of our own: Cicamica, personalized
+        storybooks written and illustrated by AI; Totebot, AI assistants for online stores; and dobartek.hr, an online
+        food-delivery platform. And we work with clients across the fintech industry.
       </p>
 
       <div className="mt-10 rounded-2xl border border-border p-6 sm:p-8">
