@@ -64,11 +64,14 @@ export default function Home() {
           Software engineer, thinking out loud about life, engineering and AI.
         </p>
         <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I build applications and the systems behind them. Fast. Precise. Built to last.{' '}
-          <a href="#work-with-me" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
-            Work with me
-          </a>
+          I build applications and the systems behind them. Fast. Precise. Built to last.
         </p>
+        <a
+          href="#work-with-me"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[16px] font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200"
+        >
+          Work with me <span aria-hidden="true">↓</span>
+        </a>
       </div>
 
       <WorkWithMe />

@@ -1,5 +1,11 @@
 import { email } from '@/lib/site'
 
+const products = [
+  { name: 'Cicamica', href: 'https://cicamica.hr', desc: 'Storybooks written and illustrated by AI.' },
+  { name: 'Totebot', href: 'https://totebot.ai', desc: 'AI assistants that sell inside online stores.' },
+  { name: 'dobartek.hr', href: 'https://dobartek.hr', desc: 'Online food delivery.' },
+]
+
 const offers = [
   {
     title: 'Applications',
@@ -41,11 +47,26 @@ export function WorkWithMe() {
         ))}
       </ul>
 
-      <p className="mt-8 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
-        I co-founded Blank, a software development studio. We don&apos;t only build for others. We build our own: Cicamica,
-        storybooks written and illustrated by AI. Totebot, AI assistants that sell inside online stores. dobartek.hr,
-        online food delivery. And we work with clients across fintech, where every mistake costs money.
-      </p>
+      <div className="mt-10 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
+        <p>
+          I co-founded{' '}
+          <a href="https://blankhq.co" target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
+            Blank
+          </a>
+          , a software development studio. We don&apos;t only build for others. We build our own.
+        </p>
+        <ul className="mt-4 space-y-2">
+          {products.map((product) => (
+            <li key={product.name}>
+              <a href={product.href} target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
+                {product.name}
+              </a>{' '}
+              <span>{product.desc}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4">And we work with clients across fintech, where every mistake costs money.</p>
+      </div>
 
       <div className="mt-10 rounded-2xl border border-border p-6 sm:p-8">
         <p className="font-serif text-[21px] sm:text-[24px] leading-[1.35] text-foreground">
