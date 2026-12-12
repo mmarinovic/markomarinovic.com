@@ -3,15 +3,15 @@ import { email } from '@/lib/site'
 const offers = [
   {
     title: 'Applications',
-    body: 'Web and mobile apps, from the first version to the one your customers rely on every day.',
+    body: 'From the first version to the one your customers rely on. Shipped early, better every week.',
   },
   {
     title: 'Software architecture',
-    body: 'Systems that stay simple as they grow. The hard decisions made early, before they get expensive.',
+    body: 'Simple systems that stay simple as they grow. The hard decisions, made before they get expensive.',
   },
   {
     title: 'AI in your product',
-    body: 'Chatbots, agents and AI features that do real work, connected to your data without giving it away.',
+    body: 'Chatbots, agents and features that do real work. Connected to your data, never careless with it.',
   },
 ]
 
@@ -25,7 +25,11 @@ export function WorkWithMe() {
       </div>
 
       <p className="max-w-[46ch] font-serif text-[21px] sm:text-[24px] leading-[1.4] tracking-[-0.01em] text-foreground">
-        You have an idea, a product that needs to grow, or a feeling that AI should be doing more of the work. I can help.
+        Most software is built fast or built right. You need both.
+      </p>
+      <p className="mt-4 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
+        An idea that deserves to exist. A product that needs to grow. A team still doing by hand what software should do
+        for them. That&apos;s where I come in.
       </p>
 
       <ul className="mt-8 divide-y divide-border border-y border-border">
@@ -38,9 +42,9 @@ export function WorkWithMe() {
       </ul>
 
       <p className="mt-8 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
-        I co-founded Blank, a software development studio. We built products of our own: Cicamica, personalized
-        storybooks written and illustrated by AI; Totebot, AI assistants for online stores; and dobartek.hr, an online
-        food-delivery platform. And we work with clients across the fintech industry.
+        I co-founded Blank, a software development studio. We don&apos;t only build for others. We build our own: Cicamica,
+        storybooks written and illustrated by AI. Totebot, AI assistants that sell inside online stores. dobartek.hr,
+        online food delivery. And we work with clients across fintech, where every mistake costs money.
       </p>
 
       <div className="mt-10 rounded-2xl border border-border p-6 sm:p-8">
@@ -48,7 +52,7 @@ export function WorkWithMe() {
           Tell me what you&apos;re building.
         </p>
         <p className="mt-2 text-[16px] sm:text-[17px] leading-[1.6]">
-          A project, a question, or just to exchange thoughts. Email is the best way to reach me.
+          A project. A question. Or just a conversation worth having. Write to me.
         </p>
         <a
           href={`mailto:${email}`}
