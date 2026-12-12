@@ -6,6 +6,7 @@ import { timeline } from '@/lib/site'
 import { Page, Section } from '@/components/ui/page'
 import { Timeline } from '@/components/home/timeline'
 import { TextRow } from '@/components/texts/text-row'
+import { WorkWithMe } from '@/components/home/work-with-me'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
@@ -63,9 +64,14 @@ export default function Home() {
           Software engineer, thinking out loud about life, engineering and AI.
         </p>
         <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I started in crypto. Most of what I build now is fintech and AI.
+          I build applications, design the systems behind them, and put AI to work inside them.{' '}
+          <a href="#work-with-me" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
+            Work with me
+          </a>
         </p>
       </div>
+
+      <WorkWithMe />
 
       <Section title="Timeline">
         <Timeline entries={timeline} />
