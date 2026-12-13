@@ -1,25 +1,26 @@
-import { email } from '@/lib/site'
-
-const products = [
-  { name: 'Cicamica', href: 'https://cicamica.hr', desc: 'personalized storybooks, written and illustrated by AI.' },
-  { name: 'Totebot', href: 'https://totebot.ai', desc: 'AI assistants that sell inside online stores.' },
-  { name: 'dobartek.hr', href: 'https://dobartek.hr', desc: 'online food delivery.' },
-]
+import { AppWindow, Bot, Layers } from 'lucide-react'
+import { email, projects } from '@/lib/site'
+import { ProjectRow } from '@/components/work/project-row'
 
 const offers = [
   {
+    icon: AppWindow,
     title: 'Applications',
     body: 'Web and mobile apps. I can start from an idea or pick up a codebase you already have.',
   },
   {
+    icon: Layers,
     title: 'Software architecture',
     body: 'Help deciding how a system should be built, ideally before the expensive decisions are made.',
   },
   {
+    icon: Bot,
     title: 'AI in your product',
     body: 'Chatbots, agents and AI features that work with your own data and are safe to put in front of customers.',
   },
 ]
+
+const built = ['Blank', 'Cicamica', 'Totebot', 'dobartek.hr']
 
 export function WorkWithMe() {
   return (
@@ -33,42 +34,33 @@ export function WorkWithMe() {
       <p className="max-w-[46ch] font-serif text-[21px] sm:text-[24px] leading-[1.4] tracking-[-0.01em] text-foreground">
         If you need software built, I can probably help.
       </p>
-      <p className="mt-4 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
-        Usually it&apos;s a first version of a new idea, a product that&apos;s outgrowing its code, or a team that wants AI
-        to take over some of the manual work.
-      </p>
 
-      <ul className="mt-8 divide-y divide-border border-y border-border">
-        {offers.map((offer) => (
-          <li key={offer.title} className="grid gap-1 py-5 sm:grid-cols-[200px_1fr] sm:gap-6">
-            <span className="font-serif text-[19px] sm:text-[21px] leading-[1.3] text-foreground">{offer.title}</span>
-            <span className="text-[16px] sm:text-[17px] leading-[1.6]">{offer.body}</span>
+      <ul className="mt-6 divide-y divide-border border-y border-border">
+        {offers.map(({ icon: Icon, title, body }) => (
+          <li key={title} className="grid grid-cols-[32px_1fr] gap-x-4 py-5">
+            <span className="mt-1 grid size-8 place-items-center rounded-lg border border-border-strong text-foreground">
+              <Icon className="size-4" />
+            </span>
+            <div>
+              <h3 className="font-serif text-[23px] sm:text-[26px] leading-[1.15] tracking-[-0.01em] font-medium text-foreground">
+                {title}
+              </h3>
+              <p className="mt-1.5 text-[16px] sm:text-[17px] leading-[1.55] text-foreground-muted">{body}</p>
+            </div>
           </li>
         ))}
       </ul>
 
-      <div className="mt-10 max-w-[56ch] text-[16px] sm:text-[17px] leading-[1.6]">
-        <p>
-          I co-founded{' '}
-          <a href="https://blankhq.co" target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
-            Blank
-          </a>
-          , a software development studio. Besides client work, we&apos;ve built a few products of our own:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {products.map((product) => (
-            <li key={product.name}>
-              <a href={product.href} target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors duration-200">
-                {product.name}
-              </a>{' '}
-              <span>— {product.desc}</span>
-            </li>
+      <h3 className="mt-12 text-[14px] text-foreground-subtle">Things I&apos;ve built</h3>
+      <ul className="mt-2 divide-y divide-border border-y border-border">
+        {projects
+          .filter((project) => built.includes(project.name))
+          .map((project) => (
+            <ProjectRow key={project.name} project={project} />
           ))}
-        </ul>
-        <p className="mt-4">Most of our client work is in fintech, so we&apos;re used to software where a mistake costs real money.</p>
-      </div>
+      </ul>
 
-      <div className="mt-10 rounded-2xl border border-border p-6 sm:p-8">
+      <div className="mt-12 rounded-2xl border border-border p-6 sm:p-8">
         <p className="font-serif text-[21px] sm:text-[24px] leading-[1.35] text-foreground">
           Tell me what you&apos;re building.
         </p>
