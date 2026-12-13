@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Page, PageHeader } from '@/components/ui/page'
 import { ProjectRow } from '@/components/work/project-row'
 import { author, projects } from '@/lib/site'
+import { ContactBox } from '@/components/home/contact-box'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/work' },
@@ -22,6 +23,8 @@ export default function Work() {
           <ProjectRow key={project.name} project={project} />
         ))}
       </ul>
+
+      <ContactBox />
     </Page>
   )
 }
