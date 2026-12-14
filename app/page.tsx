@@ -64,7 +64,7 @@ export default function Home() {
           Software engineer, thinking out loud about life, engineering and AI.
         </p>
         <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I design and build software solutions, working across blockchain and AI.
+          I design and build software for fintech, blockchain and AI, from the first architecture decisions through to production. I co-founded Blank, a product studio for fintech and AI, and I&apos;ve helped start several products, including Croatia&apos;s largest food-delivery platform.
         </p>
       </div>
 
