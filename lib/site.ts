@@ -1,6 +1,7 @@
 export const siteUrl = 'https://www.markomarinovic.com'
 export const mediaUrl = 'https://media.markomarinovic.com'
 export const author = 'Marko Marinovic'
+export const email = 'marinovic.marko@pm.me'
 
 export const navLinks = [
   { href: '/work', label: 'Work' },
@@ -97,7 +98,7 @@ export const socials = [
   { label: 'GitHub', href: 'https://github.com/mmarinovic' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/markomarinovic/' },
   { label: 'X', href: 'https://x.com/markomarinovic' },
-  { label: 'Email', href: 'mailto:marinovic.marko@pm.me' },
+  { label: 'Email', href: `mailto:${email}` },
 ]
 
 export const sourceLabel = (href: string) =>

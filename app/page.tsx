@@ -6,6 +6,7 @@ import { timeline } from '@/lib/site'
 import { Page, Section } from '@/components/ui/page'
 import { Timeline } from '@/components/home/timeline'
 import { TextRow } from '@/components/texts/text-row'
+import { ContactBox } from '@/components/home/contact-box'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
@@ -63,9 +64,10 @@ export default function Home() {
           Software engineer, thinking out loud about life, engineering and AI.
         </p>
         <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I started in crypto. Most of what I build now is fintech and AI.
+          I design and build software for fintech, blockchain and AI, from the first architecture decisions through to production. I co-founded Blank, a product studio for fintech and AI, and I&apos;ve helped start several products, including Croatia&apos;s largest food-delivery platform.
         </p>
       </div>
+
 
       <Section title="Timeline">
         <Timeline entries={timeline} />
@@ -97,6 +99,8 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      <ContactBox />
     </Page>
   )
 }
