@@ -1,7 +1,4 @@
 import { AppWindow, Bot, Layers } from 'lucide-react'
-import { projects } from '@/lib/site'
-import { ProjectRow } from '@/components/work/project-row'
-import { ContactBox } from '@/components/home/contact-box'
 
 const offers = [
   {
@@ -20,8 +17,6 @@ const offers = [
     body: 'Chatbots, agents and AI features that work with your own data and are safe to put in front of customers.',
   },
 ]
-
-const built = ['Blank', 'Cicamica', 'Totebot', 'dobartek.hr']
 
 export function WorkWithMe() {
   return (
@@ -51,17 +46,6 @@ export function WorkWithMe() {
           </li>
         ))}
       </ul>
-
-      <h3 className="mt-12 text-[14px] text-foreground-subtle">Things I&apos;ve built</h3>
-      <ul className="mt-2 divide-y divide-border border-y border-border">
-        {projects
-          .filter((project) => built.includes(project.name))
-          .map((project) => (
-            <ProjectRow key={project.name} project={project} />
-          ))}
-      </ul>
-
-      <ContactBox />
     </section>
   )
 }

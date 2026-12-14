@@ -6,7 +6,7 @@ import { timeline } from '@/lib/site'
 import { Page, Section } from '@/components/ui/page'
 import { Timeline } from '@/components/home/timeline'
 import { TextRow } from '@/components/texts/text-row'
-import { WorkWithMe } from '@/components/home/work-with-me'
+import { ContactBox } from '@/components/home/contact-box'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
@@ -68,7 +68,6 @@ export default function Home() {
         </p>
       </div>
 
-      <WorkWithMe />
 
       <Section title="Timeline">
         <Timeline entries={timeline} />
@@ -100,6 +99,8 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      <ContactBox />
     </Page>
   )
 }
