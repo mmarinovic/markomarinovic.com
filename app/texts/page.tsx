@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { listedTexts, trackLabels } from '@/lib/texts'
+import { listedTexts } from '@/lib/texts'
 import { author } from '@/lib/site'
 import { Page, PageHeader } from '@/components/ui/page'
 import { TextsIndex } from '@/components/texts/texts-index'
@@ -28,7 +28,6 @@ export default function Texts() {
           title: text.title,
           date: text.date,
           dateLabel: month.format(new Date(`${text.date}T00:00:00Z`)),
-          topic: trackLabels[text.track],
         }))}
       />
     </Page>
