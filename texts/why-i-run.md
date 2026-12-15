@@ -1,24 +1,22 @@
 ---
 title: "Why I Run"
-date: "2025-10-21"
+date: "2026-12-15"
 ---
 
-I spend most of my days staring at screens - building software, thinking about AI, and navigating the fast-moving world of tech. It's exciting work, but it's also mentally heavy, messy, and sometimes endless. The problems are complex, and there's always one more thing to fix, one more feature to ship, one more fire to put out. My mind is constantly context-switching between different projects, client meetings, and the ever-present anxiety of production issues. 
+I spend most of my day in front of a screen. I build software, think about AI and jump between projects, client calls and whatever broke in production. I like the work, but it's heavy, and it never really ends. There's always one more thing to fix.
 
-Trail running is how I hit reset.
+Trail running is how I reset.
 
-On a trail, my brain works differently. No notifications buzzing around me. No Slack messages piling up. No client issues looping in my head. No bug reports waiting for my input. The trail demands my full attention in a way the office never does - watch your footing, navigate that loose gravel, duck under that low branch. There's no room for my mind to spiral on work problems when my body needs every bit of focus just to keep moving forward and survive. It's pure, simple, and exhausting in the best way. 
+On a trail I can't think about work for long. There are no notifications and no Slack. I have to watch my footing on loose gravel and duck under branches, and that takes most of my attention. It's tiring, in a good way.
 
-Within the first kilometer of any trail run, I feel the mental noise start to fade. The anxious task-switching gives way to something slower, more deliberate. My thoughts don't disappear - they just become different, longer.
+Usually within the first kilometre the noise in my head starts to fade. I still think, but slower, and about one thing at a time instead of ten.
 
-I used to run with music in my ears, convinced I needed the motivation, the energy. But somewhere along the way, I started craving hours of complete silence instead. One day I forgot my headphones and discovered I didn't miss them. Now I carry them with me - but what I'm really there for is the hours of nothing. That quiet is rare in modern life, and it's become addictive. In those silent hours, my mind wanders differently than it does anywhere else. I think about hard problems I'm facing, but without the urgency. I replay conversations. I imagine futures. Sometimes I solve a technical challenge that's been blocking me for days, not through forced effort, but because my subconscious finally has space to work. Other times, I don't think about anything at all. Those moments of pure physical presence are a counterbalance to a life lived mostly in abstractions: code and data. On the trail, everything is tangible. The rock is hard. The hill is steep. The mud is slippery. There's no ambiguity, no edge cases, no undefined behavior.
+I used to run with music because I thought I needed it to keep going. Then one day I forgot my headphones and didn't miss them. I still carry them, but now I go out for the quiet. I don't get hours of silence anywhere else.
 
-I run to disconnect, but also to reconnect - to my body, to the physical world, to the parts of myself that get buried under deadlines and expectations. I run to remember what it feels like to move forward purely for the sake of moving. In a world increasingly dominated by AI and automation, the trails remind me that some things can't be optimized away. 
+In that quiet I think about the problems I'm working on, just without the rush. I replay conversations. Sometimes a technical problem that has blocked me for days sorts itself out, because I finally stopped pushing on it. Other times I don't think about anything.
 
-You can't shortcut a mountain. You can't automate resilience. You can't delegate the work of showing up. The trails remind me that focus, patience, and presence are still powerful, perhaps more powerful than ever. Every run is a lesson in limits, resilience, and clarity. 
+Most of my work is abstract, code and data. A trail isn't. The rock is hard and the mud is slippery, and I like that nothing about it is ambiguous.
 
-Every time I lace up my shoes, I'm choosing to step away from the screens and into the world. I'm choosing discomfort over comfort, silence over noise, presence over distraction. 
+AI speeds up a lot of my work, but it can't run a hill for me. I still have to go out and do it myself.
 
-And every time I come back - legs tired, mind clear, spirit renewed - I remember why I'll keep doing this. 
-
-Not because I have to. Because I need to.
+I come back with tired legs and a clear head, and that's why I keep going.

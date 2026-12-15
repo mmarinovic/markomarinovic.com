@@ -2,6 +2,13 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "Why I Run",
+    date: "2026-12-15",
+    description: "My work is screens, code and constant context-switching. Trail running is where my head goes quiet.",
+    href: "/texts/why-i-run",
+    track: 'personal',
+  },
+  {
     title: "Securing a platform when AI makes every attacker faster",
     date: "2026-12-11",
     description: "AI doesn't invent new attacks. It makes the old ones fast and cheap. Here's what changes for anyone running a platform, the questions worth asking, and the 100-day plan I'd start with.",
@@ -161,13 +168,6 @@ export const texts: Text[] = [
     track: 'engineering',
   },
 
-  {
-    title: "Why I Run",
-    date: "2025-10-21",
-    description: "Trail running as a counterbalance to a life lived mostly in abstractions - where silence, climbs, and presence teach lessons that screens never could.",
-    href: "/texts/why-i-run",
-    track: 'personal',
-  },
 
   {
     title: "Vibecoding, AI, and why programming still matters",
