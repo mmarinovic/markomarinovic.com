@@ -17,6 +17,4 @@ In that quiet I think about the problems I'm working on, just without the rush. 
 
 Most of my work is abstract, code and data. A trail isn't. The rock is hard and the mud is slippery, and I like that nothing about it is ambiguous.
 
-AI speeds up a lot of my work, but it can't run a hill for me. I still have to go out and do it myself.
-
 I come back with tired legs and a clear head, and that's why I keep going.
