@@ -31,6 +31,15 @@ const removedTextSlugs = [
   'what-reconciliation-actually-is',
   'building-a-reconciliation-system',
   'trading-tokens-on-a-bonding-curve',
+  'ai-agent-as-cms',
+  'vibecoding-is-not-real',
+  'ai-is-just-another-abstraction-layer',
+  'trump-lauches-meme-coin',
+  'launching-nft-collections',
+  'frontend-used-to-be-simple',
+  'cool-things-about-near',
+  'bored-ape-breakdown',
+  'why-i-run',
 ]
 
 const nextConfig: NextConfig = {

@@ -138,46 +138,6 @@ export const texts: Text[] = [
   },
 
   {
-    title: "AI is just another abstraction layer",
-    date: "2026-01-12",
-    description: "Why skipping the foundations of code understanding is never a good idea, even with perfect AI.",
-    href: "/texts/ai-is-just-another-abstraction-layer",
-    track: 'ai',
-  },
-
-  {
-    title: "I Use AI Agents as My CMS",
-    date: "2025-12-15",
-    description: "How I turned Cursor Cloud Agents into my content management system - writing essays from my phone, one conversation at a time.",
-    href: "/texts/ai-agent-as-cms",
-    track: 'ai',
-  },
-
-  {
-    title: "Frontend Used to be Simple",
-    date: "2025-11-18",
-    description: "With great power comes great attack surface.",
-    href: "/texts/frontend-used-to-be-simple",
-    track: 'engineering',
-  },
-
-  {
-    title: "Why I Run",
-    date: "2025-10-21",
-    description: "Trail running as a counterbalance to a life lived mostly in abstractions - where silence, climbs, and presence teach lessons that screens never could.",
-    href: "/texts/why-i-run",
-    track: 'personal',
-  },
-
-  {
-    title: "Vibecoding, AI, and why programming still matters",
-    date: "2025-09-23",
-    description: "Exploring the myth of vibecoding and what truly makes engineers high-impact.",
-    href: "/texts/vibecoding-is-not-real",
-    track: 'ai',
-  },
-
-  {
     title: "Secure private key generation and tx signing",
     date: "2025-08-26",
     description: "Best practices for generating and securing private keys, and safely signing blockchain transactions.",
@@ -209,35 +169,4 @@ export const texts: Text[] = [
     track: 'crypto',
   },
 
-  {
-    title: "Trump launches meme coin",
-    date: "2025-05-07",
-    description: "One of the biggest cultural crypto events",
-    href: "/texts/trump-lauches-meme-coin",
-    track: 'crypto',
-  },
-
-  {
-    title: "Launching your next NFT collection",
-    date: "2025-03-12",
-    description: "Execute your next NFT collection launch with no issues",
-    href: "/texts/launching-nft-collections",
-    track: 'crypto',
-  },
-
-  {
-    title: "Bored Ape Yacht Club: Smart contract breakdown",
-    date: "2025-02-12",
-    description: "A technical deep-dive into the BAYC smart contract, examining its ERC721 implementation, security features, and core functionality.",
-    href: "/texts/bored-ape-breakdown",
-    track: 'crypto',
-  },
-
-  {
-    title: "Cool things about NEAR protocol",
-    date: "2025-01-15",
-    description: "An overview of NEAR Protocol's key features including accounts, access keys, gas mechanics and smart contracts.",
-    href: "/texts/cool-things-about-near",
-    track: 'crypto',
-  },
 ]
