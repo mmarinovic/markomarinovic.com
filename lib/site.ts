@@ -41,14 +41,14 @@ export const projects: Project[] = [
     href: 'https://cicamica.hr',
     desc: "Personalized children's storybooks, written and illustrated by AI.",
     icon: 'cicamica',
-    tag: 'Product',
+    tag: 'Co-founder / Technical advisor',
   },
   {
     name: 'Totebot',
     href: 'https://totebot.ai',
     desc: 'AI assistants that sell and support inside online stores.',
     icon: 'totebot',
-    tag: 'My product',
+    tag: 'Co-founder / Technical advisor',
   },
   {
     name: 'dobartek.hr',

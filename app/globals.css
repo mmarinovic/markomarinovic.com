@@ -130,13 +130,6 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   .link:hover,
   .link-prose:hover { text-decoration-color: var(--accent-ink); }
 
-  .terracotta {
-    text-decoration-line: underline;
-    text-decoration-color: var(--terracotta);
-    text-decoration-thickness: 0.12em;
-    text-underline-offset: 0.18em;
-  }
-
   .code-inline {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 0.85em;
