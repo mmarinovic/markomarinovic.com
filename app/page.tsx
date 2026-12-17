@@ -10,7 +10,7 @@ import { ContactBox } from '@/components/home/contact-box'
 
 const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
 const description =
-  'Software engineer, thinking out loud about life, engineering and AI.'
+  'Software engineer and founder of multiple companies, thinking out loud about life, engineering and AI.'
 
 export const metadata: Metadata = {
   title,
@@ -59,12 +59,9 @@ export default function Home() {
         </span>
       </header>
 
-      <div className="mt-8 max-w-[52ch] space-y-4">
+      <div className="mt-8 max-w-[52ch]">
         <p className="font-serif text-[23px] sm:text-[27px] leading-[1.35] tracking-[-0.01em] text-foreground">
-          Software engineer, thinking out loud about life, engineering and AI.
-        </p>
-        <p className="text-[17px] sm:text-[18px] leading-[1.6]">
-          I design and build software for fintech, blockchain and AI, from the first architecture decisions through to production. I co-founded Blank, a product studio for fintech and AI, and I&apos;ve helped start several products, including Croatia&apos;s largest food-delivery platform.
+          Software engineer and founder of multiple companies, thinking out loud about life, engineering and AI.
         </p>
       </div>
 
