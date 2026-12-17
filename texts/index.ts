@@ -2,6 +2,13 @@ import type { Text } from '@/lib/texts'
 
 export const texts: Text[] = [
   {
+    title: "Now it takes 60 minutes",
+    date: "2026-12-17",
+    description: "Do you remember when you'd take a challenging feature in sprint planning and have two or three sprints to deliver it?",
+    href: "/texts/now-it-takes-60-minutes",
+    track: 'engineering',
+  },
+  {
     title: "Securing a platform when AI makes every attacker faster",
     date: "2026-12-11",
     description: "AI doesn't invent new attacks. It makes the old ones fast and cheap. Here's what changes for anyone running a platform, the questions worth asking, and the 100-day plan I'd start with.",
