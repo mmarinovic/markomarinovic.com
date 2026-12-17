@@ -22,7 +22,7 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 - `lib/site.ts` - site URL, nav links, projects, socials, timeline
 - `lib/texts.ts` - text types, sorting, date formatting and `getText` for a page
 - `lib/theme.ts` - the inline script that sets the theme class before paint
-- `texts/index.ts` - the list of texts (data only); `texts/<slug>.md` - one markdown file per entry
+- `texts/index.ts` - the list of texts (data only); `texts/<slug>.md` - one markdown file per entry; a fenced ```handwritten block shows its plain text in a handwriting font
 - `prompts/index.ts` - the list of prompts; `prompts/<slug>.md` - notes around one ```prompt block, which the page shows with a copy button
 - `lib/prompts.ts` - prompt types, sorting and `getPrompt` for a page
 - `public/` - avatar, OG image, and text images under `public/images/<text-slug>/`

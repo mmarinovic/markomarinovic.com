@@ -2,18 +2,18 @@ import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { mediaUrl } from '@/lib/site'
+import { Handwritten } from '@/components/texts/handwritten'
 import { InViewVideo } from '@/components/texts/in-view-video'
 import { widgets } from '@/components/texts/widgets'
 
 type HastNode = { type: string; tagName?: string; value?: string; properties?: { className?: unknown }; children?: HastNode[] }
 
-/** A fenced ```widget block names an interactive figure to render in its place. */
-function widgetIn(node: HastNode | undefined) {
+/** The text of a fenced block in the given language, or null for any other block. */
+function fencedText(node: HastNode | undefined, language: string) {
   const code = node?.children?.[0]
   const classes = code?.properties?.className
-  if (code?.tagName !== 'code' || !Array.isArray(classes) || !classes.includes('language-widget')) return null
-  const name = (code.children ?? []).map((child) => child.value ?? '').join('').trim()
-  return widgets[name] ?? null
+  if (code?.tagName !== 'code' || !Array.isArray(classes) || !classes.includes(`language-${language}`)) return null
+  return (code.children ?? []).map((child) => child.value ?? '').join('').trim()
 }
 
 function mediaSource(src: string) {
@@ -94,8 +94,10 @@ const components: Components = {
     <blockquote className="border-l-2 border-terracotta italic text-foreground pl-5 my-[1.6em]" {...props} />
   ),
   pre: ({ node, children, ...props }) => {
-    const Widget = widgetIn(node)
+    const Widget = widgets[fencedText(node, 'widget') ?? '']
     if (Widget) return <Widget />
+    const handwriting = fencedText(node, 'handwritten')
+    if (handwriting) return <Handwritten text={handwriting} />
     return (
     <div className="code-block my-[1.6em] overflow-hidden rounded-xl bg-code-bg border border-border">
       <pre className="p-4 sm:py-[18px] sm:px-5 overflow-x-auto">
