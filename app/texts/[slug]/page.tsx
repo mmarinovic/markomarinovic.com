@@ -38,9 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const footerLink = 'inline-flex items-center min-h-[44px] text-[15px] transition-colors duration-200'
 
-/** Words in the prose, at a relaxed 230 a minute. Images and code don't count. */
+/** Words in the prose, at a relaxed 230 a minute. Handwritten blocks count, images and code don't. */
 function readingMinutes(body: string) {
-  const prose = body.replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  const prose = body.replace(/```handwritten\n([\s\S]*?)```/g, '$1').replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
   const words = prose.split(/\s+/).filter(Boolean).length
   return Math.max(1, Math.round(words / 230))
 }
