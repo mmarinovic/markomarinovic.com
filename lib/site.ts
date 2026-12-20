@@ -1,6 +1,6 @@
 export const siteUrl = 'https://www.markomarinovic.com'
 export const mediaUrl = 'https://media.markomarinovic.com'
-export const author = 'Marko Marinovic'
+export const author = 'Marko Marinović'
 export const email = 'marinovic.marko@pm.me'
 
 export const navLinks = [
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     href: 'https://blankhq.co',
     desc: 'Product studio for payments and AI.',
     icon: 'blank',
-    tag: 'Lead software engineer, co-founder',
+    tag: 'Founder',
   },
   {
     name: 'Lisk',
@@ -95,9 +95,8 @@ export const projects: Project[] = [
 ]
 
 export const socials = [
-  { label: 'GitHub', href: 'https://github.com/mmarinovic' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/markomarinovic/' },
   { label: 'X', href: 'https://x.com/markomarinovic' },
+  { label: 'GitHub', href: 'https://github.com/mmarinovic' },
   { label: 'Email', href: `mailto:${email}` },
 ]
 
@@ -134,5 +133,5 @@ export const timeline: TimelineEntry[] = [
   { text: 'Stablecoins are cool, so I joined Lisk. Still there now' },
   { text: 'These days I mostly think about AI in fintech, and about using swarms of agents to build software crazy fast' },
   { text: 'Crypto is still cool' },
-  { text: 'Ran a couple of marathons, best 3:18' },
+  { text: 'Dad of 2. Ran a couple of marathons, best 3:18' },
 ]
