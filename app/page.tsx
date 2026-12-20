@@ -7,10 +7,11 @@ import { Page, Section } from '@/components/ui/page'
 import { Timeline } from '@/components/home/timeline'
 import { TextRow } from '@/components/texts/text-row'
 import { ContactBox } from '@/components/home/contact-box'
+import { SocialLinks } from '@/components/home/social-links'
 
-const title = 'Marko Marinović | Software engineer in fintech, AI and blockchain.'
+const title = 'Marko Marinović | Software engineer in fintech and AI.'
 const description =
-  'Software engineer and founder of multiple companies, thinking out loud about life, engineering and AI.'
+  'Software engineer in fintech and founder at Blank. Building software for 12+ years, thinking out loud about engineering, AI, and life.'
 
 export const metadata: Metadata = {
   title,
@@ -61,10 +62,10 @@ export default function Home() {
 
       <div className="mt-8 max-w-[52ch]">
         <p className="font-serif text-[23px] sm:text-[27px] leading-[1.35] tracking-[-0.01em] text-foreground">
-          Software engineer and founder of multiple companies, thinking out loud about life, engineering and AI.
+          {description}
         </p>
+        <SocialLinks />
       </div>
-
 
       <Section title="Timeline">
         <Timeline entries={timeline} />
