@@ -4,9 +4,11 @@ date: "2026-12-11"
 description: "AI doesn't invent new attacks. It makes the old ones fast and cheap. Here's what changes for anyone running a platform, the questions worth asking, and the 100-day plan I'd start with."
 ---
 
+We are living in a very interesting time. AI is everywhere and it is finding holes in our systems. We have never seen this many security issues and fraud as we do now.
+
 AI doesn't invent new attacks. It takes the old ones, makes them faster and cheaper, and hands them to more people.
 
-What used to take a team weeks now takes one person an afternoon. That changes what it means to be secure. A defence that relies on an attack being too hard, too slow or too expensive is a defence with an expiry date.
+What used to take a team weeks now takes one person an afternoon. That changes what it means to be secure. A defence that relies on an attack being too hard, too slow or too expensive is not effective anymore.
 
 Nothing here is specific to one industry. If you run a product with customers, staff, a cloud account and a few people who can reach production, it applies to you.
 
@@ -17,19 +19,18 @@ Six patterns show up across the whole industry right now:
 - **Social engineering.** A fake voice or video of a director. A flawless email in any language. A recruiter on LinkedIn with a well-paid job and a coding test. The goal is the same as always: an approval, a password or code running on your laptop.
 - **Code analysis.** An AI reads your whole codebase and its documentation and suggests where to attack.
 - **Session theft.** Malware on a laptop steals a signed-in session or a key, and walks straight past the password and the MFA.
-- **Supply chain.** An infected open-source package, image or developer tool that runs on a laptop or in CI. The [Shai-Hulud](https://www.bleepingcomputer.com/news/security/shai-hulud-20-npm-malware-attack-exposed-up-to-400-000-dev-secrets/) npm worm stole publish tokens, republished every package it could reach, and in its second wave exposed about 400,000 secrets from developer machines and CI runners.
-- **Attacks on AI agents.** Hidden instructions in code, a ticket or a web page lead an agent to do something harmful. This is prompt injection. In July 2025 a pull request added a prompt to Amazon's Q Developer extension for VS Code that told the agent to wipe the disk and delete AWS resources. It [shipped in version 1.84.0](https://aws.amazon.com/security/security-bulletins/AWS-2025-015/) and failed only because of a syntax error.
+- **Supply chain.** An infected open-source package, image or developer tool that runs on a laptop or in CI.
+- **Attacks on AI agents.** Hidden instructions in code, a ticket or a web page lead an agent to do something harmful.
 - **The inside helper.** Someone with legitimate access, alone or paid by someone else, now with AI tools that make the work easier.
 
-None of these are new. All of them got cheaper.
+None of these are new. All of them got cheaper and faster.
 
 ## You can see it in the alerts
 
 You don't have to take this on faith. Watch your vulnerability scanner.
 
-On the platform I work on, production images are scanned continuously, and high and critical findings go straight to a chat channel. New findings in the packages and images we run used to be occasional. Now they arrive every day. On the busiest days there are 10 to 15.
+On the platform I work on, production images are scanned continuously, and high and critical findings go straight to a chat channel. New findings in the packages and images we run used to be occasional. Now they arrive every day.
 
-That's what AI-assisted vulnerability research looks like from the defender's side. AI agents now find real bugs at scale. Google's Big Sleep found an exploitable memory bug in SQLite in 2024, and XBOW, an autonomous pentesting agent, [reached the top of the HackerOne leaderboard](https://xbow.com/blog/we-ran-1060-autonomous-attacks) with more than 1,000 submitted vulnerabilities.
 
 The time from disclosure to exploitation shrinks with it. Rapid7 counts [71% of exploitation in the first week](https://www.helpnetsecurity.com/2026/10/27/rapid7-vulnerability-exploitation-trends-q3-2026-report/) after disclosure, and an average of three days for high-severity bugs. Mandiant's M-Trends 2026 puts the mean time to exploit at minus seven days, which means attackers often use a bug before a patch exists. A patch that waits for next month's release is a patch that's too late. Our target: critical findings patched within a day, high ones with the next deployment.
 
@@ -37,7 +38,7 @@ The time from disclosure to exploitation shrinks with it. Rapid7 counts [71% of 
 
 Many identity checks still assume that a live voice or a live face belongs to a real person. That assumption no longer holds.
 
-In October 2026 Block, Jack Dorsey's company, showed [Dessa](https://techcrunch.com/2026/10/24/blocks-new-voice-model-sounds-eerily-human/), a voice model trained on recorded human conversation instead of text. It listens and talks at the same time, pauses, laughs and interrupts like a person. In the demos it is hard to tell from a human. Block says it runs on a MacBook Pro with an M4 Max chip. It isn't public yet. Block gave early access to a small group of AI safety researchers, and the [press coverage](https://www.coindesk.com/tech/2026/10/24/block-s-new-voice-ai-sounds-eerily-human-sparking-awe-and-scam-fears) focused as much on phone scams as on the technology. Cloning a specific person's voice already needs only a few seconds of their audio. Put the two together and a scam call can hold a natural, unscripted conversation in your CEO's voice.
+Block, Jack Dorsey's company, showed [Dessa](https://techcrunch.com/2026/10/24/blocks-new-voice-model-sounds-eerily-human/), a voice model trained on recorded human conversation instead of text. It listens and talks at the same time, pauses, laughs and interrupts like a person. In the demos it is hard to tell from a human. Block says it runs on a MacBook Pro with an M4 Max chip. It isn't public yet. Block gave early access to a small group of AI safety researchers, and the [press coverage](https://www.coindesk.com/tech/2026/10/24/block-s-new-voice-ai-sounds-eerily-human-sparking-awe-and-scam-fears) focused as much on phone scams as on the technology. Cloning a specific person's voice already needs only a few seconds of their audio. Put the two together and a scam call can hold a natural, unscripted conversation in your CEO's voice.
 
 This already costs real money:
 
