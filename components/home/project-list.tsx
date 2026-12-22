@@ -14,10 +14,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
           >
             <span className="flex flex-wrap items-baseline justify-between gap-x-4">
               <span className="font-serif text-[20px] leading-[26px] font-medium tracking-[-0.01em] text-foreground">{project.name}</span>
-              <span className="text-[14px] text-foreground-subtle tabular-nums">
-                {project.tag}
-                {project.meta && `, ${project.meta}`}
-              </span>
+              <span className="text-[14px] text-foreground-subtle">{project.tag}</span>
             </span>
             <span className="mt-1 block text-[16px] leading-[1.55] text-pretty">{project.desc}</span>
           </a>

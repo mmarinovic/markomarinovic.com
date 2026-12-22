@@ -71,7 +71,7 @@ export default function Home() {
       </header>
 
       <HomeSection title="Building">
-        <ProjectList projects={projects.filter(({ featured }) => featured)} />
+        <ProjectList projects={projects.slice(0, 4)} />
         <Link href="/work" className={moreClass}>
           All work
         </Link>

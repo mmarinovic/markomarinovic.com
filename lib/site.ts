@@ -19,14 +19,11 @@ export interface Project {
   tag: string
   meta?: string
   repo?: string
-  /** Shown on the home page. */
-  featured?: boolean
 }
 
 export const projects: Project[] = [
   {
     name: 'Blank',
-    featured: true,
     href: 'https://blankhq.co',
     desc: 'Product studio for payments and AI.',
     icon: 'blank',
@@ -34,7 +31,6 @@ export const projects: Project[] = [
   },
   {
     name: 'Lisk',
-    featured: true,
     href: 'https://lisk.com',
     desc: 'Money operations software for finance teams.',
     icon: 'lisk',
@@ -42,7 +38,6 @@ export const projects: Project[] = [
   },
   {
     name: 'Cicamica',
-    featured: true,
     href: 'https://cicamica.hr',
     desc: "Personalized children's storybooks, written and illustrated by AI.",
     icon: 'cicamica',
@@ -50,7 +45,6 @@ export const projects: Project[] = [
   },
   {
     name: 'Totebot',
-    featured: true,
     href: 'https://totebot.ai',
     desc: 'AI assistants that sell and support inside online stores.',
     icon: 'totebot',
@@ -65,7 +59,6 @@ export const projects: Project[] = [
   },
   {
     name: 'tailwindsql',
-    featured: true,
     href: 'https://github.com/mmarinovic/tailwindsql',
     desc: 'SQL queries written as Tailwind classes.',
     icon: 'database',
