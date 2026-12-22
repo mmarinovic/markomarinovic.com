@@ -104,13 +104,6 @@ export const texts: Text[] = [
     track: 'engineering',
   },
 
-  {
-    title: "How to Actually Read an AI-Sized Diff",
-    date: "2026-05-04",
-    description: "Human review capacity tops out around 400 lines a sitting - the job now is deciding where those lines go, not pretending you can read everything.",
-    href: "/texts/how-to-read-an-ai-sized-diff",
-    track: 'ai',
-  },
 
   {
     title: "Totebot: an AI agent platform for e-commerce",
