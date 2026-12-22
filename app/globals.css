@@ -178,10 +178,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 .site-header-row {
   position: relative;
   z-index: 2;
-  transform: translateY(calc((1 - var(--shrink)) * 64px));
-}
-@media (min-width: 640px) {
-  .site-header-row { transform: translateY(calc((1 - var(--shrink)) * 84px)); }
+  height: calc(84px - 28px * var(--shrink));
 }
 
 .site-id {
@@ -225,7 +222,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  padding: calc(160px - 56px * var(--shrink)) 20px calc(20px + env(safe-area-inset-bottom));
+  padding: calc(116px - 24px * var(--shrink)) 20px calc(20px + env(safe-area-inset-bottom));
   background: var(--background);
   visibility: hidden;
   opacity: 0;

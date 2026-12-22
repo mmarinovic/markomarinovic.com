@@ -31,7 +31,7 @@ const moreClass = 'inline-flex transition-colors duration-200 hover:text-foregro
 
 export default function Home() {
   return (
-    <Page className="pt-[152px] sm:pt-[176px]">
+    <Page className="pt-28 sm:pt-36">
       <h1 className="sr-only">Marko Marinović, software engineer in fintech</h1>
       <div className="space-y-4 text-[17px] leading-[1.7]">
         <p>

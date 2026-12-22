@@ -7,7 +7,7 @@ import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Portrait } from '@/components/ui/portrait'
 import { author, navLinks, socials } from '@/lib/site'
 
-const shrinkDistance = 64
+const shrinkDistance = 48
 const menuLinks = [{ href: '/', label: 'Home' }, ...navLinks]
 
 const isActive = (pathname: string, href: string) =>
@@ -63,7 +63,7 @@ export function Nav() {
     <header ref={header} className={`site-header ${isHome ? 'site-header-home' : ''}`} data-open={open}>
       <div className="site-header-fade" aria-hidden="true" />
 
-      <div className="site-header-row mx-auto flex h-14 max-w-[688px] items-center justify-between px-5 sm:px-6">
+      <div className="site-header-row mx-auto flex max-w-[688px] items-center justify-between px-5 sm:px-6">
         <Link href="/" onClick={close} aria-current={isHome ? 'page' : undefined} className="site-id min-h-11">
           <Portrait className="site-id-photo" imageClassName="rounded-full" />
           <span className="block text-[16px] leading-[1.35]">
