@@ -153,13 +153,6 @@ export const texts: Text[] = [
     track: 'personal',
   },
 
-  {
-    title: "Solidity interview questions",
-    date: "2025-07-01",
-    description: "Answers to RareSkills Solidity interview questions",
-    href: "/texts/solidity-interview-questions",
-    track: 'crypto',
-  },
 
   {
     title: "Code is law",
