@@ -137,13 +137,6 @@ export const texts: Text[] = [
     track: 'ai',
   },
 
-  {
-    title: "Secure private key generation and tx signing",
-    date: "2025-08-26",
-    description: "Best practices for generating and securing private keys, and safely signing blockchain transactions.",
-    href: "/texts/secure-pk-generation-and-tx-signing",
-    track: 'crypto',
-  },
 
   {
     title: "My 2025 split marathon",
