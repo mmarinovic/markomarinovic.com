@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
-import { Page, Section } from '@/components/ui/page'
+import { Page, PageTitle, Section } from '@/components/ui/page'
 import { Portrait } from '@/components/ui/portrait'
+import { ProjectLink } from '@/components/work/project-mark'
 import { Timeline } from '@/components/about/timeline'
-import { author, timeline } from '@/lib/site'
+import { author, projects, timeline } from '@/lib/site'
+
+const [blank, lisk] = projects
 
 export const metadata: Metadata = {
   alternates: { canonical: '/about' },
@@ -14,16 +17,14 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <Page>
-      <header className="flex flex-col gap-7 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-12">
-        <Portrait className="size-36 sm:size-56" imageClassName="rounded-[28px]" />
+      <header className="flex flex-col gap-6 sm:flex-row-reverse sm:items-start sm:justify-between sm:gap-12">
+        <Portrait className="size-28 sm:size-40" imageClassName="rounded-[24px]" />
         <div>
-          <h1 className="font-serif text-[40px] leading-[1.05] font-medium tracking-[-0.025em] text-foreground sm:text-[52px]">
-            Hi, I&apos;m Marko.
-          </h1>
-          <div className="mt-5 max-w-[46ch] space-y-4 text-[17px] leading-[1.6] text-pretty sm:text-[18px]">
+          <PageTitle>Hi, I&apos;m Marko.</PageTitle>
+          <div className="mt-4 space-y-4 text-[17px] leading-[1.7] text-pretty">
             <p>
-              I&apos;m a software engineer, co-founder at Blank and staff engineer at Lisk. I&apos;ve been building
-              software for 12+ years.
+              I&apos;m a software engineer, co-founder at <ProjectLink project={blank} /> and staff engineer at{' '}
+              <ProjectLink project={lisk} />. I&apos;ve been building software for 12+ years.
             </p>
             <p>These days I mostly think about AI in fintech. Away from work, I&apos;m a dad of two and I run marathons.</p>
           </div>

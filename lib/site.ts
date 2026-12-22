@@ -112,9 +112,6 @@ export const socials = [
   { label: 'Email', href: `mailto:${email}` },
 ]
 
-export const sourceLabel = (href: string) =>
-  href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
-
 export interface TimelineEntry {
   text: string
   /** Done alongside the main path, drawn as a branch. */

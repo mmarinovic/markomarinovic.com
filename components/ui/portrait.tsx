@@ -1,24 +1,28 @@
 import Image from 'next/image'
 
-/** Marko's portrait for the current theme. `className` sets the size, `imageClassName` the corners. */
-export function Portrait({ className, imageClassName }: { className: string; imageClassName: string }) {
+type Props = { className: string; imageClassName: string; small?: boolean }
+
+export function Portrait({ className, imageClassName, small = false }: Props) {
+  const suffix = small ? '-small' : ''
+  const size = small ? 160 : 1024
+
   return (
-    <span className={`relative block shrink-0 ${className}`}>
+    <span className={`relative block aspect-square shrink-0 ${className}`}>
       <Image
-        src="/portrait-black.jpg"
-        alt="Black and white portrait of Marko Marinović"
-        width={1024}
-        height={1024}
+        src={`/portrait-black${suffix}.jpg`}
+        alt={small ? '' : 'Black and white portrait of Marko Marinović'}
+        width={size}
+        height={size}
         priority
         unoptimized
         className={`portrait-light size-full object-cover ${imageClassName}`}
       />
       <Image
-        src="/portrait-white.jpg"
+        src={`/portrait-white${suffix}.jpg`}
         alt=""
         aria-hidden="true"
-        width={1024}
-        height={1024}
+        width={size}
+        height={size}
         priority
         unoptimized
         className={`portrait-dark absolute inset-0 size-full object-cover ${imageClassName}`}

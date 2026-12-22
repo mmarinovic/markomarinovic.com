@@ -13,13 +13,13 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 ## Layout
 
 - `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `texts/`, `prompts/`, `work/`
-- `components/layout/` - nav, footer
+- `components/layout/` - the header (shrinks on scroll on the home page, full-screen menu on phones), footer, keyboard shortcuts
 - `components/theme/` - next-themes provider and the light/dark toggle
-- `components/ui/` - shared page frame: `Page`, `PageHeader`, `Section`, and `Portrait`
+- `components/ui/` - shared page frame: `Page`, `PageTitle`, `PageHeader`, `Section`, `Portrait`
 - `components/texts/` - text list row and the markdown renderer
 - `components/prompts/` - the prompt box and its copy button
 - `components/about/` - the timeline
-- `components/work/` - project card and project icons
+- `components/work/` - project list, the inline project link with its logo, and project icons
 - `lib/site.ts` - site URL, nav links, projects, socials, timeline
 - `lib/texts.ts` - text types, sorting, date formatting and `getText` for a page
 - `lib/theme.ts` - the inline script that sets the theme class before paint

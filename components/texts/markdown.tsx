@@ -24,17 +24,17 @@ const frame = 'w-full h-auto rounded-xl border border-border'
 
 const components: Components = {
   h1: ({ node, children, ...props }) => (
-    <h1 className="font-serif text-[32px] sm:text-[38px] leading-[1.1] font-medium tracking-[-0.02em] mt-[1.6em] mb-[0.5em] text-foreground" {...props}>
+    <h1 className="font-serif text-[28px] leading-[1.2] font-medium tracking-[-0.015em] mt-[1.8em] mb-[0.5em] text-foreground" {...props}>
       {children}
     </h1>
   ),
   h2: ({ node, children, ...props }) => (
-    <h2 className="font-serif text-[27px] sm:text-[32px] leading-[1.15] font-medium tracking-[-0.015em] mt-[1.8em] mb-[0.45em] text-foreground" {...props}>
+    <h2 className="text-[20px] leading-[1.35] font-medium tracking-[-0.01em] mt-[2.4em] mb-[0.6em] text-foreground" {...props}>
       {children}
     </h2>
   ),
   h3: ({ node, children, ...props }) => (
-    <h3 className="font-serif text-[22px] sm:text-[24px] leading-[1.25] font-medium tracking-[-0.01em] mt-[1.6em] mb-[0.4em] text-foreground" {...props}>
+    <h3 className="text-[17px] leading-[1.4] font-medium mt-[2em] mb-[0.5em] text-foreground" {...props}>
       {children}
     </h3>
   ),
@@ -47,7 +47,7 @@ const components: Components = {
       return <>{children}</>
     }
     return (
-      <p className="text-foreground-muted my-[1.1em]" {...props}>
+      <p className="text-foreground-muted my-[1.15em]" {...props}>
         {children}
       </p>
     )
@@ -91,7 +91,7 @@ const components: Components = {
   ),
   li: ({ node, ...props }) => <li className="text-foreground-muted" {...props} />,
   blockquote: ({ node, ...props }) => (
-    <blockquote className="border-l-2 border-terracotta italic text-foreground pl-5 my-[1.6em]" {...props} />
+    <blockquote className="border-l-2 border-terracotta text-foreground pl-5 my-[1.6em]" {...props} />
   ),
   pre: ({ node, children, ...props }) => {
     const Widget = widgets[fencedText(node, 'widget') ?? '']
@@ -132,7 +132,7 @@ const components: Components = {
 
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="font-serif text-[19px] leading-[1.65] sm:text-[21px] [&>:first-child]:mt-0">
+    <div className="text-[17px] leading-[1.7] [&>:first-child]:mt-0">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {children}
       </ReactMarkdown>

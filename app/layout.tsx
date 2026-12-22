@@ -38,8 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} font-sans bg-background text-foreground-muted antialiased`}>
         <ThemeProvider>
-          <div className="relative z-1">
-            <Nav />
+          <Nav />
+          <div id="page">
             <main>{children}</main>
             <Footer />
           </div>
