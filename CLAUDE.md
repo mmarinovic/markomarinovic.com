@@ -19,6 +19,7 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 - `components/texts/` - text list row and the markdown renderer
 - `components/prompts/` - the prompt box and its copy button
 - `components/about/` - the timeline
+- `components/family/` - the crayon family: the doodle at the end of About and the run in the footer; colours are the `--crayon-*` tokens
 - `components/work/` - project list, the inline project link with its logo, and project icons
 - `lib/site.ts` - site URL, nav links, projects, socials, timeline
 - `lib/texts.ts` - text types, sorting, date formatting and `getText` for a page
