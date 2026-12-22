@@ -23,7 +23,7 @@ export default function About() {
           <div className="mt-5 max-w-[46ch] space-y-4 text-[17px] leading-[1.6] text-pretty sm:text-[18px]">
             <p>
               I&apos;m a software engineer, co-founder at Blank and staff engineer at Lisk. I&apos;ve been building
-              software for 12+ years, most of it in fintech and crypto.
+              software for 12+ years.
             </p>
             <p>These days I mostly think about AI in fintech. Away from work, I&apos;m a dad of two and I run marathons.</p>
           </div>
