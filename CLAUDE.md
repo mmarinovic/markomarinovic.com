@@ -12,7 +12,7 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 
 ## Layout
 
-- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `texts/`, `prompts/`, `work/`
+- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `texts/`, `prompts/`, `work/`
 - `components/layout/` - nav, footer
 - `components/theme/` - next-themes provider and the light/dark toggle
 - `components/ui/` - shared page frame: `Page`, `PageHeader`, `Section`

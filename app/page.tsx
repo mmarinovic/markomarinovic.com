@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatTextDate, listedTexts, trackLabels } from '@/lib/texts'
-import { timeline } from '@/lib/site'
-import { Page, Section } from '@/components/ui/page'
-import { Timeline } from '@/components/home/timeline'
-import { TextRow } from '@/components/texts/text-row'
-import { ContactBox } from '@/components/home/contact-box'
-import { SocialLinks } from '@/components/home/social-links'
+import { listedTexts } from '@/lib/texts'
+import { email, projects } from '@/lib/site'
+import { HomeSection } from '@/components/home/home-section'
+import { LatestTexts } from '@/components/home/latest-texts'
+import { ProjectList } from '@/components/home/project-list'
+import { Page } from '@/components/ui/page'
 
 const title = 'Marko Marinović | Software engineer in fintech and AI.'
-const description =
-  'Software engineer in fintech and founder at Blank. Building software for 12+ years, thinking out loud about engineering, AI, and life.'
+const role = 'Software engineer in fintech and co-founder at Blank.'
+const bio = 'Building software for 12+ years, thinking out loud about engineering, AI, and life.'
+const description = `${role} ${bio}`
 
 export const metadata: Metadata = {
   title,
@@ -26,79 +26,73 @@ export const metadata: Metadata = {
   },
 }
 
+const moreClass =
+  'mt-4 inline-flex min-h-[44px] items-center text-[15px] text-foreground-subtle transition-colors duration-200 hover:text-foreground'
+
 export default function Home() {
   return (
     <Page>
-      <header className="flex flex-col-reverse gap-7 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="font-serif text-[52px] sm:text-[80px] leading-[0.95] tracking-[-0.03em] font-medium text-foreground">
-          Marko
-          <br />
-          Marinović
-        </h1>
-        <span className="portrait relative block size-24 shrink-0 sm:size-32">
-          <Image
-            src="/portrait-black.jpg"
-            alt="Black and white portrait of Marko Marinović"
-            width={1024}
-            height={1024}
-            priority
-            unoptimized
-            sizes="128px"
-            className="portrait-light size-full rounded-[28px] object-cover"
-          />
-          <Image
-            src="/portrait-white.jpg"
-            alt=""
-            aria-hidden="true"
-            width={1024}
-            height={1024}
-            priority
-            unoptimized
-            sizes="128px"
-            className="portrait-dark absolute inset-0 size-full rounded-[28px] object-cover"
-          />
-        </span>
+      <header>
+        <div className="flex items-center gap-3.5">
+          <span className="relative block size-12 shrink-0">
+            <Image
+              src="/portrait-black.jpg"
+              alt="Black and white portrait of Marko Marinović"
+              width={1024}
+              height={1024}
+              priority
+              unoptimized
+              sizes="48px"
+              className="portrait-light size-full rounded-full object-cover"
+            />
+            <Image
+              src="/portrait-white.jpg"
+              alt=""
+              aria-hidden="true"
+              width={1024}
+              height={1024}
+              priority
+              unoptimized
+              sizes="48px"
+              className="portrait-dark absolute inset-0 size-full rounded-full object-cover"
+            />
+          </span>
+          <h1 className="text-[17px] font-medium text-foreground">Marko Marinović</h1>
+        </div>
+        <p className="mt-7 font-serif text-[36px] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground sm:text-[52px] sm:leading-[1.06]">
+          {role}
+        </p>
+        <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.6] text-pretty sm:text-[18px]">
+          {bio}{' '}
+          <Link href="/about" className="link whitespace-nowrap">
+            How I got here
+          </Link>
+        </p>
       </header>
 
-      <div className="mt-8 max-w-[52ch]">
-        <p className="font-serif text-[23px] sm:text-[27px] leading-[1.35] tracking-[-0.01em] text-foreground">
-          {description}
+      <HomeSection title="Building">
+        <ProjectList projects={projects.filter(({ featured }) => featured)} />
+        <Link href="/work" className={moreClass}>
+          All work
+        </Link>
+      </HomeSection>
+
+      <HomeSection title="Writing">
+        <LatestTexts texts={listedTexts.slice(0, 5)} />
+        <Link href="/texts" className={moreClass}>
+          All {listedTexts.length} texts
+        </Link>
+      </HomeSection>
+
+      <HomeSection title="Contact">
+        <p className="font-serif text-[26px] leading-[1.2] font-medium tracking-[-0.015em] text-foreground sm:text-[30px]">
+          Tell me what you&apos;re building.
         </p>
-        <SocialLinks />
-      </div>
-
-      <Section title="Timeline">
-        <Timeline entries={timeline} />
-      </Section>
-
-      <Section
-        title="Latest texts"
-        aside={
-          <Link
-            href="/texts"
-            className="text-[14px] text-foreground-subtle hover:text-foreground transition-colors duration-200"
-          >
-            All texts
-          </Link>
-        }
-      >
-        <div>
-          {listedTexts.slice(0, 3).map((text) => (
-            <TextRow
-              key={text.href}
-              item={{
-                href: text.href,
-                title: text.title,
-                date: text.date,
-                dateLabel: formatTextDate(text.date),
-                topic: trackLabels[text.track],
-              }}
-            />
-          ))}
-        </div>
-      </Section>
-
-      <ContactBox />
+        <p className="mt-2 text-[16px] leading-[1.6]">Send me an email, even if it&apos;s just to talk through an idea.</p>
+        <a href={`mailto:${email}`} className="link mt-2 inline-flex min-h-[44px] items-center text-[17px]">
+          {email}
+        </a>
+      </HomeSection>
     </Page>
   )
 }

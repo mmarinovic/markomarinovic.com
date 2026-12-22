@@ -45,7 +45,6 @@ const removedTextSlugs = [
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: '/about', destination: '/', permanent: true },
       ...removedTextSlugs.flatMap((slug) => [
         { source: `/essays/${slug}`, destination: '/texts', permanent: true },
         { source: `/texts/${slug}`, destination: '/texts', permanent: true },
