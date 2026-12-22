@@ -122,13 +122,6 @@ export const texts: Text[] = [
     track: 'ai',
   },
 
-  {
-    title: "Stop Being the Loop",
-    date: "2026-02-09",
-    description: "Hundreds of Claude agents ported Bun's 960,000 lines of Zig to Rust in six days - the job left for humans is gating the design going in and the diff coming out.",
-    href: "/texts/stop-being-the-loop",
-    track: 'ai',
-  },
 
 
   {
