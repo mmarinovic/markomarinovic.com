@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/work' },
   title: `Work | ${author}`,
   description:
-    'Companies I work at, products I build, and open source: Blank, Lisk, Cicamica, Totebot, dobartek.hr, tailwindsql, TailwindRS and React2AWS.',
+    'Companies I work at, products I build, and open source: Blank, Lisk, Cicamica, Totebot, dobartek.hr, tailwindsql, React2AWS and tailwindrs.',
 }
 
 const isOpenSource = (project: Project) => project.tag === 'Open source'

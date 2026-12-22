@@ -71,14 +71,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/mmarinovic/tailwindsql',
   },
   {
-    name: 'TailwindRS',
-    href: 'https://tailwindrs.xyz',
-    desc: 'Write Rust with HTML and Tailwind classes.',
-    icon: 'code',
-    tag: 'Open source',
-    repo: 'https://github.com/mmarinovic/tailwindrs',
-  },
-  {
     name: 'React2AWS',
     href: 'https://github.com/mmarinovic/React2AWS',
     desc: 'AWS infrastructure written like React components.',
@@ -86,6 +78,14 @@ export const projects: Project[] = [
     tag: 'Open source',
     meta: '443★',
     repo: 'https://github.com/mmarinovic/React2AWS',
+  },
+  {
+    name: 'tailwindrs',
+    href: 'https://tailwindrs.xyz',
+    desc: 'Write Rust with HTML and Tailwind classes.',
+    icon: 'code',
+    tag: 'Open source',
+    repo: 'https://github.com/mmarinovic/tailwindrs',
   },
   {
     name: 'Crayon Castle',

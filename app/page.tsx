@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 }
 
-const [blank, lisk, cicamica, totebot] = projects
+const [blank, lisk] = projects
 
 const moreClass = 'inline-flex transition-colors duration-200 hover:text-foreground'
 
@@ -35,8 +35,7 @@ export default function Home() {
       <h1 className="sr-only">Marko Marinović, software engineer in fintech</h1>
       <div className="space-y-4 text-[17px] leading-[1.7] text-pretty">
         <p>
-          I&apos;m a co-founder at <ProjectLink project={blank} /> and a staff engineer at <ProjectLink project={lisk} />. I
-          also help build <ProjectLink project={cicamica} /> and <ProjectLink project={totebot} />.
+          I&apos;m a co-founder at <ProjectLink project={blank} /> and a staff engineer at <ProjectLink project={lisk} />.
         </p>
         <p>{bio}</p>
         <p>
