@@ -47,7 +47,6 @@ export const texts: Text[] = [
     href: "/texts/stop-trying-to-remember-your-codebase",
     track: 'engineering',
   },
-
   {
     title: "How I work with agents today",
     date: "2026-11-18",
@@ -55,7 +54,6 @@ export const texts: Text[] = [
     href: "/texts/how-i-work-with-agents-today",
     track: 'ai',
   },
-
   {
     title: "How to run agentic QA",
     date: "2026-11-15",
@@ -63,7 +61,6 @@ export const texts: Text[] = [
     href: "/texts/let-agents-test-your-software",
     track: 'ai',
   },
-
   {
     title: "How I use Grok Bot",
     date: "2026-10-18",
@@ -71,7 +68,6 @@ export const texts: Text[] = [
     href: "/texts/how-i-use-grok-bot",
     track: 'ai',
   },
-
   {
     title: "The agent that wrote it doesn't get to say it works",
     date: "2026-08-23",
@@ -79,7 +75,6 @@ export const texts: Text[] = [
     href: "/texts/the-agent-that-wrote-it-doesnt-get-to-say-it-works",
     track: 'ai',
   },
-
   {
     title: "How to Build a Double-Entry Ledger for a Payments Product",
     date: "2026-07-27",
@@ -87,7 +82,6 @@ export const texts: Text[] = [
     href: "/texts/how-to-build-a-double-entry-ledger",
     track: 'payments',
   },
-
   {
     title: "Rounding is a product decision",
     date: "2026-06-29",
@@ -95,7 +89,6 @@ export const texts: Text[] = [
     href: "/texts/rounding-is-a-product-decision",
     track: 'payments',
   },
-
   {
     title: "What I no longer care about when reviewing code",
     date: "2026-06-01",
@@ -103,8 +96,6 @@ export const texts: Text[] = [
     href: "/texts/what-i-no-longer-care-about-when-reviewing-code",
     track: 'engineering',
   },
-
-
   {
     title: "Totebot: an AI agent platform for e-commerce",
     date: "2026-04-06",
@@ -113,7 +104,6 @@ export const texts: Text[] = [
     track: 'ai',
     work: true,
   },
-
   {
     title: "How I Optimized an AI System to Cut Its Bill by 80%",
     date: "2026-03-09",
@@ -121,9 +111,6 @@ export const texts: Text[] = [
     href: "/texts/the-prompt-is-the-bill",
     track: 'ai',
   },
-
-
-
   {
     title: "My 2025 split marathon",
     date: "2025-07-29",
@@ -131,7 +118,5 @@ export const texts: Text[] = [
     href: "/texts/my-2025-marathon",
     track: 'personal',
   },
-
-
 
 ]
