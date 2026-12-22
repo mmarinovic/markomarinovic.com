@@ -9,13 +9,6 @@ export const texts: Text[] = [
     track: 'engineering',
   },
   {
-    title: "Securing a platform when AI makes every attacker faster",
-    date: "2026-12-11",
-    description: "AI doesn't invent new attacks. It makes the old ones fast and cheap. Here's what changes for anyone running a platform, the questions worth asking, and the 100-day plan I'd start with.",
-    href: "/texts/securing-a-platform-in-the-age-of-ai",
-    track: 'engineering',
-  },
-  {
     title: "The curves that protect the internet",
     date: "2026-12-05",
     description: "Every HTTPS connection and every Bitcoin transaction leans on the same idea: a curve, a clock and a number nobody can guess. Here's how it works, with pictures instead of formulas.",
@@ -54,7 +47,6 @@ export const texts: Text[] = [
     href: "/texts/stop-trying-to-remember-your-codebase",
     track: 'engineering',
   },
-
   {
     title: "How I work with agents today",
     date: "2026-11-18",
@@ -62,7 +54,6 @@ export const texts: Text[] = [
     href: "/texts/how-i-work-with-agents-today",
     track: 'ai',
   },
-
   {
     title: "How to run agentic QA",
     date: "2026-11-15",
@@ -70,7 +61,6 @@ export const texts: Text[] = [
     href: "/texts/let-agents-test-your-software",
     track: 'ai',
   },
-
   {
     title: "How I use Grok Bot",
     date: "2026-10-18",
@@ -78,7 +68,6 @@ export const texts: Text[] = [
     href: "/texts/how-i-use-grok-bot",
     track: 'ai',
   },
-
   {
     title: "The agent that wrote it doesn't get to say it works",
     date: "2026-08-23",
@@ -86,7 +75,6 @@ export const texts: Text[] = [
     href: "/texts/the-agent-that-wrote-it-doesnt-get-to-say-it-works",
     track: 'ai',
   },
-
   {
     title: "How to Build a Double-Entry Ledger for a Payments Product",
     date: "2026-07-27",
@@ -94,7 +82,6 @@ export const texts: Text[] = [
     href: "/texts/how-to-build-a-double-entry-ledger",
     track: 'payments',
   },
-
   {
     title: "Rounding is a product decision",
     date: "2026-06-29",
@@ -102,7 +89,6 @@ export const texts: Text[] = [
     href: "/texts/rounding-is-a-product-decision",
     track: 'payments',
   },
-
   {
     title: "What I no longer care about when reviewing code",
     date: "2026-06-01",
@@ -110,15 +96,6 @@ export const texts: Text[] = [
     href: "/texts/what-i-no-longer-care-about-when-reviewing-code",
     track: 'engineering',
   },
-
-  {
-    title: "How to Actually Read an AI-Sized Diff",
-    date: "2026-05-04",
-    description: "Human review capacity tops out around 400 lines a sitting - the job now is deciding where those lines go, not pretending you can read everything.",
-    href: "/texts/how-to-read-an-ai-sized-diff",
-    track: 'ai',
-  },
-
   {
     title: "Totebot: an AI agent platform for e-commerce",
     date: "2026-04-06",
@@ -127,7 +104,6 @@ export const texts: Text[] = [
     track: 'ai',
     work: true,
   },
-
   {
     title: "How I Optimized an AI System to Cut Its Bill by 80%",
     date: "2026-03-09",
@@ -135,45 +111,12 @@ export const texts: Text[] = [
     href: "/texts/the-prompt-is-the-bill",
     track: 'ai',
   },
-
-  {
-    title: "Stop Being the Loop",
-    date: "2026-02-09",
-    description: "Hundreds of Claude agents ported Bun's 960,000 lines of Zig to Rust in six days - the job left for humans is gating the design going in and the diff coming out.",
-    href: "/texts/stop-being-the-loop",
-    track: 'ai',
-  },
-
-  {
-    title: "Secure private key generation and tx signing",
-    date: "2025-08-26",
-    description: "Best practices for generating and securing private keys, and safely signing blockchain transactions.",
-    href: "/texts/secure-pk-generation-and-tx-signing",
-    track: 'crypto',
-  },
-
   {
     title: "My 2025 split marathon",
     date: "2025-07-29",
     description: "Split Marathon 2025 – 3:19:55h finish time",
     href: "/texts/my-2025-marathon",
     track: 'personal',
-  },
-
-  {
-    title: "Solidity interview questions",
-    date: "2025-07-01",
-    description: "Answers to RareSkills Solidity interview questions",
-    href: "/texts/solidity-interview-questions",
-    track: 'crypto',
-  },
-
-  {
-    title: "Code is law",
-    date: "2025-06-03",
-    description: "Immunability is a social construct",
-    href: "/texts/code-is-law",
-    track: 'crypto',
   },
 
 ]
