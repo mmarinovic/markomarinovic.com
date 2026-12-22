@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <Page className="pt-[152px] sm:pt-[176px]">
       <h1 className="sr-only">Marko Marinović, software engineer in fintech</h1>
-      <div className="space-y-4 text-[17px] leading-[1.7] text-pretty">
+      <div className="space-y-4 text-[17px] leading-[1.7]">
         <p>
           I&apos;m a co-founder at <ProjectLink project={blank} /> and a staff engineer at <ProjectLink project={lisk} />.
         </p>

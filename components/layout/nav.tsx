@@ -65,7 +65,7 @@ export function Nav() {
 
       <div className="site-header-row mx-auto flex h-14 max-w-[688px] items-center justify-between px-5 sm:px-6">
         <Link href="/" onClick={close} aria-current={isHome ? 'page' : undefined} className="site-id min-h-11">
-          <Portrait small className="site-id-photo" imageClassName="rounded-full" />
+          <Portrait className="site-id-photo" imageClassName="rounded-full" />
           <span className="block text-[16px] leading-[1.35]">
             <span className="block font-medium text-foreground">{author}</span>
             {isHome && <span className="site-id-role block text-foreground-subtle">Software engineer in fintech</span>}
