@@ -154,12 +154,5 @@ export const texts: Text[] = [
   },
 
 
-  {
-    title: "Code is law",
-    date: "2025-06-03",
-    description: "Immunability is a social construct",
-    href: "/texts/code-is-law",
-    track: 'crypto',
-  },
 
 ]
