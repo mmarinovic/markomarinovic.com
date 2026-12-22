@@ -21,7 +21,7 @@ export function Nav() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center sm:gap-1">
           {navLinks.map((link) => {
             const active =
               pathname === link.href || pathname.startsWith(`${link.href}/`)
@@ -30,7 +30,7 @@ export function Nav() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex items-center min-h-[44px] px-2.5 sm:px-3 text-[14px] transition-colors duration-200 ${
+                className={`inline-flex items-center min-h-[44px] px-1 min-[380px]:px-2 sm:px-3 text-[13px] min-[380px]:text-[14px] transition-colors duration-200 ${
                   active
                     ? 'text-foreground'
                     : 'text-foreground-subtle hover:text-foreground'

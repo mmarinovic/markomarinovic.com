@@ -45,7 +45,7 @@ export function Section({
   aside?: React.ReactNode
 }) {
   return (
-    <section className="mt-20 sm:mt-28">
+    <section className="mt-14 sm:mt-16">
       <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
         <h2 className="font-serif text-[26px] sm:text-[30px] leading-[1.15] tracking-[-0.015em] font-medium text-foreground">
           {title}

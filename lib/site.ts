@@ -3,13 +3,17 @@ export const mediaUrl = 'https://media.markomarinovic.com'
 export const author = 'Marko Marinović'
 export const email = 'marinovic.marko@pm.me'
 
+export const xHandle = 'markomarinovic'
+export const xUrl = `https://x.com/${xHandle}`
+
 export const navLinks = [
   { href: '/work', label: 'Work' },
   { href: '/texts', label: 'Texts' },
   { href: '/prompts', label: 'Prompts' },
+  { href: '/about', label: 'About' },
 ] as const
 
-export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud'
+export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud' | 'code'
 
 export interface Project {
   name: string
@@ -25,7 +29,7 @@ export const projects: Project[] = [
   {
     name: 'Blank',
     href: 'https://blankhq.co',
-    desc: 'Product studio for payments and AI.',
+    desc: 'We build fintech apps, AI agents, stablecoin apps and smart wallets.',
     icon: 'blank',
     tag: 'Co-founder',
   },
@@ -67,6 +71,14 @@ export const projects: Project[] = [
     repo: 'https://github.com/mmarinovic/tailwindsql',
   },
   {
+    name: 'TailwindRS',
+    href: 'https://tailwindrs.xyz',
+    desc: 'Write Rust with HTML and Tailwind classes.',
+    icon: 'code',
+    tag: 'Open source',
+    repo: 'https://github.com/mmarinovic/tailwindrs',
+  },
+  {
     name: 'React2AWS',
     href: 'https://github.com/mmarinovic/React2AWS',
     desc: 'AWS infrastructure written like React components.',
@@ -95,7 +107,7 @@ export const projects: Project[] = [
 ]
 
 export const socials = [
-  { label: 'X', href: 'https://x.com/markomarinovic' },
+  { label: 'X', href: xUrl },
   { label: 'GitHub', href: 'https://github.com/mmarinovic' },
   { label: 'Email', href: `mailto:${email}` },
 ]

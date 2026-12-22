@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { listedTexts } from '@/lib/texts'
-import { email, projects } from '@/lib/site'
+import { projects, xHandle, xUrl } from '@/lib/site'
 import { HomeSection } from '@/components/home/home-section'
 import { LatestTexts } from '@/components/home/latest-texts'
 import { ProjectList } from '@/components/home/project-list'
 import { Page } from '@/components/ui/page'
+import { Portrait } from '@/components/ui/portrait'
 
 const title = 'Marko Marinović | Software engineer in fintech and AI.'
 const role = 'Software engineer in fintech and co-founder at Blank.'
@@ -27,46 +27,21 @@ export const metadata: Metadata = {
 }
 
 const moreClass =
-  'mt-4 inline-flex min-h-[44px] items-center text-[15px] text-foreground-subtle transition-colors duration-200 hover:text-foreground'
+  'mt-2 inline-flex min-h-[44px] items-center text-[15px] text-foreground-subtle transition-colors duration-200 hover:text-foreground'
 
 export default function Home() {
   return (
     <Page>
       <header>
         <div className="flex items-center gap-3.5">
-          <span className="relative block size-12 shrink-0">
-            <Image
-              src="/portrait-black.jpg"
-              alt="Black and white portrait of Marko Marinović"
-              width={1024}
-              height={1024}
-              priority
-              unoptimized
-              sizes="48px"
-              className="portrait-light size-full rounded-full object-cover"
-            />
-            <Image
-              src="/portrait-white.jpg"
-              alt=""
-              aria-hidden="true"
-              width={1024}
-              height={1024}
-              priority
-              unoptimized
-              sizes="48px"
-              className="portrait-dark absolute inset-0 size-full rounded-full object-cover"
-            />
-          </span>
+          <Portrait className="size-12" imageClassName="rounded-full" />
           <h1 className="text-[17px] font-medium text-foreground">Marko Marinović</h1>
         </div>
         <p className="mt-7 font-serif text-[36px] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-foreground sm:text-[52px] sm:leading-[1.06]">
-          {role}
+          Software engineer in fintech and <span className="whitespace-nowrap">co-founder</span> at Blank.
         </p>
         <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.6] text-pretty sm:text-[18px]">
-          {bio}{' '}
-          <Link href="/about" className="link whitespace-nowrap">
-            How I got here
-          </Link>
+          {bio}
         </p>
       </header>
 
@@ -88,9 +63,16 @@ export default function Home() {
         <p className="font-serif text-[26px] leading-[1.2] font-medium tracking-[-0.015em] text-foreground sm:text-[30px]">
           Tell me what you&apos;re building.
         </p>
-        <p className="mt-2 text-[16px] leading-[1.6]">Send me an email, even if it&apos;s just to talk through an idea.</p>
-        <a href={`mailto:${email}`} className="link mt-2 inline-flex min-h-[44px] items-center text-[17px]">
-          {email}
+        <p className="mt-2 text-[16px] leading-[1.6]">
+          The best way to reach me is on X, even if it&apos;s just to talk through an idea.
+        </p>
+        <a
+          href={xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link mt-2 inline-flex min-h-[44px] items-center text-[17px]"
+        >
+          @{xHandle} on X
         </a>
       </HomeSection>
     </Page>
