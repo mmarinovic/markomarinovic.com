@@ -18,13 +18,13 @@ export default function About() {
   return (
     <Page>
       <header>
-        <PageTitle>Hi, I&apos;m Marko.</PageTitle>
+        <PageTitle>About</PageTitle>
         <div className="mt-4 space-y-4 text-[17px] leading-[1.7]">
           <p>
-            I&apos;m a software engineer, co-founder at <ProjectLink project={blank} /> and staff engineer at{' '}
-            <ProjectLink project={lisk} />. I&apos;ve been building software for 12+ years.
+            Software engineer, co-founder at <ProjectLink project={blank} /> and staff engineer at{' '}
+            <ProjectLink project={lisk} />. Building software for 12+ years.
           </p>
-          <p>These days I mostly think about engineering and AI. Away from work, I&apos;m a dad of two.</p>
+          <p>These days I mostly think about engineering and AI.</p>
         </div>
       </header>
 
