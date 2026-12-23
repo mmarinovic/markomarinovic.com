@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { CrayonFilter, Strokes } from '@/components/family/crayon'
 import { circle, drawFigure, type Stroke } from '@/components/family/figures'
 
@@ -42,12 +41,6 @@ function runners(frame: number): Stroke[] {
 }
 
 export function FamilyRun() {
-  const pathname = usePathname()
-  if (pathname === '/about') return null
-  return <Run key={pathname} />
-}
-
-function Run() {
   const button = useRef<HTMLButtonElement>(null)
   const [frame, setFrame] = useState(0)
   const [visible, setVisible] = useState(false)
@@ -76,7 +69,7 @@ function Run() {
       type="button"
       aria-label="Make the family run again"
       onClick={() => finished && setFrame(0)}
-      className="mb-3 block w-full"
+      className="mt-14 block w-full sm:mt-16"
     >
       <svg
         viewBox="0 0 560 98"

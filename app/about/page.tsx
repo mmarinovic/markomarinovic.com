@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Page, PageTitle, Section } from '@/components/ui/page'
 import { ProjectLink } from '@/components/work/project-mark'
-import { FamilyDoodle } from '@/components/family/family-doodle'
+import { FamilyRun } from '@/components/family/family-run'
 import { Timeline } from '@/components/about/timeline'
 import { author, projects, timeline } from '@/lib/site'
 
@@ -32,7 +32,7 @@ export default function About() {
         <Timeline entries={timeline} />
       </Section>
 
-      <FamilyDoodle />
+      <FamilyRun />
     </Page>
   )
 }

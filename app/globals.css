@@ -59,7 +59,6 @@
   --crayon-purple: #9250dc;
   --crayon-orange: #ee8f1d;
   --crayon-green: #35a350;
-  --crayon-yellow: #f0b400;
   --crayon-brown: #b9661f;
 }
 
@@ -94,7 +93,6 @@
   --crayon-purple: #a45ee5;
   --crayon-orange: #f2a33a;
   --crayon-green: #43b05c;
-  --crayon-yellow: #f7c531;
   --crayon-brown: #c9762b;
 }
 
@@ -264,18 +262,6 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 [data-open='true'] .menu-item:nth-child(3) { transition-delay: 70ms; }
 [data-open='true'] .menu-item:nth-child(4) { transition-delay: 105ms; }
 [data-open='true'] .menu-item:nth-child(5) { transition-delay: 140ms; }
-
-.doodle-frame {
-  animation: doodle-frame 1.26s step-end infinite;
-}
-.doodle-frame:not(:first-child) { visibility: hidden; }
-.doodle-frame:nth-child(2) { animation-delay: 0.42s; }
-.doodle-frame:nth-child(3) { animation-delay: 0.84s; }
-@keyframes doodle-frame {
-  0% { visibility: visible; }
-  33.33% { visibility: hidden; }
-  100% { visibility: hidden; }
-}
 
 .page-enter > * { animation: page-enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .page-enter > :nth-child(2) { animation-delay: 40ms; }

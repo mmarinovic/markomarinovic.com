@@ -1,4 +1,4 @@
-export type Crayon = 'blue' | 'pink' | 'purple' | 'orange' | 'green' | 'yellow' | 'brown'
+export type Crayon = 'blue' | 'pink' | 'purple' | 'orange' | 'green' | 'brown'
 
 export interface Stroke {
   d: string
@@ -6,7 +6,7 @@ export interface Stroke {
   width: number
 }
 
-type Member = 'dad' | 'mum' | 'girl' | 'baby'
+type Member = 'dad' | 'mum' | 'girl'
 
 interface Figure {
   member: Member
@@ -17,8 +17,8 @@ interface Figure {
   stride?: number
 }
 
-const colors: Record<Member, Crayon> = { dad: 'blue', mum: 'pink', girl: 'purple', baby: 'orange' }
-const headSizes: Record<Member, number> = { dad: 0.17, mum: 0.17, girl: 0.23, baby: 0.27 }
+const colors: Record<Member, Crayon> = { dad: 'blue', mum: 'pink', girl: 'purple' }
+const headSizes: Record<Member, number> = { dad: 0.17, mum: 0.17, girl: 0.23 }
 
 export const circle = (x: number, y: number, r: number) =>
   `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`
@@ -43,8 +43,6 @@ function hair(member: Member, x: number, y: number, r: number, width: number): S
         color: 'brown',
         width: width * 1.2,
       }
-    case 'baby':
-      return { d: `M${x} ${y - r}q${r * 0.6} ${-r * 0.7} ${-r * 0.1} ${-r * 0.6}`, color: 'orange', width }
   }
 }
 
