@@ -140,7 +140,7 @@ export const timeline: TimelineEntry[] = [
   { text: 'AI was starting to be a thing. Built a GPU lending marketplace and an AI apps marketplace' },
   { text: 'Kept working in fintech, traditional and crypto' },
   { text: 'Stablecoins are cool, so I joined Lisk. Still there now' },
-  { text: 'These days I mostly think about AI in fintech, and about using swarms of agents to build software crazy fast' },
+  { text: 'These days I mostly think about engineering and AI, and about using swarms of agents to build software crazy fast' },
   { text: 'Crypto is still cool' },
-  { text: 'Dad of 2. Ran a couple of marathons' },
+  { text: 'Dad of 2' },
 ]

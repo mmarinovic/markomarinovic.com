@@ -24,7 +24,7 @@ export default function About() {
             I&apos;m a software engineer, co-founder at <ProjectLink project={blank} /> and staff engineer at{' '}
             <ProjectLink project={lisk} />. I&apos;ve been building software for 12+ years.
           </p>
-          <p>These days I mostly think about AI in fintech. Away from work, I&apos;m a dad of two and I run marathons.</p>
+          <p>These days I mostly think about engineering and AI. Away from work, I&apos;m a dad of two.</p>
         </div>
       </header>
 
