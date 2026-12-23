@@ -15,7 +15,6 @@ const isActive = (pathname: string, href: string) =>
 
 export function Nav() {
   const pathname = usePathname()
-  const isHome = pathname === '/'
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const [openOn, setOpenOn] = useState<string | null>(null)
@@ -24,18 +23,15 @@ export function Nav() {
 
   useEffect(() => {
     const element = header.current
-    if (!isHome || !element) return
+    if (!element) return
     const update = () => {
       const progress = Math.min(1, Math.max(0, window.scrollY / shrinkDistance))
       element.style.setProperty('--shrink', String(progress))
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', update)
-      element.style.removeProperty('--shrink')
-    }
-  }, [isHome])
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -60,15 +56,15 @@ export function Nav() {
   }, [open])
 
   return (
-    <header ref={header} className={`site-header ${isHome ? 'site-header-home' : ''}`} data-open={open}>
+    <header ref={header} className="site-header" data-open={open}>
       <div className="site-header-fade" aria-hidden="true" />
 
       <div className="site-header-row mx-auto flex max-w-[688px] items-center justify-between px-5 sm:px-6">
-        <Link href="/" onClick={close} aria-current={isHome ? 'page' : undefined} className="site-id min-h-11">
+        <Link href="/" onClick={close} aria-current={pathname === '/' ? 'page' : undefined} className="site-id min-h-11">
           <Portrait className="site-id-photo" imageClassName="rounded-full" />
           <span className="block text-[16px] leading-[1.35]">
             <span className="block font-medium text-foreground">{author}</span>
-            {isHome && <span className="site-id-role block text-foreground-subtle">Software engineer in fintech</span>}
+            <span className="site-id-role block text-foreground-subtle">Software engineer</span>
           </span>
         </Link>
 

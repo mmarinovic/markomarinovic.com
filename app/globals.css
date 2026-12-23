@@ -174,12 +174,11 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 }
 
 .site-header {
-  --shrink: 1;
+  --shrink: 0;
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
 }
-.site-header-home { --shrink: 0; }
 
 .site-header-fade {
   position: absolute;
