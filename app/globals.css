@@ -352,13 +352,13 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     .timeline::after {
       animation: graph-draw linear both;
       animation-timeline: view();
-      animation-range: cover 50vh cover calc(100% - 50vh);
+      animation-range: cover 20vh cover calc(100% - 80vh);
     }
     .commit-dot,
     .commit-branch {
       animation: graph-light linear both;
       animation-timeline: view();
-      animation-range: cover 40vh cover 50vh;
+      animation-range: cover 12vh cover 20vh;
     }
   }
 }
