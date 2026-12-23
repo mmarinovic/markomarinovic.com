@@ -46,7 +46,7 @@ export function ThemeToggle() {
         setTheme(next)
         document.documentElement.style.colorScheme = next === 'light' ? 'light' : 'dark'
       }}
-      className="ml-1 inline-flex size-11 items-center justify-center rounded-full text-foreground-subtle transition-colors duration-200 hover:text-foreground"
+      className="inline-flex size-11 items-center justify-center rounded-full text-foreground-subtle transition-colors duration-200 hover:text-foreground"
     >
       <Moon className="theme-icon theme-icon-moon size-4" aria-hidden="true" />
       <Sun className="theme-icon theme-icon-sun size-4" aria-hidden="true" />

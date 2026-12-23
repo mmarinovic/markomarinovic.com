@@ -14,7 +14,7 @@ bun dev
 ## Layout
 
 - `app/` - routes: home, work, the text index and one page per text
-- `components/` - grouped by feature: `layout`, `theme`, `ui`, `texts`, `work`
+- `components/` - grouped by feature: `layout`, `theme`, `ui`, `texts`, `prompts`, `about`, `work`
 - `lib/` - site data, text helpers and the theme script
 - `texts/` - one markdown file per text, listed in `texts/index.ts`
 

@@ -3,13 +3,17 @@ export const mediaUrl = 'https://media.markomarinovic.com'
 export const author = 'Marko Marinović'
 export const email = 'marinovic.marko@pm.me'
 
+export const xHandle = 'markomarinovic'
+export const xUrl = `https://x.com/${xHandle}`
+
 export const navLinks = [
   { href: '/work', label: 'Work' },
   { href: '/texts', label: 'Texts' },
   { href: '/prompts', label: 'Prompts' },
+  { href: '/about', label: 'About' },
 ] as const
 
-export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud'
+export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud' | 'code'
 
 export interface Project {
   name: string
@@ -25,9 +29,9 @@ export const projects: Project[] = [
   {
     name: 'Blank',
     href: 'https://blankhq.co',
-    desc: 'Product studio for payments and AI.',
+    desc: 'We build fintech apps, AI agents, stablecoin apps and smart wallets.',
     icon: 'blank',
-    tag: 'Founder',
+    tag: 'Co-founder',
   },
   {
     name: 'Lisk',
@@ -76,6 +80,14 @@ export const projects: Project[] = [
     repo: 'https://github.com/mmarinovic/React2AWS',
   },
   {
+    name: 'tailwindrs',
+    href: 'https://tailwindrs.xyz',
+    desc: 'Write Rust with HTML and Tailwind classes.',
+    icon: 'code',
+    tag: 'Open source',
+    repo: 'https://github.com/mmarinovic/tailwindrs',
+  },
+  {
     name: 'Crayon Castle',
     href: 'https://crayoncastle.app',
     desc: 'A colouring game for kids, built with Effect.',
@@ -95,13 +107,10 @@ export const projects: Project[] = [
 ]
 
 export const socials = [
-  { label: 'X', href: 'https://x.com/markomarinovic' },
+  { label: 'X', href: xUrl },
   { label: 'GitHub', href: 'https://github.com/mmarinovic' },
   { label: 'Email', href: `mailto:${email}` },
 ]
-
-export const sourceLabel = (href: string) =>
-  href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 export interface TimelineEntry {
   text: string
@@ -131,7 +140,7 @@ export const timeline: TimelineEntry[] = [
   { text: 'AI was starting to be a thing. Built a GPU lending marketplace and an AI apps marketplace' },
   { text: 'Kept working in fintech, traditional and crypto' },
   { text: 'Stablecoins are cool, so I joined Lisk. Still there now' },
-  { text: 'These days I mostly think about AI in fintech, and about using swarms of agents to build software crazy fast' },
+  { text: 'These days I mostly think about engineering and AI, and about using swarms of agents to build software crazy fast' },
   { text: 'Crypto is still cool' },
-  { text: 'Dad of 2. Ran a couple of marathons, best 3:18' },
+  { text: 'Dad of 2' },
 ]

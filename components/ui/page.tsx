@@ -1,55 +1,33 @@
-export function Page({
-  children,
-  narrow = false,
-}: {
-  children: React.ReactNode
-  narrow?: boolean
-}) {
+export function Page({ children, className = 'pt-28 sm:pt-36' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="relative min-h-screen pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-x-clip">
-      <div className={`relative mx-auto px-5 sm:px-6 ${narrow ? 'max-w-[680px]' : 'max-w-[720px]'}`}>
-        {children}
-      </div>
+    <div className={`page-enter mx-auto min-h-[88svh] max-w-[688px] overflow-x-clip px-5 pb-24 sm:px-6 sm:pb-28 ${className}`}>
+      {children}
     </div>
   )
 }
 
-export function PageHeader({
-  title,
-  children,
-}: {
-  title: React.ReactNode
-  children?: React.ReactNode
-}) {
+export function PageTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h1 className="font-serif text-[34px] leading-[1.12] font-medium tracking-[-0.02em] text-balance text-foreground sm:text-[40px]">
+      {children}
+    </h1>
+  )
+}
+
+export function PageHeader({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header>
-      <h1 className="font-serif text-[46px] sm:text-[68px] leading-[1] tracking-[-0.025em] font-medium text-foreground">
-        {title}
-      </h1>
-      {children && (
-        <div className="mt-5 font-serif text-[20px] sm:text-[23px] leading-[1.45] max-w-[46ch] text-foreground-muted">
-          {children}
-        </div>
-      )}
+      <PageTitle>{title}</PageTitle>
+      {children && <div className="mt-2 text-[17px] leading-[1.6] text-foreground-subtle">{children}</div>}
     </header>
   )
 }
 
-export function Section({
-  title,
-  children,
-  aside,
-}: {
-  title: string
-  children: React.ReactNode
-  aside?: React.ReactNode
-}) {
+export function Section({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="mt-20 sm:mt-28">
-      <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
-        <h2 className="font-serif text-[26px] sm:text-[30px] leading-[1.15] tracking-[-0.015em] font-medium text-foreground">
-          {title}
-        </h2>
+    <section className="mt-14 sm:mt-16">
+      <div className="mb-3 flex items-baseline justify-between gap-4 text-[15px] text-foreground-subtle">
+        <h2>{title}</h2>
         {aside}
       </div>
       {children}

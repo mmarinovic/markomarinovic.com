@@ -1,33 +1,31 @@
 import type { Metadata } from 'next'
-import { Page, PageHeader } from '@/components/ui/page'
-import { ProjectRow } from '@/components/work/project-row'
-import { author, projects } from '@/lib/site'
-import { ContactBox } from '@/components/home/contact-box'
-import { WorkWithMe } from '@/components/work/work-with-me'
+import { Page, PageHeader, Section } from '@/components/ui/page'
+import { ProjectList } from '@/components/work/project-row'
+import { author, projects, type Project } from '@/lib/site'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/work' },
   title: `Work | ${author}`,
   description:
-    'Companies I work at, products I build, and open source: Blank, Lisk, Cicamica, Totebot, dobartek.hr, tailwindsql and React2AWS.',
+    'Companies I work at, products I build, and open source: Blank, Lisk, Cicamica, Totebot, dobartek.hr, tailwindsql, React2AWS and tailwindrs.',
 }
+
+const isOpenSource = (project: Project) => project.tag === 'Open source'
 
 export default function Work() {
   return (
     <Page>
-      <PageHeader title="Things I build.">
+      <PageHeader title="Work">
         <p>Companies, products and open source.</p>
       </PageHeader>
 
-      <ul className="mt-12 sm:mt-16 divide-y divide-border border-y border-border">
-        {projects.map((project) => (
-          <ProjectRow key={project.name} project={project} />
-        ))}
-      </ul>
+      <Section title="Companies and products">
+        <ProjectList projects={projects.filter((project) => !isOpenSource(project))} />
+      </Section>
 
-      <WorkWithMe />
-
-      <ContactBox />
+      <Section title="Open source">
+        <ProjectList projects={projects.filter(isOpenSource)} />
+      </Section>
     </Page>
   )
 }

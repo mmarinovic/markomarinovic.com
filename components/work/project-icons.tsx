@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { Cloud, Database } from 'lucide-react'
+import { Cloud, CodeXml, Database } from 'lucide-react'
 import type { ProjectIcon } from '@/lib/site'
 
 type IconProps = { className?: string }
@@ -77,4 +77,5 @@ export const projectIcons: Record<ProjectIcon, ComponentType<IconProps>> = {
   dotfiles: DotfilesIcon,
   database: Database,
   cloud: Cloud,
+  code: CodeXml,
 }

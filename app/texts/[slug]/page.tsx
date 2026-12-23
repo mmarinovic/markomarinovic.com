@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { formatTextDate, getText, publishedTexts, textSlug } from '@/lib/texts'
 import { author, mediaUrl } from '@/lib/site'
-import { Page } from '@/components/ui/page'
+import { Page, PageTitle } from '@/components/ui/page'
 import { Markdown } from '@/components/texts/markdown'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -50,13 +50,11 @@ export default async function TextPage({ params }: Props) {
   if (!text) notFound()
 
   return (
-    <Page narrow>
+    <Page>
       <article>
-        <header className="mb-12 sm:mb-14">
-          <h1 className="font-serif text-[40px] sm:text-[58px] font-medium leading-[1.02] tracking-[-0.025em] text-foreground text-balance">
-            {text.title}
-          </h1>
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14.5px] text-foreground-subtle">
+        <header className="mb-10 sm:mb-12">
+          <PageTitle>{text.title}</PageTitle>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-foreground-subtle">
             <span className="text-foreground-muted">{text.label}</span>
             <time dateTime={text.date} className="tabular-nums">
               {formatTextDate(text.date)}
@@ -68,7 +66,7 @@ export default async function TextPage({ params }: Props) {
         <Markdown>{text.body}</Markdown>
 
         {text.externalUrl && (
-          <div className="mt-11 pt-3 border-t border-border">
+          <div className="mt-12">
             <a
               href={text.externalUrl}
               target="_blank"
@@ -81,7 +79,7 @@ export default async function TextPage({ params }: Props) {
           </div>
         )}
 
-        <div className="mt-11 pt-3 border-t border-border">
+        <div className="mt-12">
           <Link href="/texts" className={`${footerLink} text-foreground-subtle hover:text-foreground`}>
             All texts
           </Link>

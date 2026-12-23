@@ -17,7 +17,7 @@ function Branch() {
 
 export function Timeline({ entries }: { entries: TimelineEntry[] }) {
   return (
-    <ol className="timeline text-[17px] sm:text-[18px] leading-[1.6] text-foreground-muted">
+    <ol className="timeline text-[16px] leading-[1.6] text-foreground-muted">
       {entries.map((entry, i) => {
         const head = i === entries.length - 1
         return (

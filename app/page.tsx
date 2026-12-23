@@ -1,17 +1,16 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { formatTextDate, listedTexts, trackLabels } from '@/lib/texts'
-import { timeline } from '@/lib/site'
-import { Page, Section } from '@/components/ui/page'
-import { Timeline } from '@/components/home/timeline'
+import { formatTextDate, listedTexts } from '@/lib/texts'
+import { projects, xHandle, xUrl } from '@/lib/site'
 import { TextRow } from '@/components/texts/text-row'
-import { ContactBox } from '@/components/home/contact-box'
-import { SocialLinks } from '@/components/home/social-links'
+import { Page, Section } from '@/components/ui/page'
+import { ProjectLink } from '@/components/work/project-mark'
+import { ProjectList } from '@/components/work/project-row'
 
 const title = 'Marko Marinović | Software engineer in fintech and AI.'
-const description =
-  'Software engineer in fintech and founder at Blank. Building software for 12+ years, thinking out loud about engineering, AI, and life.'
+const role = 'Software engineer in fintech and co-founder at Blank.'
+const bio = 'Building software for 12+ years, thinking out loud about engineering, AI, and life.'
+const description = `${role} ${bio}`
 
 export const metadata: Metadata = {
   title,
@@ -26,79 +25,54 @@ export const metadata: Metadata = {
   },
 }
 
+const [blank, lisk] = projects
+
+const moreClass = 'inline-flex transition-colors duration-200 hover:text-foreground'
+
 export default function Home() {
   return (
-    <Page>
-      <header className="flex flex-col-reverse gap-7 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="font-serif text-[52px] sm:text-[80px] leading-[0.95] tracking-[-0.03em] font-medium text-foreground">
-          Marko
-          <br />
-          Marinović
-        </h1>
-        <span className="portrait relative block size-24 shrink-0 sm:size-32">
-          <Image
-            src="/portrait-black.jpg"
-            alt="Black and white portrait of Marko Marinović"
-            width={1024}
-            height={1024}
-            priority
-            unoptimized
-            sizes="128px"
-            className="portrait-light size-full rounded-[28px] object-cover"
-          />
-          <Image
-            src="/portrait-white.jpg"
-            alt=""
-            aria-hidden="true"
-            width={1024}
-            height={1024}
-            priority
-            unoptimized
-            sizes="128px"
-            className="portrait-dark absolute inset-0 size-full rounded-[28px] object-cover"
-          />
-        </span>
-      </header>
-
-      <div className="mt-8 max-w-[52ch]">
-        <p className="font-serif text-[23px] sm:text-[27px] leading-[1.35] tracking-[-0.01em] text-foreground">
-          {description}
+    <Page className="pt-28 sm:pt-36">
+      <h1 className="sr-only">Marko Marinović, software engineer</h1>
+      <div className="space-y-4 text-[17px] leading-[1.7]">
+        <p>
+          I&apos;m a co-founder at <ProjectLink project={blank} /> and a staff engineer at <ProjectLink project={lisk} />.
         </p>
-        <SocialLinks />
+        <p>{bio}</p>
+        <p>
+          The best way to reach me is on X,{' '}
+          <a href={xUrl} target="_blank" rel="noopener noreferrer" className="link">
+            @{xHandle}
+          </a>
+          , even if it&apos;s just to talk through an idea.
+        </p>
       </div>
 
-      <Section title="Timeline">
-        <Timeline entries={timeline} />
-      </Section>
-
       <Section
-        title="Latest texts"
+        title="Building"
         aside={
-          <Link
-            href="/texts"
-            className="text-[14px] text-foreground-subtle hover:text-foreground transition-colors duration-200"
-          >
-            All texts
+          <Link href="/work" className={moreClass}>
+            All work
           </Link>
         }
       >
-        <div>
-          {listedTexts.slice(0, 3).map((text) => (
-            <TextRow
-              key={text.href}
-              item={{
-                href: text.href,
-                title: text.title,
-                date: text.date,
-                dateLabel: formatTextDate(text.date),
-                topic: trackLabels[text.track],
-              }}
-            />
-          ))}
-        </div>
+        <ProjectList projects={projects.slice(0, 4)} />
       </Section>
 
-      <ContactBox />
+      <Section
+        title="Writing"
+        aside={
+          <Link href="/texts" className={moreClass}>
+            All {listedTexts.length} texts
+          </Link>
+        }
+      >
+        {listedTexts.slice(0, 6).map((text) => (
+          <TextRow
+            key={text.href}
+            item={{ href: text.href, title: text.title, date: text.date, dateLabel: formatTextDate(text.date) }}
+          />
+        ))}
+      </Section>
     </Page>
   )
 }
