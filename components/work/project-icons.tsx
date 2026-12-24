@@ -58,15 +58,6 @@ function CrayonCastleIcon({ className }: IconProps) {
   )
 }
 
-function DotfilesIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="96 120 300 272" className={className} aria-hidden="true">
-      <polyline points="148,168 252,256 148,344" fill="none" stroke="currentColor" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="348" cy="331" r="36" fill="currentColor" />
-    </svg>
-  )
-}
-
 export const projectIcons: Record<ProjectIcon, ComponentType<IconProps>> = {
   blank: BlankIcon,
   lisk: LiskIcon,
@@ -74,7 +65,6 @@ export const projectIcons: Record<ProjectIcon, ComponentType<IconProps>> = {
   totebot: TotebotIcon,
   dobartek: DobartekIcon,
   crayonCastle: CrayonCastleIcon,
-  dotfiles: DotfilesIcon,
   database: Database,
   cloud: Cloud,
   code: CodeXml,
