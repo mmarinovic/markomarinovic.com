@@ -13,7 +13,7 @@ export const navLinks = [
   { href: '/about', label: 'About' },
 ] as const
 
-export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'dotfiles' | 'database' | 'cloud' | 'code'
+export type ProjectIcon = 'blank' | 'lisk' | 'cicamica' | 'totebot' | 'dobartek' | 'crayonCastle' | 'database' | 'cloud' | 'code'
 
 export interface Project {
   name: string
@@ -95,14 +95,6 @@ export const projects: Project[] = [
     tag: 'Open source',
     meta: 'Built with my daughter',
     repo: 'https://github.com/mmarinovic/crayon-castle',
-  },
-  {
-    name: '.dotfiles',
-    href: 'https://github.com/mmarinovic/.dotfiles',
-    desc: 'My Mac setup: apps, dotfiles and Claude skills, managed by one CLI.',
-    icon: 'dotfiles',
-    tag: 'Open source',
-    repo: 'https://github.com/mmarinovic/.dotfiles',
   },
 ]
 
