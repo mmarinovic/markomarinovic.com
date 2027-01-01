@@ -9,7 +9,6 @@ export const xUrl = `https://x.com/${xHandle}`
 export const navLinks = [
   { href: '/work', label: 'Work' },
   { href: '/texts', label: 'Texts' },
-  { href: '/prompts', label: 'Prompts' },
   { href: '/about', label: 'About' },
 ] as const
 

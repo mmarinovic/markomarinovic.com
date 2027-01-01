@@ -12,12 +12,11 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 
 ## Layout
 
-- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `texts/`, `prompts/`, `work/`
+- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `texts/`, `work/`
 - `components/layout/` - the header (shrinks on scroll on the home page, full-screen menu on phones), footer, keyboard shortcuts
 - `components/theme/` - next-themes provider and the light/dark toggle
 - `components/ui/` - shared page frame: `Page`, `PageTitle`, `PageHeader`, `Section`, `Portrait`
 - `components/texts/` - text list row and the markdown renderer
-- `components/prompts/` - the prompt box and its copy button
 - `components/about/` - the timeline
 - `components/family/` - the crayon family that runs at the end of About; colours are the `--crayon-*` tokens
 - `components/work/` - project list, the inline project link with its logo, and project icons
@@ -25,8 +24,6 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 - `lib/texts.ts` - text types, sorting, date formatting and `getText` for a page
 - `lib/theme.ts` - the inline script that sets the theme class before paint
 - `texts/index.ts` - the list of texts (data only); `texts/<slug>.md` - one markdown file per entry; a fenced ```handwritten block shows its plain text in a handwriting font
-- `prompts/index.ts` - the list of prompts; `prompts/<slug>.md` - notes around one ```prompt block, which the page shows with a copy button
-- `lib/prompts.ts` - prompt types, sorting and `getPrompt` for a page
 - `public/` - avatar, OG image, and text images under `public/images/<text-slug>/`
 
 ## Conventions
