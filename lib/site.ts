@@ -13,6 +13,8 @@ export const navLinks = [
   { href: '/about', label: 'About' },
 ] as const
 
+export type ProjectKind = 'product' | 'hack'
+
 export interface ProjectSpec {
   input: string
   output: string
@@ -22,8 +24,8 @@ export interface Project {
   name: string
   href: string
   desc: string
-  tag: string
-  meta?: string
+  kind: ProjectKind
+  label?: string
   repo?: string
   spec?: ProjectSpec
 }
@@ -33,38 +35,51 @@ export const projects: Project[] = [
     name: 'Lisk',
     href: 'https://lisk.com',
     desc: 'Money operations software for finance teams.',
-    tag: 'Staff engineer',
+    kind: 'product',
+    label: 'Staff engineer',
   },
   {
     name: 'Blank',
     href: 'https://blankhq.co',
     desc: 'We build fintech apps, AI agents, stablecoin apps and smart wallets.',
-    tag: 'Co-founder',
+    kind: 'product',
+    label: 'Co-founder',
   },
   {
     name: 'Cicamica',
     href: 'https://cicamica.hr',
     desc: "Personalized children's storybooks, written and illustrated by AI.",
-    tag: 'Co-founder / Technical advisor',
+    kind: 'product',
+    label: 'Co-founder / Technical advisor',
   },
   {
     name: 'Totebot',
     href: 'https://totebot.ai',
     desc: 'AI assistants that sell and support inside online stores.',
-    tag: 'Co-founder / Technical advisor',
+    kind: 'product',
+    label: 'Co-founder / Technical advisor',
   },
   {
     name: 'dobartek.hr',
     href: 'https://dobartek.hr',
     desc: "Croatia's largest food-delivery platform.",
-    tag: 'Co-founder',
+    kind: 'product',
+    label: 'Co-founder',
+  },
+  {
+    name: 'Crayon Castle',
+    href: 'https://crayoncastle.app',
+    desc: 'A colouring game for kids, built with Effect.',
+    kind: 'product',
+    label: 'Built with my daughter',
+    repo: 'https://github.com/mmarinovic/crayon-castle',
   },
   {
     name: 'tailwindsql',
     href: 'https://github.com/mmarinovic/tailwindsql',
     desc: 'SQL queries written as Tailwind classes.',
-    tag: 'Open source',
-    meta: '1.3k stars',
+    kind: 'hack',
+    label: '1.3k stars',
     repo: 'https://github.com/mmarinovic/tailwindsql',
     spec: {
       input: '<DB className="db-users-where-id-1" />',
@@ -75,8 +90,8 @@ export const projects: Project[] = [
     name: 'React2AWS',
     href: 'https://github.com/mmarinovic/React2AWS',
     desc: 'AWS infrastructure written like React components.',
-    tag: 'Open source',
-    meta: '443 stars',
+    kind: 'hack',
+    label: '443 stars',
     repo: 'https://github.com/mmarinovic/React2AWS',
     spec: {
       input: '<RDS className="engine-postgres multi-az" />',
@@ -87,7 +102,7 @@ export const projects: Project[] = [
     name: 'tailwindrs',
     href: 'https://tailwindrs.xyz',
     desc: 'Write Rust with HTML and Tailwind classes.',
-    tag: 'Open source',
+    kind: 'hack',
     repo: 'https://github.com/mmarinovic/tailwindrs',
     spec: {
       input: '<div class="text-[Hello, {name}!]"></div>',
@@ -95,12 +110,15 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Crayon Castle',
-    href: 'https://crayoncastle.app',
-    desc: 'A colouring game for kids, built with Effect.',
-    tag: 'Open source',
-    meta: 'Built with my daughter',
-    repo: 'https://github.com/mmarinovic/crayon-castle',
+    name: 'just-ai',
+    href: 'https://github.com/mmarinovic/just-ai',
+    desc: 'Utility functions for JavaScript and TypeScript, computed by AI at runtime.',
+    kind: 'hack',
+    repo: 'https://github.com/mmarinovic/just-ai',
+    spec: {
+      input: 'await isEven(7)',
+      output: 'asks an LLM at runtime, returns false',
+    },
   },
 ]
 
