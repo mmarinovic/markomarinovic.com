@@ -1,14 +1,14 @@
 import type { Project } from '@/lib/site'
 
-function ProjectRow({ project, showSpecs }: { project: Project; showSpecs: boolean }) {
-  const sideLabel = project.tag === 'Open source' ? (project.meta ?? '') : project.tag
-  const separateSource = showSpecs && project.repo && project.repo !== project.href
+function ProjectRow({ project, showDetails }: { project: Project; showDetails: boolean }) {
+  const sideLabel = project.label ?? ''
+  const separateSource = showDetails && project.repo && project.repo !== project.href
 
   const body = (
     <span>
       <span className="proj-n">{project.name}</span>
       <span className="row-d">{project.desc}</span>
-      {showSpecs && project.spec && (
+      {showDetails && project.spec && (
         <span className="spec">
           <code>{project.spec.input}</code>
           <code>
@@ -48,11 +48,11 @@ function ProjectRow({ project, showSpecs }: { project: Project; showSpecs: boole
   )
 }
 
-export function ProjectList({ projects, showSpecs = false }: { projects: Project[]; showSpecs?: boolean }) {
+export function ProjectList({ projects, showDetails = false }: { projects: Project[]; showDetails?: boolean }) {
   return (
     <ul className="rows">
       {projects.map((project) => (
-        <ProjectRow key={project.name} project={project} showSpecs={showSpecs} />
+        <ProjectRow key={project.name} project={project} showDetails={showDetails} />
       ))}
     </ul>
   )
