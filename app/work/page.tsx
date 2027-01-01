@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/work' },
   title: `Work | ${author}`,
   description:
-    'Companies I work at, products I build, and weekend hacks: Lisk, Blank, Cicamica, Totebot, dobartek.hr, Crayon Castle, tailwindsql, React2AWS, tailwindrs and just-ai.',
+    'Companies I work at, products I build, and weekend hacks: Lisk, Blank, Cicamica, Totebot, dobartek.hr, Crayon Castle, tailwindsql, React2AWS, tailwindrs, just-ai and Slopper.',
 }
 
 export default function Work() {

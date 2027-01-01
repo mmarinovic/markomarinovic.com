@@ -120,6 +120,14 @@ export const projects: Project[] = [
       output: 'asks an LLM at runtime, returns false',
     },
   },
+  {
+    name: 'Slopper',
+    href: 'https://slopper.fun',
+    desc: "Climb a timeline of AI slop. Don't get eaten.",
+    kind: 'hack',
+    label: 'Browser game',
+    repo: 'https://github.com/mmarinovic/slopper',
+  },
 ]
 
 export const socials = [
