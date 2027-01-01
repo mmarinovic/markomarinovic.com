@@ -12,13 +12,12 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 
 ## Layout
 
-- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `api/strava/`, `texts/`, `work/`
+- `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `texts/`, `work/`
 - `components/layout/` - sticky header, footer, keyboard shortcuts
 - `components/texts/` - text list row, filterable index, sticky TOC, code block with copy, markdown renderer and interactive widgets
-- `components/about/` - animated git commit timeline and interactive Strava training log
+- `components/about/` - animated horizontal and vertical git commit timeline
 - `components/work/` - project rows with optional code-to-output specs
 - `lib/site.ts` - site URL, nav links, projects, socials, timeline
-- `lib/strava.ts` - Strava OAuth refresh, yearly all-sport activity aggregation and SVG polyline decoder
 - `lib/texts.ts` - text types, sorting, date formatting, heading extraction and `getText`
 - `texts/index.ts` - the list of texts (data only); `texts/<slug>.md` - one markdown file per entry; a fenced ```handwritten block shows its plain text in a handwriting font
 - `public/` - portrait and OG image

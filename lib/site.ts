@@ -107,6 +107,7 @@ export const projects: Project[] = [
 export const socials = [
   { label: 'X', href: xUrl, handle: `@${xHandle}` },
   { label: 'GitHub', href: 'https://github.com/mmarinovic', handle: 'mmarinovic' },
+  { label: 'Strava', href: 'https://strava.app.link/TCrgZQS0l9b', handle: 'Athlete profile' },
   { label: 'Email', href: `mailto:${email}`, handle: email },
 ] as const
 

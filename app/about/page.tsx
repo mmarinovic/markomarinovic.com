@@ -1,12 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { StravaLog } from '@/components/about/strava-log'
 import { Timeline } from '@/components/about/timeline'
 import { author, projects, socials, timeline, xHandle, xUrl } from '@/lib/site'
-import { getInitialStravaLog } from '@/lib/strava'
-
-export const revalidate = 3600
 
 const [lisk, blank] = projects
 
@@ -17,9 +13,7 @@ export const metadata: Metadata = {
     'Marko Marinović, software engineer. Staff engineer at Lisk and co-founder at Blank, building financial systems, developer tools and AI workflows.',
 }
 
-export default async function About() {
-  const strava = await getInitialStravaLog()
-
+export default function About() {
   return (
     <div className="page-view">
       <div className="about-hero-frame brackets">
@@ -101,17 +95,9 @@ export default async function About() {
                 {handle}
               </a>
             ))}
-            {strava?.profileUrl && (
-              <a href={strava.profileUrl} target="_blank" rel="noopener noreferrer">
-                <span>Strava</span>
-                Athlete profile
-              </a>
-            )}
           </div>
         </section>
       </div>
-
-      {strava && <StravaLog initial={strava} />}
 
       <section className="sec">
         <div className="sec-head">
