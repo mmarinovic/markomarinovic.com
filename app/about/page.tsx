@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import { Page, PageTitle, Section } from '@/components/ui/page'
-import { ProjectLink } from '@/components/work/project-mark'
-import { FamilyRun } from '@/components/family/family-run'
+import Image from 'next/image'
 import { Timeline } from '@/components/about/timeline'
-import { author, projects, timeline } from '@/lib/site'
+import { author, projects, socials, timeline } from '@/lib/site'
 
 const [blank, lisk] = projects
 
@@ -16,23 +14,58 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <Page>
-      <header>
-        <PageTitle>About</PageTitle>
-        <div className="mt-4 space-y-4 text-[17px] leading-[1.7]">
-          <p>
-            Software engineer, co-founder at <ProjectLink project={blank} /> and staff engineer at{' '}
-            <ProjectLink project={lisk} />. Building software for 12+ years.
+    <div className="page-view">
+      <h1 className="title" tabIndex={-1}>
+        Building software for <b>12+</b> years
+      </h1>
+
+      <div className="bio">
+        <div>
+          <p className="lead">
+            Software engineer, <span className="nb">co-founder</span> at{' '}
+            <a className="ln" href={blank.href} target="_blank" rel="noopener noreferrer">
+              {blank.name}
+            </a>{' '}
+            and staff engineer at{' '}
+            <a className="ln" href={lisk.href} target="_blank" rel="noopener noreferrer">
+              {lisk.name}
+            </a>
+            .
           </p>
           <p>These days I mostly think about engineering and AI.</p>
+
+          <ul className="contact">
+            {socials.map(({ label, href, handle }) => (
+              <li key={label}>
+                <span>{label}</span>
+                <a
+                  className="ln"
+                  href={href}
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                >
+                  {handle}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </header>
 
-      <Section title="Timeline">
+        <div className="photo brackets">
+          <Image
+            src="/portrait-black.jpg"
+            alt="Portrait of Marko Marinović"
+            width={560}
+            height={560}
+            priority
+          />
+        </div>
+      </div>
+
+      <section className="sec">
+        <h2 className="sec-h">Timeline</h2>
         <Timeline entries={timeline} />
-      </Section>
-
-      <FamilyRun />
-    </Page>
+      </section>
+    </div>
   )
 }

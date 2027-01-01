@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Page, PageHeader, Section } from '@/components/ui/page'
 import { ProjectList } from '@/components/work/project-row'
 import { author, projects, type Project } from '@/lib/site'
 
@@ -14,18 +13,20 @@ const isOpenSource = (project: Project) => project.tag === 'Open source'
 
 export default function Work() {
   return (
-    <Page>
-      <PageHeader title="Work">
-        <p>Companies, products and open source.</p>
-      </PageHeader>
+    <div className="page-view">
+      <h1 className="title" tabIndex={-1}>
+        Companies, products and open source
+      </h1>
 
-      <Section title="Companies and products">
+      <section className="g">
+        <h2 className="sec-h">Companies and products</h2>
         <ProjectList projects={projects.filter((project) => !isOpenSource(project))} />
-      </Section>
+      </section>
 
-      <Section title="Open source">
-        <ProjectList projects={projects.filter(isOpenSource)} />
-      </Section>
-    </Page>
+      <section className="g sec">
+        <h2 className="sec-h">Open source</h2>
+        <ProjectList projects={projects.filter(isOpenSource)} showSpecs />
+      </section>
+    </div>
   )
 }

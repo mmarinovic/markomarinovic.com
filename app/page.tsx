@@ -1,15 +1,14 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { formatTextDate, listedTexts } from '@/lib/texts'
+import { formatDayMonth, listedTexts } from '@/lib/texts'
 import { projects, xHandle, xUrl } from '@/lib/site'
 import { TextRow } from '@/components/texts/text-row'
-import { Page, Section } from '@/components/ui/page'
-import { ProjectLink } from '@/components/work/project-mark'
 import { ProjectList } from '@/components/work/project-row'
 
 const title = 'Marko Marinović | Software engineer in fintech and AI.'
 const role = 'Software engineer in fintech and co-founder at Blank.'
-const bio = 'Building software for 12+ years, thinking out loud about engineering, AI, and life.'
+const bio = 'Building software for 12+ years, thinking out loud about engineering and AI.'
 const description = `${role} ${bio}`
 
 export const metadata: Metadata = {
@@ -27,52 +26,84 @@ export const metadata: Metadata = {
 
 const [blank, lisk] = projects
 
-const moreClass = 'inline-flex transition-colors duration-200 hover:text-foreground'
-
 export default function Home() {
   return (
-    <Page className="pt-28 sm:pt-36">
-      <h1 className="sr-only">Marko Marinović, software engineer</h1>
-      <div className="space-y-4 text-[17px] leading-[1.7]">
-        <p>
-          I&apos;m a co-founder at <ProjectLink project={blank} /> and a staff engineer at <ProjectLink project={lisk} />.
-        </p>
-        <p>{bio}</p>
-        <p>
-          The best way to reach me is on X,{' '}
-          <a href={xUrl} target="_blank" rel="noopener noreferrer" className="link">
-            @{xHandle}
-          </a>
-          , even if it&apos;s just to talk through an idea.
-        </p>
+    <div className="page-view home-view">
+      <div className="stage brackets">
+        <Image
+          src="/portrait-black.jpg"
+          alt="Portrait of Marko Marinović"
+          width={860}
+          height={860}
+          priority
+          className="stage-portrait"
+        />
+        <h1 tabIndex={-1}>
+          <span className="sr-only">Marko Marinović</span>
+          <span aria-hidden="true">
+            <b>M</b>arko
+            <br />
+            Marinović
+          </span>
+        </h1>
       </div>
 
-      <Section
-        title="Building"
-        aside={
-          <Link href="/work" className={moreClass}>
+      <div className="intro">
+        <p className="lead">
+          I&apos;m a co-founder at{' '}
+          <a className="ln" href={blank.href} target="_blank" rel="noopener noreferrer">
+            {blank.name}
+          </a>{' '}
+          and a staff engineer at{' '}
+          <a className="ln" href={lisk.href} target="_blank" rel="noopener noreferrer">
+            {lisk.name}
+          </a>
+          .
+        </p>
+        <div>
+          <p>{bio}</p>
+          <p>
+            The best way to reach me is on X,{' '}
+            <a className="ln" href={xUrl} target="_blank" rel="noopener noreferrer">
+              @{xHandle}
+            </a>
+            , even if it&apos;s just to talk through an idea.
+          </p>
+        </div>
+      </div>
+
+      <section className="g sec">
+        <div>
+          <h2 className="sec-h">Building</h2>
+          <Link className="more" href="/work">
             All work
           </Link>
-        }
-      >
+        </div>
         <ProjectList projects={projects.slice(0, 4)} />
-      </Section>
+      </section>
 
-      <Section
-        title="Writing"
-        aside={
-          <Link href="/texts" className={moreClass}>
+      <section className="g sec">
+        <div>
+          <h2 className="sec-h">Writing</h2>
+          <Link className="more" href="/texts">
             All {listedTexts.length} texts
           </Link>
-        }
-      >
-        {listedTexts.slice(0, 6).map((text) => (
-          <TextRow
-            key={text.href}
-            item={{ href: text.href, title: text.title, date: text.date, dateLabel: formatTextDate(text.date) }}
-          />
-        ))}
-      </Section>
-    </Page>
+        </div>
+        <ol className="rows">
+          {listedTexts.slice(0, 6).map((text) => (
+            <li key={text.href}>
+              <TextRow
+                item={{
+                  href: text.href,
+                  title: text.title,
+                  date: text.date,
+                  dateLabel: formatDayMonth(text.date),
+                }}
+              />
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   )
 }

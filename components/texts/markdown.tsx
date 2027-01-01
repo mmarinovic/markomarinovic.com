@@ -1,43 +1,57 @@
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { mediaUrl } from '@/lib/site'
+import { slugifyHeading } from '@/lib/texts'
+import { CodeBlock } from '@/components/texts/code-block'
 import { Handwritten } from '@/components/texts/handwritten'
 import { InViewVideo } from '@/components/texts/in-view-video'
 import { widgets } from '@/components/texts/widgets'
 
-type HastNode = { type: string; tagName?: string; value?: string; properties?: { className?: unknown }; children?: HastNode[] }
+type HastNode = {
+  type: string
+  tagName?: string
+  value?: string
+  properties?: { className?: unknown }
+  children?: HastNode[]
+}
 
-/** The text of a fenced block in the given language, or null for any other block. */
-function fencedText(node: HastNode | undefined, language: string) {
+function fencedBlock(node: HastNode | undefined): { language?: string; text: string } | null {
   const code = node?.children?.[0]
-  const classes = code?.properties?.className
-  if (code?.tagName !== 'code' || !Array.isArray(classes) || !classes.includes(`language-${language}`)) return null
-  return (code.children ?? []).map((child) => child.value ?? '').join('').trim()
+  if (code?.tagName !== 'code') return null
+  const classes = code.properties?.className
+  const langClass = Array.isArray(classes)
+    ? classes.find((c): c is string => typeof c === 'string' && c.startsWith('language-'))
+    : undefined
+  const text = (code.children ?? []).map((child) => child.value ?? '').join('')
+  return { language: langClass?.slice('language-'.length), text }
+}
+
+function plainText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(plainText).join('')
+  if (node && typeof node === 'object' && 'props' in node) {
+    return plainText((node as { props?: { children?: ReactNode } }).props?.children)
+  }
+  return ''
 }
 
 function mediaSource(src: string) {
   return src.startsWith('/images/') ? `${mediaUrl}${src}` : src
 }
 
-const frame = 'w-full h-auto rounded-xl border border-border'
-
 const components: Components = {
-  h1: ({ node, children, ...props }) => (
-    <h1 className="font-serif text-[28px] leading-[1.2] font-medium tracking-[-0.015em] mt-[1.8em] mb-[0.5em] text-foreground" {...props}>
-      {children}
-    </h1>
-  ),
-  h2: ({ node, children, ...props }) => (
-    <h2 className="text-[20px] leading-[1.35] font-medium tracking-[-0.01em] mt-[2.4em] mb-[0.6em] text-foreground" {...props}>
-      {children}
-    </h2>
-  ),
-  h3: ({ node, children, ...props }) => (
-    <h3 className="text-[17px] leading-[1.4] font-medium mt-[2em] mb-[0.5em] text-foreground" {...props}>
-      {children}
-    </h3>
-  ),
+  h1: ({ node, children, ...props }) => <h1 {...props}>{children}</h1>,
+  h2: ({ node, children, ...props }) => {
+    const id = slugifyHeading(plainText(children)) || 'section'
+    return (
+      <h2 id={id} tabIndex={-1} {...props}>
+        {children}
+      </h2>
+    )
+  },
+  h3: ({ node, children, ...props }) => <h3 {...props}>{children}</h3>,
   p: ({ node, children, ...props }) => {
     const parts = (node?.children ?? []).filter(
       (child) => !(child.type === 'text' && !child.value.trim()),
@@ -46,14 +60,10 @@ const components: Components = {
     if (parts.length === 1 && only.type === 'element' && only.tagName === 'img') {
       return <>{children}</>
     }
-    return (
-      <p className="text-foreground-muted my-[1.15em]" {...props}>
-        {children}
-      </p>
-    )
+    return <p {...props}>{children}</p>
   },
   a: ({ node, children, ...props }) => (
-    <a className="link-prose" {...props} target="_blank" rel="noopener noreferrer">
+    <a {...props} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   ),
@@ -65,7 +75,17 @@ const components: Components = {
       if (/-sound\.(mp4|webm)$/i.test(source)) {
         return (
           <div className="my-10">
-            <video src={source} poster={poster} aria-label={altText} title={altText} controls playsInline preload="metadata" crossOrigin="anonymous" className={frame}>
+            <video
+              src={source}
+              poster={poster}
+              aria-label={altText}
+              title={altText}
+              controls
+              playsInline
+              preload="metadata"
+              crossOrigin="anonymous"
+              className="media-frame"
+            >
               <track kind="captions" src={source.replace(/\.(mp4|webm)$/i, '.vtt')} srcLang="en" label="English" />
             </video>
           </div>
@@ -73,66 +93,46 @@ const components: Components = {
       }
       return (
         <div className="my-10">
-          <InViewVideo src={source} poster={poster} label={altText} className={frame} />
+          <InViewVideo src={source} poster={poster} label={altText} className="media-frame" />
         </div>
       )
     }
     return (
       <div className="my-10">
-        <Image src={source} alt={altText} width={0} height={0} unoptimized className={frame} />
+        <Image src={source} alt={altText} width={0} height={0} unoptimized className="media-frame" />
       </div>
     )
   },
-  ul: ({ node, ...props }) => (
-    <ul className="list-disc text-foreground-muted pl-6 my-[1.05em] space-y-2 marker:text-foreground-subtle" {...props} />
-  ),
-  ol: ({ node, ...props }) => (
-    <ol className="list-decimal text-foreground-muted pl-6 my-[1.05em] space-y-2 marker:text-foreground-subtle" {...props} />
-  ),
-  li: ({ node, ...props }) => <li className="text-foreground-muted" {...props} />,
-  blockquote: ({ node, ...props }) => (
-    <blockquote className="border-l-2 border-terracotta text-foreground pl-5 my-[1.6em]" {...props} />
-  ),
-  pre: ({ node, children, ...props }) => {
-    const Widget = widgets[fencedText(node, 'widget') ?? '']
-    if (Widget) return <Widget />
-    const handwriting = fencedText(node, 'handwritten')
-    if (handwriting) return <Handwritten text={handwriting} />
+  pre: ({ node, children }) => {
+    const block = fencedBlock(node)
+    if (block?.language === 'widget') {
+      const Widget = widgets[block.text.trim()]
+      if (Widget) return <Widget />
+    }
+    if (block?.language === 'handwritten') {
+      return <Handwritten text={block.text.trim()} />
+    }
+    if (block) {
+      return <CodeBlock language={block.language} code={block.text.replace(/\n$/, '')} />
+    }
     return (
-    <div className="code-block my-[1.6em] overflow-hidden rounded-xl bg-code-bg border border-border">
-      <pre className="p-4 sm:py-[18px] sm:px-5 overflow-x-auto">
-        <code
-          className="block font-mono text-[12.5px] sm:text-[13.5px] leading-[1.65] text-code-text whitespace-pre"
-          {...props}
-        >
-          {children}
-        </code>
-      </pre>
-    </div>
+      <div className="code-block">
+        <pre>
+          <code>{children}</code>
+        </pre>
+      </div>
     )
   },
-  code: ({ node, ...props }) => <code className="code-inline" {...props} />,
-  strong: ({ node, ...props }) => <strong className="font-semibold text-foreground" {...props} />,
-  hr: ({ node, ...props }) => <hr className="border-border my-14" {...props} />,
-  table: ({ node, ...props }) => (
-    <div className="my-9 overflow-x-auto">
-      <table className="w-full font-sans text-[15px] sm:text-[16px] leading-[1.45] border-collapse" {...props} />
+  table: ({ node, children, ...props }) => (
+    <div className="tbl">
+      <table {...props}>{children}</table>
     </div>
-  ),
-  th: ({ node, ...props }) => (
-    <th
-      className="text-left font-sans text-[13.5px] font-medium text-foreground-subtle py-3 pr-6 last:pr-0 border-b border-border whitespace-nowrap"
-      {...props}
-    />
-  ),
-  td: ({ node, ...props }) => (
-    <td className="py-3 pr-6 last:pr-0 text-foreground-muted border-b border-border align-top" {...props} />
   ),
 }
 
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="text-[17px] leading-[1.7] [&>:first-child]:mt-0">
+    <div className="prose">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {children}
       </ReactMarkdown>

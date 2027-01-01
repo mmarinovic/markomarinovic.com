@@ -13,9 +13,9 @@ bun dev
 
 ## Layout
 
-- `app/` - routes: home, work, the text index and one page per text
-- `components/` - grouped by feature: `layout`, `theme`, `ui`, `texts`, `about`, `work`
-- `lib/` - site data, text helpers and the theme script
+- `app/` - routes: home, work, the text index, one page per text and about
+- `components/` - grouped by feature: `layout`, `texts`, `about`, `work`
+- `lib/` - site data and text helpers
 - `texts/` - one markdown file per text, listed in `texts/index.ts`
 
 ## Adding a text
