@@ -32,7 +32,7 @@ export default function About() {
             </a>
             .
           </p>
-          <p>These days I mostly think about engineering and AI.</p>
+          <p>These days I mostly think about engineering, programming languages and AI.</p>
 
           <ul className="contact">
             {socials.map(({ label, href, handle }) => (
