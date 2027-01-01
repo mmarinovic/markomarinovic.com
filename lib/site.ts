@@ -30,16 +30,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'Blank',
-    href: 'https://blankhq.co',
-    desc: 'We build fintech apps, AI agents, stablecoin apps and smart wallets.',
-    tag: 'Co-founder',
-  },
-  {
     name: 'Lisk',
     href: 'https://lisk.com',
     desc: 'Money operations software for finance teams.',
     tag: 'Staff engineer',
+  },
+  {
+    name: 'Blank',
+    href: 'https://blankhq.co',
+    desc: 'We build fintech apps, AI agents, stablecoin apps and smart wallets.',
+    tag: 'Co-founder',
   },
   {
     name: 'Cicamica',

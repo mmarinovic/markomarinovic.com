@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 }
 
-const [blank, lisk] = projects
+const [lisk, blank] = projects
 
 export default function Home() {
   return (

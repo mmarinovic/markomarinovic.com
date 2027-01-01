@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Timeline } from '@/components/about/timeline'
 import { author, projects, socials, timeline } from '@/lib/site'
 
-const [blank, lisk] = projects
+const [lisk, blank] = projects
 
 export const metadata: Metadata = {
   alternates: { canonical: '/about' },
