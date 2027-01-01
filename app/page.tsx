@@ -8,7 +8,7 @@ import { ProjectList } from '@/components/work/project-row'
 
 const title = 'Marko Marinović | Software engineer in fintech and AI.'
 const role = 'Software engineer in fintech and co-founder at Blank.'
-const bio = 'Building software for 12+ years, thinking out loud about engineering and AI.'
+const bio = 'Building software for 12+ years, curious about engineering, programming languages and AI.'
 const description = `${role} ${bio}`
 
 export const metadata: Metadata = {
@@ -63,11 +63,11 @@ export default function Home() {
         <div>
           <p>{bio}</p>
           <p>
-            The best way to reach me is on X,{' '}
+            Best way to reach me is{' '}
             <a className="ln" href={xUrl} target="_blank" rel="noopener noreferrer">
               @{xHandle}
             </a>
-            , even if it&apos;s just to talk through an idea.
+            .
           </p>
         </div>
       </div>
