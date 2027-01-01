@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
-import { formatTextDate, getText, publishedTexts, textSlug } from '@/lib/texts'
+import { formatDayMonth, formatFullDate, getText, listedTexts, publishedTexts, textSlug } from '@/lib/texts'
 import { author, mediaUrl } from '@/lib/site'
-import { Page, PageTitle } from '@/components/ui/page'
+import { ArticleToc } from '@/components/texts/article-toc'
 import { Markdown } from '@/components/texts/markdown'
+import { TextRow } from '@/components/texts/text-row'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -36,55 +36,83 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const footerLink = 'inline-flex items-center min-h-[44px] text-[15px] transition-colors duration-200'
-
-/** Words in the prose, at a relaxed 230 a minute. Handwritten blocks count, images and code don't. */
 function readingMinutes(body: string) {
-  const prose = body.replace(/```handwritten\n([\s\S]*?)```/g, '$1').replace(/```[\s\S]*?```/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  const prose = body
+    .replace(/```handwritten\n([\s\S]*?)```/g, '$1')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
   const words = prose.split(/\s+/).filter(Boolean).length
   return Math.max(1, Math.round(words / 230))
 }
 
+function nextTextFor(slug: string) {
+  const index = listedTexts.findIndex((item) => textSlug(item) === slug)
+  if (index === -1) return listedTexts[0] ?? null
+  return listedTexts[index + 1] ?? listedTexts[0] ?? null
+}
+
 export default async function TextPage({ params }: Props) {
-  const text = await getText((await params).slug)
+  const { slug } = await params
+  const text = await getText(slug)
   if (!text) notFound()
 
+  const nextText = nextTextFor(slug)
+
   return (
-    <Page>
+    <div className="page-view">
       <article>
-        <header className="mb-10 sm:mb-12">
-          <PageTitle>{text.title}</PageTitle>
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-foreground-subtle">
-            <span className="text-foreground-muted">{text.label}</span>
-            <time dateTime={text.date} className="tabular-nums">
-              {formatTextDate(text.date)}
-            </time>
-            <span>{readingMinutes(text.body)} min read</span>
-          </p>
-        </header>
+        <h1 className="title" tabIndex={-1}>
+          {text.title}
+        </h1>
 
-        <Markdown>{text.body}</Markdown>
+        <div className="g">
+          <aside>
+            <div className="stick">
+              <p className="meta">
+                <span>{text.label}</span>
+                <time dateTime={text.date}>{formatFullDate(text.date)}</time>
+                <span>{readingMinutes(text.body)} min read</span>
+              </p>
+              <ArticleToc headings={text.headings} />
+            </div>
+          </aside>
 
-        {text.externalUrl && (
-          <div className="mt-12">
-            <a
-              href={text.externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${footerLink} gap-1.5 text-foreground hover:text-accent-ink`}
-            >
-              Read the full writeup
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+          <div>
+            <Markdown>{text.body}</Markdown>
+
+            {text.externalUrl && (
+              <div className="mt-12">
+                <a className="ln" href={text.externalUrl} target="_blank" rel="noopener noreferrer">
+                  Read the full writeup
+                </a>
+              </div>
+            )}
           </div>
-        )}
-
-        <div className="mt-12">
-          <Link href="/texts" className={`${footerLink} text-foreground-subtle hover:text-foreground`}>
-            All texts
-          </Link>
         </div>
       </article>
-    </Page>
+
+      {nextText && textSlug(nextText) !== slug && (
+        <section className="g sec keep">
+          <div>
+            <h2 className="sec-h">Keep reading</h2>
+            <Link className="more" href="/texts">
+              All {listedTexts.length} texts
+            </Link>
+          </div>
+          <div>
+            <TextRow
+              item={{
+                href: nextText.href,
+                title: nextText.title,
+                description: nextText.description,
+                date: nextText.date,
+                dateLabel: formatDayMonth(nextText.date),
+              }}
+              showDescription
+            />
+          </div>
+        </section>
+      )}
+    </div>
   )
 }

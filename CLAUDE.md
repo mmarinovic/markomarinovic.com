@@ -13,25 +13,21 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 ## Layout
 
 - `app/` - routes only: `page.tsx`, `layout.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `about/`, `texts/`, `work/`
-- `components/layout/` - the header (shrinks on scroll on the home page, full-screen menu on phones), footer, keyboard shortcuts
-- `components/theme/` - next-themes provider and the light/dark toggle
-- `components/ui/` - shared page frame: `Page`, `PageTitle`, `PageHeader`, `Section`, `Portrait`
-- `components/texts/` - text list row and the markdown renderer
-- `components/about/` - the timeline
-- `components/family/` - the crayon family that runs at the end of About; colours are the `--crayon-*` tokens
-- `components/work/` - project list, the inline project link with its logo, and project icons
+- `components/layout/` - sticky header, footer, keyboard shortcuts
+- `components/texts/` - text list row, filterable index, sticky TOC, code block with copy, markdown renderer and interactive widgets
+- `components/about/` - animated horizontal and vertical git commit timeline
+- `components/work/` - project rows with optional code-to-output specs
 - `lib/site.ts` - site URL, nav links, projects, socials, timeline
-- `lib/texts.ts` - text types, sorting, date formatting and `getText` for a page
-- `lib/theme.ts` - the inline script that sets the theme class before paint
+- `lib/texts.ts` - text types, sorting, date formatting, heading extraction and `getText`
 - `texts/index.ts` - the list of texts (data only); `texts/<slug>.md` - one markdown file per entry; a fenced ```handwritten block shows its plain text in a handwriting font
-- `public/` - avatar, OG image, and text images under `public/images/<text-slug>/`
+- `public/` - portrait and OG image
 
 ## Conventions
 
-- Server Components by default. Add `'use client'` only for state, effects or browser APIs; today that's the nav and the theme components.
+- Server Components by default. Add `'use client'` only for state, effects or browser APIs.
 - Data lives in `lib/`, rendering lives in `components/` and `app/`. `lib/` never imports from `components/`.
-- Group new components by feature folder, not by type. One component per concern; shared layout goes in `components/ui/`.
-- Style with Tailwind utilities and the theme tokens in `app/globals.css` (`bg-background`, `text-foreground-muted`, `border-border`...). No hard-coded colors in components.
+- Group new components by feature folder, not by type. One component per concern.
+- Dark-only engineering blueprint theme (`#000000` background, `#121212` margin/hero grid, `#0B0B0C` surfaces, `#2B2B2B` borders, `#FF3B14` accent, square corners). Tokens live in `app/globals.css`.
 - New routes are static: export `metadata` or `generateMetadata`, and `generateStaticParams` with `dynamicParams = false` for dynamic segments.
 - Internal links use `next/link`, external links are `<a target="_blank" rel="noopener noreferrer">`.
 - No code comments and no dead code. Delete what's unused.
@@ -40,7 +36,7 @@ Personal site built with Next.js 16 (App Router), React 19, TypeScript and Tailw
 
 ## Before a pull request
 
-Run `bun run lint`, `bunx tsc --noEmit` and `bun run build`. For a change you can see, run the built site with `bun run start` and check the page in light and dark themes.
+Run `bun run lint`, `bunx tsc --noEmit` and `bun run build`. For a change you can see, run the built site with `bun run start` and check desktop and mobile views.
 
 ## Shipping
 

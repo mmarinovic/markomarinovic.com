@@ -1,18 +1,21 @@
 import Link from 'next/link'
-import { Page, PageHeader } from '@/components/ui/page'
 
 export default function NotFound() {
   return (
-    <Page>
-      <PageHeader title="Page not found">
+    <div className="page-view">
+      <h1 className="title" tabIndex={-1}>
+        Page not found
+      </h1>
+      <div className="g">
+        <span className="sec-h">404</span>
         <p>
           This page doesn&apos;t exist or was moved.{' '}
-          <Link href="/" className="link">
+          <Link href="/" className="ln">
             Go home
           </Link>
           .
         </p>
-      </PageHeader>
-    </Page>
+      </div>
+    </div>
   )
 }

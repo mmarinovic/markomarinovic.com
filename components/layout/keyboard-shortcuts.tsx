@@ -8,15 +8,13 @@ export const openShortcutsEvent = 'shortcuts:open'
 const goTo: Record<string, string> = { h: '/', w: '/work', t: '/texts', a: '/about' }
 
 const shortcuts: [keys: string[], action: string][] = [
-  [['j'], 'Next item, or scroll down'],
-  [['k'], 'Previous item, or scroll up'],
-  [['g', 'g'], 'Go to the top'],
-  [['G'], 'Go to the bottom'],
+  [['j', 'k'], 'Next and previous item'],
   [['g', 'h'], 'Go home'],
   [['g', 'w'], 'Go to work'],
   [['g', 't'], 'Go to texts'],
   [['g', 'a'], 'Go to about'],
-  [['?'], 'Show these shortcuts'],
+  [['g', 'g'], 'Go to the top'],
+  [['G'], 'Go to the bottom'],
 ]
 
 function isTyping(target: EventTarget | null) {
@@ -34,12 +32,18 @@ function step(direction: 1 | -1) {
     return
   }
   const current = items.indexOf(document.activeElement as HTMLElement)
-  const next = items[current === -1 ? (direction === 1 ? 0 : items.length - 1) : Math.min(Math.max(current + direction, 0), items.length - 1)]
-  next.focus()
-  next.scrollIntoView({ block: 'nearest' })
+  const next =
+    items[
+      current === -1
+        ? direction === 1
+          ? 0
+          : items.length - 1
+        : Math.min(Math.max(current + direction, 0), items.length - 1)
+    ]
+  next.focus({ preventScroll: true })
+  next.scrollIntoView({ block: 'center' })
 }
 
-/** Vim-style keys for people who live in an editor. Press ? to see them. */
 export function KeyboardShortcuts() {
   const router = useRouter()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -81,11 +85,6 @@ export function KeyboardShortcuts() {
     const open = () => dialog.current?.showModal()
     window.addEventListener('keydown', onKey)
     window.addEventListener(openShortcutsEvent, open)
-    console.log(
-      '%cHi, fellow engineer.%c\nPress ? for keyboard shortcuts. The source is at https://github.com/mmarinovic/markomarinovic.com',
-      'font: 600 14px system-ui',
-      'font: 13px system-ui',
-    )
     return () => {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener(openShortcutsEvent, open)
@@ -94,51 +93,34 @@ export function KeyboardShortcuts() {
   }, [router])
 
   return (
-    <dialog
-      ref={dialog}
-      aria-labelledby="shortcuts-title"
-      // Closes on a click outside, as well as on Escape and the Close button.
-      closedby="any"
-      className="shortcuts m-auto w-[min(92vw,380px)] rounded-2xl border border-border-strong bg-background p-0 text-foreground-muted shadow-2xl"
-    >
-      <div className="p-6">
-        <h2 id="shortcuts-title" className="font-serif text-[24px] font-medium tracking-[-0.01em] text-foreground">
+    <dialog ref={dialog} aria-labelledby="shortcuts-title" closedby="any" className="keys">
+      <div className="keys-h">
+        <h2 id="shortcuts-title" className="sec-h">
           Keyboard shortcuts
         </h2>
-        <p className="mt-1 text-[14px] text-foreground-subtle">The same keys as Vim.</p>
-        <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-[15px]">
-          {shortcuts.map(([keys, action]) => (
-            <div key={action} className="contents">
-              <dt className="flex gap-1">
-                {keys.map((k, i) => (
-                  <kbd key={i}>{k}</kbd>
-                ))}
-              </dt>
-              <dd>{action}</dd>
-            </div>
-          ))}
-        </dl>
-        <form method="dialog" className="mt-6">
-          <button
-            type="submit"
-            className="min-h-[44px] w-full rounded-xl border border-border-strong text-[15px] text-foreground transition-colors duration-200 hover:bg-surface-hover"
-          >
-            Close
-          </button>
+        <form method="dialog">
+          <button type="submit">Close</button>
         </form>
       </div>
+      <dl>
+        {shortcuts.map(([keys, action]) => (
+          <div key={action} className="contents">
+            <dt>
+              {keys.map((k, i) => (
+                <kbd key={i}>{k}</kbd>
+              ))}
+            </dt>
+            <dd>{action}</dd>
+          </div>
+        ))}
+      </dl>
     </dialog>
   )
 }
 
-/** A quiet way in for people with a keyboard; hidden on touch screens. */
 export function ShortcutsHint() {
   return (
-    <button
-      type="button"
-      onClick={() => window.dispatchEvent(new Event(openShortcutsEvent))}
-      className="hidden min-h-[44px] items-center gap-2 transition-colors duration-200 hover:text-foreground pointer-fine:inline-flex"
-    >
+    <button type="button" onClick={() => window.dispatchEvent(new Event(openShortcutsEvent))}>
       Press <kbd>?</kbd> for shortcuts
     </button>
   )
