@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { formatDayMonth, listedTexts } from '@/lib/texts'
-import { projects, xHandle, xUrl } from '@/lib/site'
+import { projects, timeline, xHandle, xUrl } from '@/lib/site'
+import { Timeline } from '@/components/home/timeline'
 import { TextRow } from '@/components/texts/text-row'
 import { ProjectList } from '@/components/work/project-row'
 
@@ -29,46 +30,48 @@ const [lisk, blank] = projects
 export default function Home() {
   return (
     <div className="page-view home-view">
-      <div className="stage brackets">
-        <Image
-          src="/portrait-black.jpg"
-          alt="Portrait of Marko Marinović"
-          width={860}
-          height={860}
-          priority
-          className="stage-portrait"
-        />
-        <h1 tabIndex={-1}>
-          <span className="sr-only">Marko Marinović</span>
-          <span aria-hidden="true">
-            <b>M</b>arko
-            <br />
-            Marinović
-          </span>
-        </h1>
-      </div>
+      <div className="home-hero">
+        <div className="stage brackets">
+          <Image
+            src="/portrait-black.jpg"
+            alt="Portrait of Marko Marinović"
+            width={860}
+            height={860}
+            priority
+            className="stage-portrait"
+          />
+          <h1 tabIndex={-1}>
+            <span className="sr-only">Marko Marinović</span>
+            <span aria-hidden="true">
+              <b>M</b>arko
+              <br />
+              Marinović
+            </span>
+          </h1>
+        </div>
 
-      <div className="intro">
-        <p className="lead">
-          I&apos;m a co-founder at{' '}
-          <a className="ln" href={blank.href} target="_blank" rel="noopener noreferrer">
-            {blank.name}
-          </a>{' '}
-          and a staff engineer at{' '}
-          <a className="ln" href={lisk.href} target="_blank" rel="noopener noreferrer">
-            {lisk.name}
-          </a>
-          .
-        </p>
-        <div>
-          <p>{bio}</p>
-          <p>
-            Best way to reach me is{' '}
-            <a className="ln" href={xUrl} target="_blank" rel="noopener noreferrer">
-              @{xHandle}
+        <div className="intro">
+          <p className="lead">
+            I&apos;m a co-founder at{' '}
+            <a className="ln" href={blank.href} target="_blank" rel="noopener noreferrer">
+              {blank.name}
+            </a>{' '}
+            and a staff engineer at{' '}
+            <a className="ln" href={lisk.href} target="_blank" rel="noopener noreferrer">
+              {lisk.name}
             </a>
             .
           </p>
+          <div>
+            <p>{bio}</p>
+            <p>
+              Best way to reach me is{' '}
+              <a className="ln" href={xUrl} target="_blank" rel="noopener noreferrer">
+                @{xHandle}
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </div>
 
@@ -103,6 +106,14 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="timeline" className="sec timeline-sec">
+        <div className="timeline-head">
+          <h2 className="sec-h">Timeline</h2>
+          <span className="timeline-meta">{timeline.length} commits</span>
+        </div>
+        <Timeline entries={timeline} />
       </section>
     </div>
   )

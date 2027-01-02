@@ -304,8 +304,11 @@ h3,
 
 /* Home */
 .home-view {
-  container-type: inline-size;
   margin-top: -28px;
+}
+
+.home-hero {
+  container-type: inline-size;
 }
 
 .stage {
@@ -821,39 +824,24 @@ h1 b {
   border-bottom: 0;
 }
 
-/* About & animated git timeline */
-.bio {
-  display: grid;
-  grid-template-columns: 1fr 264px;
-  gap: 72px;
-  align-items: start;
+/* Animated git timeline */
+.timeline-sec {
+  scroll-margin-top: calc(var(--nav) + 20px);
 }
 
-.bio .lead + p {
-  margin-top: 18px;
+.timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.contact {
-  margin-top: 40px;
-}
-
-.contact li {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  align-items: center;
-  min-height: 38px;
-  font-size: 16px;
+.timeline-meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--cap);
-}
-
-.contact a {
-  justify-self: start;
-  padding: 6px 0;
-}
-
-.photo img {
-  width: 100%;
-  height: auto;
 }
 
 .graph {
@@ -1400,17 +1388,6 @@ kbd {
 
   .code-block pre {
     font-size: 13px;
-  }
-
-  .bio {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .photo {
-    width: 60%;
-    margin-left: 8px;
-    order: -1;
   }
 
   .graph {
