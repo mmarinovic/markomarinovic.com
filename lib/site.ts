@@ -10,7 +10,6 @@ export const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
   { href: '/texts', label: 'Texts' },
-  { href: '/about', label: 'About' },
 ] as const
 
 export type ProjectKind = 'product' | 'hack'
@@ -125,6 +124,7 @@ export const projects: Project[] = [
 export const socials = [
   { label: 'X', href: xUrl, handle: `@${xHandle}` },
   { label: 'GitHub', href: 'https://github.com/mmarinovic', handle: 'mmarinovic' },
+  { label: 'Strava', href: 'https://strava.app.link/TCrgZQS0l9b', handle: 'Strava' },
   { label: 'Email', href: `mailto:${email}`, handle: email },
 ] as const
 
