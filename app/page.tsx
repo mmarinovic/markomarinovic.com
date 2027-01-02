@@ -9,7 +9,7 @@ import { ProjectList } from '@/components/work/project-row'
 
 const title = 'Marko Marinović | Software engineer in fintech and AI.'
 const role = 'Software engineer in fintech and co-founder at Blank.'
-const bio = 'Building software for 12+ years, curious about engineering, programming languages and AI.'
+const bio = 'Building software for 12+ years, curious about engineering and AI.'
 const description = `${role} ${bio}`
 
 export const metadata: Metadata = {
